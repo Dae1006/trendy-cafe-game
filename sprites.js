@@ -48,6 +48,167 @@
         expression: 'neutral',
       }
     },
+    // Week 2: Enhanced customer variants with unique appearances
+    business_person: {
+      width: 6,
+      height: 14,
+      headSize: 5,
+      bodySize: 7,
+      colors: {
+        hair: '#2C2C2C',
+        shirt: '#1a1a2e',
+        skin: P.SKIN_TONES?.medium || '#E8C8A0',
+        pants: '#0f0f1e',
+        accent: '#C0C0C0',
+        tie: '#8B0000',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 5, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'slicked',
+        hasGlasses: false,
+        hasBriefcase: true,
+        expression: 'neutral',
+        posture: 'upright',
+      }
+    },
+    student: {
+      width: 6,
+      height: 12,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#8B4513',
+        shirt: '#4169E1',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#2F4F4F',
+        accent: '#FFD700',
+        backpack: '#8B4513',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 5, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'messy',
+        hasGlasses: false,
+        hasBackpack: true,
+        expression: 'happy',
+        posture: 'relaxed',
+      }
+    },
+    elderly: {
+      width: 6,
+      height: 13,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#C0C0C0',
+        shirt: '#8B7D7D',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#6B5D5D',
+        accent: '#D4C4A8',
+        cane: '#8B4513',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 6, sit: 2, sip: 4 },
+      features: {
+        hairStyle: 'thin',
+        hasGlasses: true,
+        hasCane: true,
+        expression: 'warm',
+        posture: 'slightly_hunched',
+      }
+    },
+    child: {
+      width: 5,
+      height: 10,
+      headSize: 6,  // Larger head ratio for child
+      bodySize: 4,
+      colors: {
+        hair: '#FFD700',
+        shirt: '#FF6347',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#4169E1',
+        accent: '#FF69B4',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 4, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'pigtails',
+        hasGlasses: false,
+        expression: 'excited',
+        posture: 'bouncy',
+      }
+    },
+    hipster: {
+      width: 6,
+      height: 13,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#6F4E37',
+        shirt: '#556B2F',
+        skin: P.SKIN_TONES?.medium || '#E8C8A0',
+        pants: '#2F4F4F',
+        accent: '#DAA520',
+        beard: '#6F4E37',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 5, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'man_bun',
+        hasGlasses: true,
+        hasBeard: true,
+        expression: 'thoughtful',
+        posture: 'casual',
+      }
+    },
+    tourist: {
+      width: 6,
+      height: 12,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#DAA520',
+        shirt: '#FF6347',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#F5F5DC',
+        accent: '#00CED1',
+        camera: '#2F4F4F',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 5, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'sun_hat',
+        hasGlasses: false,
+        hasCamera: true,
+        expression: 'curious',
+        posture: 'energetic',
+      }
+    },
+    artist: {
+      width: 6,
+      height: 13,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#9370DB',
+        shirt: '#FF1493',
+        skin: P.SKIN_TONES?.dark || '#C4A080',
+        pants: '#4B0082',
+        accent: '#00FF7F',
+        paint_splotch: '#FF4500',
+      },
+      animations: ['idle', 'walk', 'sit', 'sip'],
+      framesPerAnimation: { idle: 4, walk: 5, sit: 2, sip: 3 },
+      features: {
+        hairStyle: 'dyed',
+        hasGlasses: false,
+        hasPaintSplotches: true,
+        expression: 'dreamy',
+        posture: 'relaxed',
+      }
+    },
+    // Keep original customers for backward compatibility
     customer1: {
       width: 6,
       height: 12,

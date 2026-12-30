@@ -10,9 +10,13 @@ const pixiRenderer = fs.readFileSync('pixi_renderer.js', 'utf8');
 const sprites = fs.readFileSync('sprites.js', 'utf8');
 const effects = fs.readFileSync('effects.js', 'utf8');
 const particles = fs.readFileSync('particles.js', 'utf8');
+const tileset = fs.readFileSync('tileset.js', 'utf8');
+const objects = fs.readFileSync('objects.js', 'utf8');
 
 if (scene.includes('</' + 'script>')) console.log('WARNING: scene has closing script tag');
 if (ai.includes('</' + 'script>')) console.log('WARNING: ai has closing script tag');
+if (tileset.includes('</' + 'script>')) console.log('WARNING: tileset has closing script tag');
+if (objects.includes('</' + 'script>')) console.log('WARNING: objects has closing script tag');
 
 // Replace cafe_scene_v10.js with cafe_scene_v11.js
 html = html.replace(
@@ -30,6 +34,18 @@ html = html.replace(
 html = html.replace(
   /<script src="palette\.js"><\/script>/,
   '<' + 'script>\n' + palette + '\n</' + 'script>'
+);
+
+// Replace tileset.js (new in Week 2)
+html = html.replace(
+  /<script src="tileset\.js"><\/script>/,
+  '<' + 'script>\n' + tileset + '\n</' + 'script>'
+);
+
+// Replace objects.js (new in Week 2)
+html = html.replace(
+  /<script src="objects\.js"><\/script>/,
+  '<' + 'script>\n' + objects + '\n</' + 'script>'
 );
 
 // Replace lighting.js
