@@ -524,47 +524,53 @@
   }
 
   function drawBarista() {
-    const bx=215, by=48;
+    const bx=215, by=52;
     const breathe = Math.sin(animTime*1.8)*0.3;
     
-    fillRect(bx, by+70, 3, 20, C.baristaPants);
-    fillRect(bx+5, by+70, 3, 20, C.baristaPants);
-    fillRect(bx-1, by+90, 5, 3, '#2C2C2C');
-    fillRect(bx+4, by+90, 5, 3, '#2C2C2C');
+    // Legs - scaled from 3x20 to 2x12
+    fillRect(bx, by+52, 2, 12, C.baristaPants);
+    fillRect(bx+4, by+52, 2, 12, C.baristaPants);
+    fillRect(bx-1, by+64, 4, 2, '#2C2C2C');
+    fillRect(bx+3, by+64, 4, 2, '#2C2C2C');
     
-    fillRect(bx-1, by+30, 11, 40, C.baristaShirt);
-    fillRect(bx, by+32, 9, 36, shadeColor(C.baristaShirt,-5));
-    fillRect(bx+1, by+40, 7, 28, '#F5F0E8');
-    fillRect(bx+2, by+41, 5, 26, rgbStr(255,255,255,0.3));
-    fillRect(bx+3, by+48, 3, 3, '#FFF8E1');
+    // Body - scaled from 11x40 to 8x26
+    fillRect(bx-1, by+22, 8, 26, C.baristaShirt);
+    fillRect(bx, by+24, 6, 22, shadeColor(C.baristaShirt,-5));
+    fillRect(bx+1, by+28, 5, 16, '#F5F0E8');
+    fillRect(bx+2, by+29, 4, 14, rgbStr(255,255,255,0.3));
+    fillRect(bx+3, by+33, 2, 2, '#FFF8E1');
     
-    const armSwing = Math.sin(animTime*3)*3;
-    fillRect(bx-3, by+34+armSwing, 4, 10, C.baristaSkin);
-    pxLine(bx-3, by+36+armSwing, bx-5, by+28+armSwing, C.baristaSkin, 2);
-    const rArmY = by+34-armSwing;
-    fillRect(bx+10, rArmY, 4, 10, C.baristaSkin);
-    pxLine(bx+10, rArmY+2, bx+15, rArmY-2, C.baristaSkin, 2);
+    // Arms - scaled proportionally
+    const armSwing = Math.sin(animTime*3)*2;
+    fillRect(bx-2, by+26+armSwing, 3, 6, C.baristaSkin);
+    pxLine(bx-2, by+28+armSwing, bx-4, by+22+armSwing, C.baristaSkin, 2);
+    const rArmY = by+26-armSwing;
+    fillRect(bx+7, rArmY, 3, 6, C.baristaSkin);
+    pxLine(bx+7, rArmY+2, bx+10, rArmY-1, C.baristaSkin, 2);
     
+    // Head - scaled from 8x7 to 6x5
     const headBob = breathe;
-    fillRect(bx, by+16+headBob, 8, 7, C.baristaSkin);
-    fillRect(bx-1, by+14+headBob, 10, 3, C.baristaHair);
-    fillRect(bx, by+12+headBob, 7, 2, shadeColor(C.baristaHair,-10));
+    fillRect(bx, by+12+headBob, 6, 5, C.baristaSkin);
+    fillRect(bx-1, by+10+headBob, 8, 2, C.baristaHair);
+    fillRect(bx, by+9+headBob, 5, 1, shadeColor(C.baristaHair,-10));
     
+    // Eyes - adjusted positions
     const blink = Math.sin(animTime*4) > -0.9;
     if (blink) {
-      fillRect(bx+2, by+19+headBob, 1, 1, '#2C2C2C');
-      fillRect(bx+5, by+19+headBob, 1, 1, '#2C2C2C');
+      fillRect(bx+1, by+14+headBob, 1, 1, '#2C2C2C');
+      fillRect(bx+4, by+14+headBob, 1, 1, '#2C2C2C');
     } else {
-      pxLine(bx+2, by+19+headBob, bx+3, by+19+headBob, '#2C2C2C', 1);
-      pxLine(bx+5, by+19+headBob, bx+6, by+19+headBob, '#2C2C2C', 1);
+      pxLine(bx+1, by+14+headBob, bx+2, by+14+headBob, '#2C2C2C', 1);
+      pxLine(bx+4, by+14+headBob, bx+5, by+14+headBob, '#2C2C2C', 1);
     }
-    pxLine(bx+2, by+21+headBob, bx+5, by+21+headBob, '#C89070', 1);
-    fillRect(bx+3, by+42, 4, 3, '#FFF8E1');
-    pxLine(bx+4, by+43, bx+6, by+43, C.coffeeDark, 0.5);
+    pxLine(bx+1, by+16+headBob, bx+4, by+16+headBob, '#C89070', 1);
+    fillRect(bx+2, by+30, 3, 2, '#FFF8E1');
+    pxLine(bx+3, by+31, bx+5, by+31, C.coffeeDark, 0.5);
     
+    // Steam particles
     for (let s=0;s<4;s++) {
-      const sx = bx+12+Math.sin(animTime*5+s*2)*3;
-      const sy = by+26-s*5-Math.sin(animTime*3+s)*2;
+      const sx = bx+9+Math.sin(animTime*5+s*2)*2;
+      const sy = by+18-s*4-Math.sin(animTime*3+s)*1.5;
       fillRect(Math.round(sx), Math.round(sy), 2, 2, rgbStr(255,255,255,Math.max(0,0.3-s*0.07)));
     }
   }
