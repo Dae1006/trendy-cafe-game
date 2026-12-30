@@ -6,6 +6,8 @@ const scene = fs.readFileSync('cafe_scene_v11.js', 'utf8');
 const ai = fs.readFileSync('ai_agents.js', 'utf8');
 const pixiRenderer = fs.readFileSync('pixi_renderer.js', 'utf8');
 const sprites = fs.readFileSync('sprites.js', 'utf8');
+const effects = fs.readFileSync('effects.js', 'utf8');
+const particles = fs.readFileSync('particles.js', 'utf8');
 
 if (scene.includes('</' + 'script>')) console.log('WARNING: scene has closing script tag');
 if (ai.includes('</' + 'script>')) console.log('WARNING: ai has closing script tag');
@@ -26,6 +28,18 @@ html = html.replace(
 html = html.replace(
   /<script src="ai_agents\.js"><\/script>/,
   '<' + 'script>\n' + ai + '\n</' + 'script>'
+);
+
+// Replace effects.js
+html = html.replace(
+  /<script src="effects\.js"><\/script>/,
+  '<' + 'script>\n' + effects + '\n</' + 'script>'
+);
+
+// Replace particles.js
+html = html.replace(
+  /<script src="particles\.js"><\/script>/,
+  '<' + 'script>\n' + particles + '\n</' + 'script>'
 );
 
 // Replace PixiJS CDN and renderer scripts

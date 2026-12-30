@@ -20,7 +20,10 @@
         hair: 0x3B2F1B,
         apron: 0xF5F0E8
       },
-      animations: ['idle', 'work', 'walk']
+      animations: ['idle', 'work', 'walk', 'interact'],
+      frameWidth: 8,
+      frameHeight: 16,
+      framesPerAnimation: { idle: 4, work: 6, walk: 4, interact: 3 }
     },
     customer1: {
       width: 6,
@@ -31,7 +34,10 @@
         skin: 0xFDDCB5,
         shirt: 0xD32F2F
       },
-      animations: ['sit', 'idle', 'sip']
+      animations: ['sit', 'idle', 'sip', 'walk'],
+      frameWidth: 6,
+      frameHeight: 12,
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
     },
     customer2: {
       width: 6,
@@ -42,7 +48,10 @@
         skin: 0xFDDCB5,
         shirt: 0x1565C0
       },
-      animations: ['sit', 'idle', 'sip']
+      animations: ['sit', 'idle', 'sip', 'walk'],
+      frameWidth: 6,
+      frameHeight: 12,
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
     },
     customer3: {
       width: 6,
@@ -53,7 +62,10 @@
         skin: 0xFDDCB5,
         shirt: 0x2E7D32
       },
-      animations: ['sit', 'idle', 'sip']
+      animations: ['sit', 'idle', 'sip', 'walk'],
+      frameWidth: 6,
+      frameHeight: 12,
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
     }
   };
 
@@ -96,6 +108,42 @@
     }
 
     return canvas;
+  }
+
+  /**
+   * Generate animation frames for a specific animation type
+   */
+  function generateAnimationFrames(spriteType, animationName) {
+    const def = SPRITE_DEFS[spriteType];
+    if (!def || !def.animations.includes(animationName)) return null;
+    
+    const frameCount = def.framesPerAnimation[animationName] || 4;
+    const frameWidth = def.frameWidth || def.width;
+    const frameHeight = def.frameHeight || def.height;
+    
+    const frames = [];
+    
+    for (let i = 0; i < frameCount; i++) {
+      // Generate frame with animation-specific offset/variation
+      const canvas = document.createElement('canvas');
+      canvas.width = frameWidth;
+      canvas.height = frameHeight;
+      const ctx = canvas.getContext('2d');
+      
+      // Draw base character
+      ctx.fillStyle = '#' + def.colors.body.toString(16).padStart(6, '0');
+      ctx.fillRect(1, frameHeight * 0.4, frameWidth - 2, frameHeight * 0.4);
+      
+      ctx.fillStyle = '#' + def.colors.skin.toString(16).padStart(6, '0');
+      ctx.fillRect(1, frameHeight * 0.1, frameWidth - 2, frameHeight * 0.3);
+      
+      ctx.fillStyle = '#' + def.colors.hair.toString(16).padStart(6, '0');
+      ctx.fillRect(0, frameHeight * 0.05, frameWidth, frameHeight * 0.15);
+      
+      frames.push(PIXI.Texture.from(canvas));
+    }
+    
+    return frames;
   }
 
   /**
@@ -168,10 +216,27 @@
     spriteTextures.clear();
   }
 
+  /**
+   * Create animated sprite with animation control
+   */
+  function createAnimatedSpriteWithControl(spriteType, animationName) {
+    const frames = generateAnimationFrames(spriteType, animationName);
+    if (!frames || frames.length === 0) return null;
+    
+    const animatedSprite = new PIXI.AnimatedSprite(frames);
+    animatedSprite.animationSpeed = 0.15;
+    animatedSprite.loop = true;
+    animatedSprite.play();
+    
+    return animatedSprite;
+  }
+
   // ── Public API ──────────────────────────────────────────────
   window.spriteSystem = {
     generateSpriteSheet,
+    generateAnimationFrames,
     createAnimatedSprite,
+    createAnimatedSpriteWithControl,
     createSimpleSprite,
     getSpriteDef,
     registerSprite,

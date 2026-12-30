@@ -65,6 +65,10 @@
   let timeSpeed = 0.004;
   let particles = [];
   const MAX_PARTICLES = 80;
+  
+  // Phase 2 integration
+  let effectsInitialized = false;
+  let particleSystemEnabled = true;
 
   // ── Color Helpers ──────────────────────────────────────────
   function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
@@ -715,6 +719,12 @@
     spawnParticles(timeOfDay);
     drawParticles(ctx, P);
     drawVignette();
+    
+    // Phase 2: Update particle system if available
+    if (window.particleSystem && particleSystemEnabled) {
+      window.particleSystem.update(1/60);
+      window.particleSystem.draw(ctx, P);
+    }
   }
 
   // ── Loop ────────────────────────────────────────────────────
@@ -747,6 +757,21 @@
     animTime = 0;
     lastTs = performance.now();
     particles = [];
+    
+    // Initialize Phase 2 effects if available
+    if (window.visualEffects && !effectsInitialized) {
+      try {
+        const stage = window.pixiRenderer?.getStage?.();
+        const app = window.pixiRenderer?.getApp?.();
+        if (stage && app) {
+          window.visualEffects.init(stage, app);
+          effectsInitialized = true;
+          console.log('✅ Phase 2 effects initialized');
+        }
+      } catch (e) {
+        console.warn('⚠️ Phase 2 effects initialization failed:', e);
+      }
+    }
     
     requestAnimationFrame(loop);
   }
