@@ -493,6 +493,20 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 <script src="pixi_renderer.js"></script>
 <script src="sprites.js"></script>
 
+<!-- Loading screen removal -->
+<script>
+// Remove loading screen after all scripts load
+window.addEventListener('load', function() {
+  const loadingScreen = document.getElementById('loading-screen');
+  if (loadingScreen) {
+    loadingScreen.classList.add('fade-out');
+    setTimeout(function() {
+      loadingScreen.style.display = 'none';
+    }, 500);
+  }
+});
+</script>
+
 <!-- GSAP for animations -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 

@@ -4362,6 +4362,20 @@ if (typeof G !== 'undefined') {
 })();
 </script>
 
+<!-- Loading screen removal -->
+<script>
+// Remove loading screen after all scripts load
+window.addEventListener('load', function() {
+  const loadingScreen = document.getElementById('loading-screen');
+  if (loadingScreen) {
+    loadingScreen.classList.add('fade-out');
+    setTimeout(function() {
+      loadingScreen.style.display = 'none';
+    }, 500);
+  }
+});
+</script>
+
 <!-- GSAP for animations -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
