@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 let html = fs.readFileSync('index.html', 'utf8');
+const palette = fs.readFileSync('palette.js', 'utf8');
+const lighting = fs.readFileSync('lighting.js', 'utf8');
 const scene = fs.readFileSync('cafe_scene_v11.js', 'utf8');
 const ai = fs.readFileSync('ai_agents.js', 'utf8');
 const pixiRenderer = fs.readFileSync('pixi_renderer.js', 'utf8');
@@ -22,6 +24,18 @@ html = html.replace(
 html = html.replace(
   /<script src="cafe_scene_v11\.js"><\/script>/,
   ''
+);
+
+// Replace palette.js
+html = html.replace(
+  /<script src="palette\.js"><\/script>/,
+  '<' + 'script>\n' + palette + '\n</' + 'script>'
+);
+
+// Replace lighting.js
+html = html.replace(
+  /<script src="lighting\.js"><\/script>/,
+  '<' + 'script>\n' + lighting + '\n</' + 'script>'
 );
 
 // Replace ai_agents.js

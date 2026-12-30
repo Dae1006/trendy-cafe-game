@@ -1,0 +1,187 @@
+/**
+ * palette.js - Color Palette System for Trendy Cafe
+ * 
+ * Implements warm, cozy pixel art palette inspired by Glomzy 05 / Comfy52.
+ * All colors are desaturated and warm-shifted for a nostalgic cafe aesthetic.
+ * NO pure black (#000000), NO pure white (#FFFFFF).
+ */
+
+(function() {
+  "use strict";
+
+  // ── Primary Palette (22 colors) ─────────────────────────────
+  const PALETTE = {
+    // Base browns (wood, coffee, warmth)
+    brown1:  '#8B6F47',  // Dark wood
+    brown2:  '#A0826D',  // Medium wood
+    brown3:  '#C4A882',  // Light wood
+    brown4:  '#D4C4A8',  // Pale wood / parchment
+    
+    // Warm grays (muted, nostalgic)
+    gray1:   '#6B5D5D',  // Dark warm gray
+    gray2:   '#8B7D7D',  // Medium warm gray
+    gray3:   '#A09090',  // Light warm gray
+    
+    // Cream/white (highlights, light sources)
+    cream1:  '#F5E6D3',  // Warm cream
+    cream2:  '#FFF8DC',  // Cornsilk
+    cream3:  '#FFFACD',  // Lemon chiffon
+    
+    // Accent red (coffee, warmth, love)
+    red1:    '#8B475D',  // Muted burgundy
+    red2:    '#A05A6B',  // Soft rose
+    
+    // Cool accent (ceramic, cooling elements, sky)
+    blue1:   '#6B8CA0',  // Muted steel blue
+    blue2:   '#8BA8B8',  // Light powder blue
+    
+    // Green accent (plants, freshness, nature)
+    green1:  '#7A9B76',  // Sage green
+    green2:  '#9DB89A',  // Light sage
+  };
+
+  // ── Extended Palette (derived shades for depth) ─────────────
+  const EXTENDED = {};
+  
+  // Generate shade variants programmatically
+  function generateShades() {
+    const baseColors = Object.values(PALETTE);
+    
+    // Create 3 shade levels for each base color (darker, base, lighter)
+    baseColors.forEach(hex => {
+      const r = parseInt(hex.slice(1,3), 16);
+      const g = parseInt(hex.slice(3,5), 16);
+      const b = parseInt(hex.slice(5,7), 16);
+      
+      // Darker (shadow)
+      EXTENDED[hex + '_dark'] = '#' + [
+        Math.max(0, Math.floor(r * 0.7)),
+        Math.max(0, Math.floor(g * 0.7)),
+        Math.max(0, Math.floor(b * 0.7))
+      ].map(v => v.toString(16).padStart(2,'0')).join('');
+      
+      // Lighter (highlight)
+      EXTENDED[hex + '_light'] = '#' + [
+        Math.min(255, Math.floor(r + (255 - r) * 0.3)),
+        Math.min(255, Math.floor(g + (255 - g) * 0.3)),
+        Math.min(255, Math.floor(b + (255 - b) * 0.3))
+      ].map(v => v.toString(16).padStart(2,'0')).join('');
+    });
+  }
+  
+  generateShades();
+
+  // ── Skin Tones (derived from warm palette) ──────────────────
+  const SKIN_TONES = {
+    light:  '#FDDCB5',
+    medium: '#E8C8A0',
+    dark:   '#C4A080',
+  };
+
+  // ── Time-of-Day Color Presets ───────────────────────────────
+  const TIME_PRESETS = {
+    morning: {
+      sky: ['#B8D4E8', '#D4E8F0', '#E8F4FF'],
+      ambient: '#FFF8DC',
+      warmth: 0.8,
+      brightness: 0.9,
+    },
+    afternoon: {
+      sky: ['#87CEEB', '#B0E0F0', '#D6F0FF'],
+      ambient: '#FFFACD',
+      warmth: 0.9,
+      brightness: 1.0,
+    },
+    evening: {
+      sky: ['#FF6B35', '#FF9966', '#FFD4A0'],
+      ambient: '#FFD700',
+      warmth: 1.0,
+      brightness: 0.7,
+    },
+    night: {
+      sky: ['#0D1B2A', '#1B2838', '#2C3E50'],
+      ambient: '#483D8B',
+      warmth: 0.4,
+      brightness: 0.3,
+    },
+  };
+
+  // ── Utility Functions ────────────────────────────────────────
+  
+  /**
+   * Convert hex to RGB components
+   */
+  function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1,3), 16);
+    const g = parseInt(hex.slice(3,5), 16);
+    const b = parseInt(hex.slice(5,7), 16);
+    return { r, g, b };
+  }
+  
+  /**
+   * Convert RGB to hex string
+   */
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(v => 
+      Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')
+    ).join('');
+  }
+  
+  /**
+   * Lerp between two hex colors
+   */
+  function lerpColor(hex1, hex2, t) {
+    const c1 = hexToRgb(hex1);
+    const c2 = hexToRgb(hex2);
+    return rgbToHex(
+      c1.r + (c2.r - c1.r) * t,
+      c1.g + (c2.g - c1.g) * t,
+      c1.b + (c2.b - c1.b) * t
+    );
+  }
+  
+  /**
+   * Apply warmth shift to a color (toward warm orange)
+   */
+  function applyWarmth(hex, warmth) {
+    const { r, g, b } = hexToRgb(hex);
+    const warmR = Math.min(255, r + (255 - r) * warmth * 0.1);
+    const warmG = Math.min(255, g + warmth * 0.05);
+    const warmB = Math.max(0, b - warmth * 0.1);
+    return rgbToHex(warmR, warmG, warmB);
+  }
+  
+  /**
+   * Get color by key from palette or extended
+   */
+  function getColor(key) {
+    return PALETTE[key] || EXTENDED[key] || SKIN_TONES[key] || '#FF00FF';
+  }
+  
+  /**
+   * Get time-of-day preset colors
+   */
+  function getTimePreset(preset) {
+    return TIME_PRESETS[preset] || TIME_PRESETS.afternoon;
+  }
+
+  // ── Public API ──────────────────────────────────────────────
+  window.palette = {
+    // Base colors
+    PALETTE,
+    EXTENDED,
+    SKIN_TONES,
+    TIME_PRESETS,
+    
+    // Utility functions
+    hexToRgb,
+    rgbToHex,
+    lerpColor,
+    applyWarmth,
+    getColor,
+    getTimePreset,
+  };
+
+  console.log('🎨 Palette system loaded:', Object.keys(PALETTE).length, 'base colors');
+
+})();

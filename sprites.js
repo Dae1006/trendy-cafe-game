@@ -1,226 +1,357 @@
 /**
- * sprites.js - Sprite Generation and Animation System
+ * sprites.js - Character Sprite Generation and Animation System
  * 
- * Creates placeholder sprite sheets programmatically for characters.
- * Provides AnimatedSprite infrastructure for future Aseprite sprites.
+ * Creates procedural pixel art character sprites with:
+ * - Proper chibi proportions (head:body = 1:1.5)
+ * - Idle animations (breathing motion)
+ * - Walk cycle animations
+ * - Expression system (happy, neutral, surprised)
+ * - Warm palette integration
  */
 
 (function() {
   "use strict";
 
-  // ── Sprite Definitions ──────────────────────────────────────
-  const SPRITE_DEFS = {
+  // ── Palette Reference ────────────────────────────────────────
+  const P = window.palette || {
+    PALETTE: {
+      brown1: '#8B6F47', brown2: '#A0826D', brown3: '#C4A882', brown4: '#D4C4A8',
+      gray1: '#6B5D5D', gray2: '#8B7D7D', gray3: '#A09090',
+      cream1: '#F5E6D3', cream2: '#FFF8DC', cream3: '#FFFACD',
+      red1: '#8B475D', red2: '#A05A6B',
+      blue1: '#6B8CA0', blue2: '#8BA8B8',
+      green1: '#7A9B76', green2: '#9DB89A',
+    }
+  };
+
+  // ── Character Definitions ────────────────────────────────────
+  const CHARACTER_TYPES = {
     barista: {
       width: 8,
       height: 16,
+      headSize: 6,
+      bodySize: 8,
       colors: {
-        skin: 0xFDDCB5,
-        shirt: 0x2C5F7C,
-        pants: 0x3B3B3F,
-        hair: 0x3B2F1B,
-        apron: 0xF5F0E8
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        shirt: '#2C5F7C',
+        pants: '#3B3B3F',
+        hair: '#3B2F1B',
+        apron: P.PALETTE.cream1 || '#F5F0E8',
+        accent: P.PALETTE.brown1 || '#8B6F47',
       },
       animations: ['idle', 'work', 'walk', 'interact'],
-      frameWidth: 8,
-      frameHeight: 16,
-      framesPerAnimation: { idle: 4, work: 6, walk: 4, interact: 3 }
+      framesPerAnimation: { idle: 4, work: 6, walk: 4, interact: 3 },
+      features: {
+        hairStyle: 'short',
+        hasApron: true,
+        hasNameTag: true,
+        expression: 'neutral',
+      }
     },
     customer1: {
       width: 6,
       height: 12,
+      headSize: 5,
+      bodySize: 6,
       colors: {
-        hair: 0xE8C87A,
-        body: 0xFFD700,
-        skin: 0xFDDCB5,
-        shirt: 0xD32F2F
+        hair: '#E8C87A',
+        shirt: '#D32F2F',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#5C6B7A',
+        accent: P.PALETTE.red1 || '#8B475D',
       },
       animations: ['sit', 'idle', 'sip', 'walk'],
-      frameWidth: 6,
-      frameHeight: 12,
-      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 },
+      features: {
+        hairStyle: 'long',
+        hasGlasses: false,
+        expression: 'happy',
+      }
     },
     customer2: {
       width: 6,
       height: 12,
+      headSize: 5,
+      bodySize: 6,
       colors: {
-        hair: 0x5C4033,
-        body: 0x8B6914,
-        skin: 0xFDDCB5,
-        shirt: 0x1565C0
+        hair: '#5C4033',
+        shirt: '#1565C0',
+        skin: P.SKIN_TONES?.medium || '#E8C8A0',
+        pants: '#333333',
+        accent: P.PALETTE.blue1 || '#6B8CA0',
       },
       animations: ['sit', 'idle', 'sip', 'walk'],
-      frameWidth: 6,
-      frameHeight: 12,
-      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 },
+      features: {
+        hairStyle: 'short',
+        hasGlasses: true,
+        expression: 'neutral',
+      }
     },
     customer3: {
       width: 6,
       height: 12,
+      headSize: 5,
+      bodySize: 6,
       colors: {
-        hair: 0xDAA520,
-        body: 0x333333,
-        skin: 0xFDDCB5,
-        shirt: 0x2E7D32
+        hair: '#DAA520',
+        shirt: '#2E7D32',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#4A4A4A',
+        accent: P.PALETTE.green1 || '#7A9B76',
       },
       animations: ['sit', 'idle', 'sip', 'walk'],
-      frameWidth: 6,
-      frameHeight: 12,
-      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 }
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 },
+      features: {
+        hairStyle: 'curly',
+        hasGlasses: false,
+        expression: 'surprised',
+      }
+    },
+    customer4: {
+      width: 6,
+      height: 12,
+      headSize: 5,
+      bodySize: 6,
+      colors: {
+        hair: '#6F4E37',
+        shirt: '#9C27B0',
+        skin: P.SKIN_TONES?.dark || '#C4A080',
+        pants: '#2C2C2C',
+        accent: P.PALETTE.red2 || '#A05A6B',
+      },
+      animations: ['sit', 'idle', 'sip', 'walk'],
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 },
+      features: {
+        hairStyle: 'bun',
+        hasGlasses: false,
+        expression: 'happy',
+      }
+    },
+    customer5: {
+      width: 6,
+      height: 12,
+      headSize: 6,  // Larger head for child character
+      bodySize: 5,
+      colors: {
+        hair: '#FFB6C1',
+        shirt: '#FFD700',
+        skin: P.SKIN_TONES?.light || '#FDDCB5',
+        pants: '#4169E1',
+        accent: P.PALETTE.cream2 || '#FFF8DC',
+      },
+      animations: ['sit', 'idle', 'sip', 'walk'],
+      framesPerAnimation: { sit: 2, idle: 3, sip: 4, walk: 4 },
+      features: {
+        hairStyle: 'pigtails',
+        hasGlasses: false,
+        expression: 'happy',
+      }
     }
   };
 
   // ── Texture Cache ───────────────────────────────────────────
-  const spriteTextures = new Map();
+  const textureCache = new Map();
+  const animationCache = new Map();
 
-  /**
-   * Generate a sprite sheet for a character type
-   */
-  function generateSpriteSheet(spriteType, frameWidth, frameHeight, frameCount) {
-    const def = SPRITE_DEFS[spriteType];
+  // ── Sprite Drawing Helpers ──────────────────────────────────
+  
+  function drawPixelRect(ctx, x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function drawHair(ctx, x, y, width, style, color) {
+    switch(style) {
+      case 'short':
+        drawPixelRect(ctx, x, y, width, 2, color);
+        drawPixelRect(ctx, x-1, y+1, width+2, 1, color);
+        break;
+      case 'long':
+        drawPixelRect(ctx, x-1, y, width+2, 3, color);
+        drawPixelRect(ctx, x-1, y+2, 2, 4, color);
+        drawPixelRect(ctx, x+width-1, y+2, 2, 4, color);
+        break;
+      case 'curly':
+        drawPixelRect(ctx, x, y-1, width, 3, color);
+        drawPixelRect(ctx, x-1, y, 1, 2, color);
+        drawPixelRect(ctx, x+width, y, 1, 2, color);
+        break;
+      case 'bun':
+        drawPixelRect(ctx, x, y, width, 2, color);
+        drawPixelRect(ctx, x+Math.floor(width/2)-1, y-2, 3, 3, color);
+        break;
+      case 'pigtails':
+        drawPixelRect(ctx, x, y, width, 2, color);
+        drawPixelRect(ctx, x-2, y+1, 2, 3, color);
+        drawPixelRect(ctx, x+width, y+1, 2, 3, color);
+        break;
+      default:
+        drawPixelRect(ctx, x, y, width, 2, color);
+    }
+  }
+
+  function drawFace(ctx, x, y, width, height, expression, skinColor) {
+    // Face base
+    drawPixelRect(ctx, x, y, width, height, skinColor);
+    
+    // Eyes
+    const eyeY = y + Math.floor(height * 0.4);
+    const eyeColor = '#2C2C2C';
+    
+    switch(expression) {
+      case 'happy':
+        drawPixelRect(ctx, x+1, eyeY, 1, 1, eyeColor);
+        drawPixelRect(ctx, x+width-2, eyeY, 1, 1, eyeColor);
+        // Smile
+        drawPixelRect(ctx, x+Math.floor(width/2)-1, eyeY+2, 3, 1, '#C89070');
+        break;
+      case 'surprised':
+        drawPixelRect(ctx, x+1, eyeY-1, 2, 2, eyeColor);
+        drawPixelRect(ctx, x+width-3, eyeY-1, 2, 2, eyeColor);
+        // O mouth
+        drawPixelRect(ctx, x+Math.floor(width/2)-1, eyeY+2, 2, 2, '#C89070');
+        break;
+      case 'neutral':
+      default:
+        drawPixelRect(ctx, x+1, eyeY, 1, 1, eyeColor);
+        drawPixelRect(ctx, x+width-2, eyeY, 1, 1, eyeColor);
+        // Neutral mouth
+        drawPixelRect(ctx, x+Math.floor(width/2)-1, eyeY+2, 2, 1, '#C89070');
+    }
+  }
+
+  function drawBody(ctx, x, y, width, height, shirtColor, pantsColor, hasApron) {
+    // Body/torso
+    drawPixelRect(ctx, x, y, width, height, shirtColor);
+    
+    // Apron overlay
+    if (hasApron) {
+      const apronColor = '#F5F0E8';
+      drawPixelRect(ctx, x+1, y+1, width-2, height-2, apronColor);
+      drawPixelRect(ctx, x+Math.floor(width/2)-1, y+Math.floor(height/2), 2, 2, '#FFF8E1');
+    }
+    
+    // Pants (lower portion)
+    drawPixelRect(ctx, x, y+height, width, 3, pantsColor);
+  }
+
+  function drawArms(ctx, x, y, width, skinColor, armSwing) {
+    // Left arm
+    drawPixelRect(ctx, x-2, y+2+armSwing, 2, 4, skinColor);
+    // Right arm  
+    drawPixelRect(ctx, x+width, y+2-armSwing, 2, 4, skinColor);
+  }
+
+  // ── Character Frame Generator ────────────────────────────────
+  
+  function generateCharacterFrame(charType, frameIndex, animation, totalFrames) {
+    const def = CHARACTER_TYPES[charType];
     if (!def) return null;
+    
+    const canvas = document.createElement('canvas');
+    canvas.width = def.width;
+    canvas.height = def.height;
+    const ctx = canvas.getContext('2d');
+    
+    const { width, height, headSize, bodySize, colors, features } = def;
+    
+    // Animation offsets
+    let breatheOffset = 0;
+    let armSwing = 0;
+    let headBob = 0;
+    
+    if (animation === 'idle') {
+      // Breathing motion (subtle vertical shift)
+      breatheOffset = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 0.5;
+      headBob = breatheOffset * 0.3;
+    } else if (animation === 'walk') {
+      // Walk cycle bobbing
+      headBob = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 1;
+      armSwing = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 2;
+    } else if (animation === 'work') {
+      // Working animation (arm movement)
+      armSwing = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 3;
+    }
+    
+    const baseY = Math.round(headBob);
+    
+    // Draw hair (back layer)
+    drawHair(ctx, 1, baseY, width - 2, features.hairStyle, colors.hair);
+    
+    // Draw face
+    drawFace(ctx, 1, baseY + 2, width - 2, headSize - 2, features.expression, colors.skin);
+    
+    // Draw body
+    drawBody(ctx, 1, baseY + headSize, width - 2, bodySize, colors.shirt, colors.pants, features.hasApron);
+    
+    // Draw arms
+    drawArms(ctx, 1, baseY + headSize + 1, width - 2, colors.skin, armSwing);
+    
+    // Draw legs (simple)
+    drawPixelRect(ctx, 1, baseY + headSize + bodySize + 3, 2, 3, colors.pants);
+    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize + 3, 2, 3, colors.pants);
+    
+    // Draw shoes
+    drawPixelRect(ctx, 0, baseY + headSize + bodySize + 6, 3, 2, '#2C2C2C');
+    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize + 6, 3, 2, '#2C2C2C');
+    
+    return canvas;
+  }
 
+  // ── Sprite Sheet Generator ───────────────────────────────────
+  
+  function generateSpriteSheet(charType, animationName) {
+    const def = CHARACTER_TYPES[charType];
+    if (!def) return null;
+    
+    const frameCount = def.framesPerAnimation[animationName] || 4;
+    const frameWidth = def.width;
+    const frameHeight = def.height;
+    
     const canvas = document.createElement('canvas');
     canvas.width = frameWidth * frameCount;
     canvas.height = frameHeight;
     const ctx = canvas.getContext('2d');
-
-    // Draw placeholder frames (colored rectangles)
-    for (let frame = 0; frame < frameCount; frame++) {
-      const x = frame * frameWidth;
-      
-      // Draw body (simple rectangle)
-      ctx.fillStyle = '#' + def.colors.body.toString(16).padStart(6, '0');
-      ctx.fillRect(x + 1, frameHeight * 0.4, frameWidth - 2, frameHeight * 0.4);
-      
-      // Draw head
-      ctx.fillStyle = '#' + def.colors.skin.toString(16).padStart(6, '0');
-      ctx.fillRect(x + 1, frameHeight * 0.1, frameWidth - 2, frameHeight * 0.3);
-      
-      // Draw hair
-      ctx.fillStyle = '#' + def.colors.hair.toString(16).padStart(6, '0');
-      ctx.fillRect(x, frameHeight * 0.05, frameWidth, frameHeight * 0.15);
-      
-      // Frame indicator (for debugging)
-      if (frame > 0) {
-        ctx.strokeStyle = '#FF0000';
-        ctx.strokeRect(x, 0, frameWidth, frameHeight);
+    
+    for (let i = 0; i < frameCount; i++) {
+      const frame = generateCharacterFrame(charType, i, animationName, frameCount);
+      if (frame) {
+        ctx.drawImage(frame, i * frameWidth, 0);
       }
     }
-
+    
     return canvas;
   }
 
-  /**
-   * Generate animation frames for a specific animation type
-   */
-  function generateAnimationFrames(spriteType, animationName) {
-    const def = SPRITE_DEFS[spriteType];
+  // ── Animation Frame Generator ────────────────────────────────
+  
+  function generateAnimationFrames(charType, animationName) {
+    const def = CHARACTER_TYPES[charType];
     if (!def || !def.animations.includes(animationName)) return null;
     
     const frameCount = def.framesPerAnimation[animationName] || 4;
-    const frameWidth = def.frameWidth || def.width;
-    const frameHeight = def.frameHeight || def.height;
-    
     const frames = [];
     
     for (let i = 0; i < frameCount; i++) {
-      // Generate frame with animation-specific offset/variation
-      const canvas = document.createElement('canvas');
-      canvas.width = frameWidth;
-      canvas.height = frameHeight;
-      const ctx = canvas.getContext('2d');
-      
-      // Draw base character
-      ctx.fillStyle = '#' + def.colors.body.toString(16).padStart(6, '0');
-      ctx.fillRect(1, frameHeight * 0.4, frameWidth - 2, frameHeight * 0.4);
-      
-      ctx.fillStyle = '#' + def.colors.skin.toString(16).padStart(6, '0');
-      ctx.fillRect(1, frameHeight * 0.1, frameWidth - 2, frameHeight * 0.3);
-      
-      ctx.fillStyle = '#' + def.colors.hair.toString(16).padStart(6, '0');
-      ctx.fillRect(0, frameHeight * 0.05, frameWidth, frameHeight * 0.15);
-      
-      frames.push(PIXI.Texture.from(canvas));
+      const frame = generateCharacterFrame(charType, i, animationName, frameCount);
+      if (frame && typeof PIXI !== 'undefined') {
+        frames.push(PIXI.Texture.from(frame));
+      }
     }
     
     return frames;
   }
 
-  /**
-   * Create animated sprite from sprite sheet
-   */
-  function createAnimatedSprite(spriteType, frameCount, frameWidth, frameHeight) {
-    const sheetCanvas = generateSpriteSheet(spriteType, frameWidth, frameHeight, frameCount);
-    if (!sheetCanvas) return null;
-
-    const texture = PIXI.Texture.from(sheetCanvas);
-    const spritesheet = new PIXI.AnimatedSprite(
-      createFramesFromSheet(texture, frameCount, frameWidth, frameHeight)
-    );
-    
-    spritesheet.animationSpeed = 0.15;
-    spritesheet.loop = true;
-    spritesheet.play();
-
-    return spritesheet;
-  }
-
-  /**
-   * Create frame textures from sprite sheet
-   */
-  function createFramesFromSheet(texture, frameCount, frameWidth, frameHeight) {
-    const frames = [];
-    for (let i = 0; i < frameCount; i++) {
-      const frame = new PIXI.Texture({
-        source: texture.source,
-        frame: new PIXI.Rectangle(i * frameWidth, 0, frameWidth, frameHeight)
-      });
-      frames.push(frame);
+  // ── Animated Sprite Creator ──────────────────────────────────
+  
+  function createAnimatedSprite(charType, animationName) {
+    if (typeof PIXI === 'undefined') {
+      console.warn('PIXI not available for animated sprite');
+      return null;
     }
-    return frames;
-  }
-
-  /**
-   * Create a simple colored sprite (for basic characters)
-   */
-  function createSimpleSprite(color, width, height) {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
     
-    ctx.fillStyle = '#' + color.toString(16).padStart(6, '0');
-    ctx.fillRect(0, 0, width, height);
-
-    return PIXI.Texture.from(canvas);
-  }
-
-  /**
-   * Get sprite definition
-   */
-  function getSpriteDef(spriteType) {
-    return SPRITE_DEFS[spriteType];
-  }
-
-  /**
-   * Register custom sprite definition
-   */
-  function registerSprite(spriteType, def) {
-    SPRITE_DEFS[spriteType] = def;
-  }
-
-  /**
-   * Clear texture cache
-   */
-  function clearCache() {
-    spriteTextures.clear();
-  }
-
-  /**
-   * Create animated sprite with animation control
-   */
-  function createAnimatedSpriteWithControl(spriteType, animationName) {
-    const frames = generateAnimationFrames(spriteType, animationName);
+    const frames = generateAnimationFrames(charType, animationName);
     if (!frames || frames.length === 0) return null;
     
     const animatedSprite = new PIXI.AnimatedSprite(frames);
@@ -231,16 +362,69 @@
     return animatedSprite;
   }
 
+  // ── Canvas-Based Sprite Renderer (for cafe_scene_v11) ───────
+  
+  function drawCharacterToContext(ctx, charType, x, y, scale, animationName, frameIndex, totalFrames) {
+    const def = CHARACTER_TYPES[charType];
+    if (!def) return;
+    
+    const frame = generateCharacterFrame(charType, frameIndex, animationName, totalFrames);
+    if (frame) {
+      ctx.drawImage(frame, x * scale, y * scale, def.width * scale, def.height * scale);
+    }
+  }
+
+  // ── Get Character Definition ─────────────────────────────────
+  
+  function getCharacterDef(charType) {
+    return CHARACTER_TYPES[charType];
+  }
+
+  // ── Register Custom Character ────────────────────────────────
+  
+  function registerCharacter(charType, def) {
+    CHARACTER_TYPES[charType] = def;
+  }
+
+  // ── Get Available Character Types ────────────────────────────
+  
+  function getCharacterTypes() {
+    return Object.keys(CHARACTER_TYPES);
+  }
+
+  // ── Clear Cache ──────────────────────────────────────────────
+  
+  function clearCache() {
+    textureCache.clear();
+    animationCache.clear();
+  }
+
   // ── Public API ──────────────────────────────────────────────
   window.spriteSystem = {
+    // Character definitions
+    CHARACTER_TYPES,
+    getCharacterDef,
+    registerCharacter,
+    getCharacterTypes,
+    
+    // Sprite generation
     generateSpriteSheet,
     generateAnimationFrames,
+    generateCharacterFrame,
+    
+    // Animated sprites (requires PIXI)
     createAnimatedSprite,
-    createAnimatedSpriteWithControl,
-    createSimpleSprite,
-    getSpriteDef,
-    registerSprite,
-    clearCache
+    
+    // Canvas drawing (for cafe_scene_v11)
+    drawCharacterToContext,
+    
+    // Utilities
+    clearCache,
+    
+    // Legacy compatibility
+    getSpriteDef: getCharacterDef,
   };
+
+  console.log('👤 Sprite system loaded:', Object.keys(CHARACTER_TYPES).length, 'character types');
 
 })();
