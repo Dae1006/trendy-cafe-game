@@ -417,45 +417,71 @@
     
     const { width, height, headSize, bodySize, colors, features } = def;
     
-    // Animation offsets
+    // Animation offsets with enhanced motion (Week 4)
     let breatheOffset = 0;
     let armSwing = 0;
     let headBob = 0;
+    let bodySquash = 1;  // Week 4: squash and stretch
+    let secondaryMotion = 0;  // Week 4: hair/clothing sway
+    
+    const phase = (frameIndex / totalFrames) * Math.PI * 2;
     
     if (animation === 'idle') {
-      // Breathing motion (subtle vertical shift)
-      breatheOffset = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 0.5;
+      // Enhanced breathing motion with secondary motion
+      breatheOffset = Math.sin(phase) * 0.5;
       headBob = breatheOffset * 0.3;
+      secondaryMotion = Math.sin(phase * 0.5) * 0.3;  // Gentle sway
+      bodySquash = 1 + Math.sin(phase) * 0.02;  // Subtle squash
     } else if (animation === 'walk') {
-      // Walk cycle bobbing
-      headBob = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 1;
-      armSwing = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 2;
+      // Walk cycle with bobbing and arm swing
+      headBob = Math.sin(phase) * 1;
+      armSwing = Math.sin(phase) * 2;
+      secondaryMotion = Math.sin(phase * 2) * 0.5;  // Hair bounce
+      bodySquash = 1 + Math.abs(Math.sin(phase)) * 0.03;  // Walk squash
     } else if (animation === 'work') {
-      // Working animation (arm movement)
-      armSwing = Math.sin((frameIndex / totalFrames) * Math.PI * 2) * 3;
+      // Working animation with emphasis
+      armSwing = Math.sin(phase) * 3;
+      breatheOffset = Math.sin(phase * 2) * 0.3;
+      secondaryMotion = Math.sin(phase) * 0.4;
+    } else if (animation === 'sit') {
+      // Sitting animation - more settled
+      breatheOffset = Math.sin(phase) * 0.3;
+      headBob = breatheOffset * 0.2;
+      bodySquash = 1.02;  // Slightly compressed when sitting
+    } else if (animation === 'sip') {
+      // Sipping animation - subtle head tilt
+      headBob = Math.sin(phase) * 0.5;
+      breatheOffset = Math.sin(phase * 0.5) * 0.2;
+      secondaryMotion = Math.sin(phase) * 0.2;
+    } else if (animation === 'interact') {
+      // Interaction animation - reaching gesture
+      armSwing = Math.sin(phase) * 4;
+      headBob = Math.sin(phase * 0.5) * 0.5;
+      bodySquash = 1 + Math.sin(phase) * 0.04;  // More expressive
     }
     
     const baseY = Math.round(headBob);
+    const squashY = Math.round(bodySquash);
     
-    // Draw hair (back layer)
-    drawHair(ctx, 1, baseY, width - 2, features.hairStyle, colors.hair);
+    // Draw hair with secondary motion (Week 4)
+    drawHair(ctx, 1 + secondaryMotion * 0.5, baseY, width - 2, features.hairStyle, colors.hair);
     
-    // Draw face
+    // Draw face with expression-based squash
     drawFace(ctx, 1, baseY + 2, width - 2, headSize - 2, features.expression, colors.skin);
     
-    // Draw body
-    drawBody(ctx, 1, baseY + headSize, width - 2, bodySize, colors.shirt, colors.pants, features.hasApron);
+    // Draw body with squash effect
+    drawBody(ctx, 1, baseY + headSize, width - 2, bodySize * squashY, colors.shirt, colors.pants, features.hasApron);
     
-    // Draw arms
+    // Draw arms with enhanced swing
     drawArms(ctx, 1, baseY + headSize + 1, width - 2, colors.skin, armSwing);
     
     // Draw legs (simple)
-    drawPixelRect(ctx, 1, baseY + headSize + bodySize + 3, 2, 3, colors.pants);
-    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize + 3, 2, 3, colors.pants);
+    drawPixelRect(ctx, 1, baseY + headSize + bodySize * squashY + 3, 2, 3, colors.pants);
+    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize * squashY + 3, 2, 3, colors.pants);
     
     // Draw shoes
-    drawPixelRect(ctx, 0, baseY + headSize + bodySize + 6, 3, 2, '#2C2C2C');
-    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize + 6, 3, 2, '#2C2C2C');
+    drawPixelRect(ctx, 0, baseY + headSize + bodySize * squashY + 6, 3, 2, '#2C2C2C');
+    drawPixelRect(ctx, width - 3, baseY + headSize + bodySize * squashY + 6, 3, 2, '#2C2C2C');
     
     return canvas;
   }

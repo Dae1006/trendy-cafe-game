@@ -13,19 +13,26 @@
   let lightSources = [];
   let ambientColor = { r: 255, g: 220, b: 180 };
   let ambientIntensity = 1.0;
+  let weatherEffect = 'clear'; // clear, rain, fog, snow
+  let weatherIntensity = 0;
 
-  // ── Time-of-Day Color Mapping ──────────────────────────────
+  // ── Time-of-Day Color Mapping (Enhanced 8-stop cycle) ──────
   const TIME_COLORS = {
     // t: [skyTop, skyMid, skyBot, ambientR, ambientG, ambientB, intensity]
-    0.0:  ['#0D1B2A','#1B2838','#2C3E50', 40, 40, 80, 0.3],   // Midnight
-    0.15: ['#1A1A3E','#2C2C5E','#3E3E7E', 60, 60, 100, 0.4],  // Late night
-    0.25: ['#4A3060','#6B4080','#8B50A0', 100, 80, 120, 0.5], // Dawn
-    0.35: ['#FF6B35','#FF9966','#FFD4A0', 255, 180, 100, 0.8], // Sunrise
-    0.5:  ['#87CEEB','#B0E0F0','#D6F0FF', 255, 255, 220, 1.0], // Noon
-    0.65: ['#FFB366','#FFC999','#FFDDB3', 255, 220, 150, 0.9], // Afternoon
-    0.75: ['#FF6B35','#FF8C42','#FFB366', 255, 150, 80, 0.7],  // Sunset
-    0.85: ['#2C1A4A','#3E2C5E','#5A3E7E', 80, 60, 100, 0.4],   // Dusk
-    1.0:  ['#0D1B2A','#1B2838','#2C3E50', 40, 40, 80, 0.3],    // Midnight (loop)
+    0.0:  ['#0D1B2A','#1B2838','#2C3E50', 40, 40, 80, 0.25],   // Midnight
+    0.1:  ['#1A1A3E','#2C2C5E','#3E3E7E', 50, 50, 90, 0.3],    // Late night
+    0.2:  ['#2C1A4A','#4A2C6A','#6A3E8A', 70, 50, 100, 0.35],  // Pre-dawn
+    0.28: ['#4A3060','#6B4080','#8B50A0', 100, 80, 120, 0.45], // Dawn
+    0.35: ['#FF6B35','#FF9966','#FFD4A0', 255, 180, 100, 0.75], // Sunrise
+    0.42: ['#FFB366','#FFC999','#FFDDB3', 255, 220, 150, 0.85], // Morning
+    0.5:  ['#87CEEB','#B0E0F0','#D6F0FF', 255, 255, 220, 1.0],  // Noon
+    0.58: ['#87CEEB','#A8D8EA','#C8E8F8', 250, 250, 210, 0.95], // Early afternoon
+    0.65: ['#FFB366','#FFC999','#FFDDB3', 255, 220, 150, 0.85], // Late afternoon
+    0.72: ['#FF8C42','#FF6B35','#FF4500', 255, 160, 100, 0.7],  // Golden hour
+    0.8:  ['#FF6B35','#FF8C42','#FFB366', 255, 150, 80, 0.6],   // Sunset
+    0.88: ['#2C1A4A','#3E2C5E','#5A3E7E', 80, 60, 100, 0.4],    // Dusk
+    0.95: ['#1A1A3E','#2C2C5E','#3E3E7E', 50, 50, 90, 0.3],     // Evening
+    1.0:  ['#0D1B2A','#1B2838','#2C3E50', 40, 40, 80, 0.25],    // Midnight (loop)
   };
 
   // ── Light Source Types ──────────────────────────────────────
@@ -56,6 +63,21 @@
       intensity: 0.7,
       radius: 30,
       flicker: 0.5,
+      falloff: 'radial',
+    },
+    // Week 4: Weather-based lights
+    moonlight: {
+      color: [180, 200, 255],
+      intensity: 0.3,
+      radius: 80,
+      flicker: 0.05,
+      falloff: 'radial',
+    },
+    lantern: {
+      color: [255, 180, 80],
+      intensity: 0.9,
+      radius: 35,
+      flicker: 0.2,
       falloff: 'radial',
     },
   };
@@ -219,6 +241,54 @@
     return gradient;
   }
 
+  // ── Weather Effects ────────────────────────────────────────
+  function setWeather(type, intensity = 1.0) {
+    weatherEffect = type;
+    weatherIntensity = Math.max(0, Math.min(1, intensity));
+  }
+
+  function getWeather() {
+    return { type: weatherEffect, intensity: weatherIntensity };
+  }
+
+  function drawWeatherOverlay(ctx, x, y, w, h, time) {
+    if (weatherEffect === 'clear' || weatherIntensity <= 0) return;
+    
+    const alpha = weatherIntensity;
+    
+    if (weatherEffect === 'rain') {
+      // Rain streaks
+      for (let i = 0; i < 30 * alpha; i++) {
+        const rx = x + ((time * 100 + i * 37) % w);
+        const ry = y + ((time * 200 + i * 53) % h);
+        ctx.fillStyle = `rgba(174,194,224,${0.3 * alpha})`;
+        ctx.fillRect(rx, ry, 1, 4);
+      }
+    } else if (weatherEffect === 'fog') {
+      // Fog overlay
+      ctx.fillStyle = `rgba(200,200,210,${0.1 * alpha})`;
+      ctx.fillRect(x, y, w, h);
+      
+      // Fog wisps
+      for (let i = 0; i < 5; i++) {
+        const fx = x + Math.sin(time * 0.5 + i) * w * 0.3 + w * 0.5;
+        const fy = y + h * 0.3 + i * h * 0.1;
+        const fw = 40 + Math.sin(time + i) * 20;
+        ctx.fillStyle = `rgba(220,220,230,${0.05 * alpha})`;
+        ctx.fillRect(fx - fw/2, fy, fw, 8);
+      }
+    } else if (weatherEffect === 'snow') {
+      // Snowflakes
+      for (let i = 0; i < 20 * alpha; i++) {
+        const sx = x + ((time * 30 + i * 73) % w);
+        const sy = y + ((time * 50 + i * 97) % h);
+        const size = 1 + (i % 3);
+        ctx.fillStyle = `rgba(255,255,255,${0.6 * alpha})`;
+        ctx.fillRect(sx, sy, size, size);
+      }
+    }
+  }
+
   // ── Public API ──────────────────────────────────────────────
   window.lightingSystem = {
     // State
@@ -235,6 +305,11 @@
     
     // Effects
     getAmbientGradient,
+    
+    // Weather
+    setWeather,
+    getWeather,
+    drawWeatherOverlay,
     
     // Utilities
     lerp,

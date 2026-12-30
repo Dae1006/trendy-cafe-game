@@ -12,6 +12,7 @@ const effects = fs.readFileSync('effects.js', 'utf8');
 const particles = fs.readFileSync('particles.js', 'utf8');
 const tileset = fs.readFileSync('tileset.js', 'utf8');
 const objects = fs.readFileSync('objects.js', 'utf8');
+const environment = fs.readFileSync('environment.js', 'utf8');  // Week 4: Environmental storytelling
 
 if (scene.includes('</' + 'script>')) console.log('WARNING: scene has closing script tag');
 if (ai.includes('</' + 'script>')) console.log('WARNING: ai has closing script tag');
@@ -46,6 +47,12 @@ html = html.replace(
 html = html.replace(
   /<script src="objects\.js"><\/script>/,
   '<' + 'script>\n' + objects + '\n</' + 'script>'
+);
+
+// Replace environment.js (new in Week 4)
+html = html.replace(
+  /<script src="environment\.js"><\/script>/,
+  '<' + 'script>\n' + environment + '\n</' + 'script>'
 );
 
 // Replace lighting.js

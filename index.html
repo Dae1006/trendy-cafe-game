@@ -3,11 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>☕ Trendy Cafe - V9 Ultimate</title>
+<title>☕ Trendy Cafe - V12 Ultimate</title>
 <style>
+/* Week 4: Pixel-art consistent UI with warm cozy theme */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 *{margin:0;padding:0;box-sizing:border-box;overflow-x:hidden}
 html{overflow-x:hidden;position:relative}
-body{font-family:'Courier New',monospace;background:#0d0d1a;color:#e8e8e8;max-width:480px;margin:0 auto;min-height:100vh;font-size:12px;overflow-x:hidden;position:relative}
+body{
+  font-family:'Courier New',monospace;
+  background:linear-gradient(180deg,#1a0f0a 0%,#2a1810 50%,#1a0f0a 100%);
+  color:#f5e6d3;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  font-size:12px;
+  overflow-x:hidden;
+  position:relative;
+  image-rendering:pixelated;
+}
+
+/* Week 4: Custom cursor for pixel art feel */
+body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect x="7" y="0" width="2" height="16" fill="%23FFD700"/><rect x="0" y="7" width="16" height="2" fill="%23FFD700"/></svg>') 8 8, crosshair}
+
+/* Week 4: Enhanced animations */
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -16,70 +35,426 @@ body{font-family:'Courier New',monospace;background:#0d0d1a;color:#e8e8e8;max-wi
 @keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 @keyframes sparkle{0%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0)}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
-#hdr{padding:10px 15px;background:linear-gradient(135deg,#16213e,#1a1a4e);border-bottom:3px solid #FFD700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
-.gold{color:#FFD700}
+@keyframes warmPulse{0%,100%{box-shadow:0 0 5px rgba(255,215,0,0.3)}50%{box-shadow:0 0 20px rgba(255,215,0,0.6)}}
+@keyframes cozyGlow{0%,100%{background:rgba(139,111,71,0.2)}50%{background:rgba(139,111,71,0.4)}}
+@keyframes pixelBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Week 4: Warm cozy header */
+#hdr{
+  padding:12px 15px;
+  background:linear-gradient(135deg,#3d2817 0%,#5c4033 50%,#3d2817 100%);
+  border-bottom:4px solid #8B6F47;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  position:relative;
+}
+#hdr::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#FFD700,transparent);
+}
+
+.gold{color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,0.5)}
 .gold:hover{animation:glow 1s ease-in-out}
-.xp-bar{width:100%;height:6px;background:#333;border-radius:3px;margin-top:4px;overflow:hidden}
-.xp-fill{height:100%;background:linear-gradient(90deg,#FFD700,#FF6347);transition:width 0.5s}
-#tabs{display:flex;overflow-x:auto;border-bottom:2px solid #0f3460;background:#0f3460}
-.tab{padding:10px 12px;border:none;background:transparent;color:#a0a0b0;font-family:inherit;cursor:pointer;white-space:nowrap;font-size:12px;transition:all 0.3s}
-.tab.active{color:#FFD700;background:rgba(255,215,0,0.2)}
-.tab:hover{background:rgba(255,215,0,0.1)}
-#content{min-height:400px;padding:15px;background:#1a1a2e}
-.card{padding:12px;margin:8px 0;background:linear-gradient(145deg,#0f3460,#16213e);border:2px solid #000;border-radius:8px;display:flex;justify-content:space-between;align-items:center;transition:transform 0.2s,box-shadow 0.2s;animation:none}
+
+/* Week 4: Enhanced XP bar with warm gradient */
+.xp-bar{
+  width:100%;
+  height:8px;
+  background:#2a1810;
+  border:2px solid #5c4033;
+  border-radius:0;
+  margin-top:4px;
+  overflow:hidden;
+  image-rendering:pixelated;
+}
+.xp-fill{
+  height:100%;
+  background:linear-gradient(90deg,#8B475D,#FFD700);
+  transition:width 0.5s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Week 4: Pixel-art tabs */
+#tabs{
+  display:flex;
+  overflow-x:auto;
+  border-bottom:3px solid #5c4033;
+  background:linear-gradient(180deg,#2a1810,#1a0f0a);
+  scrollbar-width:thin;
+  scrollbar-color:#8B6F47 #2a1810;
+}
+#tabs::-webkit-scrollbar{height:6px}
+#tabs::-webkit-scrollbar-track{background:#2a1810}
+#tabs::-webkit-scrollbar-thumb{background:#8B6F47;border-radius:0}
+
+.tab{
+  padding:10px 14px;
+  border:none;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:#a09090;
+  font-family:inherit;
+  cursor:pointer;
+  white-space:nowrap;
+  font-size:11px;
+  transition:all 0.2s;
+  position:relative;
+}
+.tab.active{
+  color:#FFD700;
+  background:rgba(139,111,71,0.3);
+  border-bottom-color:#FFD700;
+}
+.tab:hover{
+  background:rgba(139,111,71,0.2);
+  color:#f5e6d3;
+}
+
+/* Week 4: Cozy content area */
+#content{
+  min-height:400px;
+  padding:15px;
+  background:linear-gradient(180deg,#1a0f0a,#2a1810);
+  position:relative;
+}
+#content::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,111,71,0.5),transparent);
+}
+
+/* Week 4: Pixel-art cards with warm borders */
+.card{
+  padding:12px;
+  margin:8px 0;
+  background:linear-gradient(145deg,#3d2817,#2a1810);
+  border:3px solid #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+  position:relative;
+  image-rendering:pixelated;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:4px;height:4px;
+  background:#FFD700;
+}
+.card::after{
+  content:'';
+  position:absolute;
+  bottom:0;right:0;
+  width:4px;height:4px;
+  background:#FFD700;
+}
 .card.new-card{animation:none}
-.card:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(255,215,0,0.2)}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(139,111,71,0.4);
+  border-color:#8B6F47;
+}
 .card.rare{border-color:#9b59b6;background:linear-gradient(145deg,#2c1a4a,#1a1a4e)}
 .card.epic{border-color:#e74c3c;background:linear-gradient(145deg,#4a1a1a,#1a1a4e)}
-.btn{padding:8px 16px;border:2px solid #000;background:#FF6347;color:#fff;cursor:pointer;font-family:inherit;font-size:12px;margin:4px;border-radius:5px;transition:all 0.2s}
-.btn:hover{transform:scale(1.05);box-shadow:0 2px 10px rgba(255,99,71,0.4)}
-.btn:active{transform:scale(0.95)}
-.btn:disabled{background:#555;cursor:not-allowed;transform:none;box-shadow:none}
-.btn.green{background:#28a745}
-.btn.green:hover{box-shadow:0 2px 10px rgba(40,167,69,0.4)}
-.btn.blue{background:#3498db}
-.btn.blue:hover{box-shadow:0 2px 10px rgba(52,152,219,0.4)}
-.btn.purple{background:#9b59b6}
-.btn.purple:hover{box-shadow:0 2px 10px rgba(155,89,182,0.4)}
-.empty{padding:20px;text-align:center;color:#a0a0b0}
-#notif{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#0f3460;color:#FFD700;padding:8px 16px;border:2px solid #FFD700;border-radius:8px;font-size:12px;z-index:999;display:none;text-align:center;min-width:200px}
-.float-text{position:fixed;pointer-events:none;font-size:16px;font-weight:bold;animation:floatUp 1s ease-out forwards;z-index:1000}
-#notif-area{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:998;display:flex;flex-direction:column;gap:5px;align-items:center}
-.notif-item{background:#16213e;color:#FFD700;padding:6px 14px;border:2px solid #FFD700;border-radius:20px;font-size:11px;animation:none}
+
+/* Week 4: Pixel-art buttons */
+.btn{
+  padding:8px 16px;
+  border:3px solid #2a1810;
+  background:linear-gradient(180deg,#A05A6B,#8B475D);
+  color:#f5e6d3;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:11px;
+  margin:4px;
+  border-radius:0;
+  transition:all 0.15s;
+  position:relative;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 2px 0 #2a1810;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(160,90,107,0.4);
+}
+.btn:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 0 #2a1810;
+}
+.btn:disabled{
+  background:#4a4a4a;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+  opacity:0.6;
+}
+.btn.green{
+  background:linear-gradient(180deg,#5a8a5a,#4a7a4a);
+}
+.btn.green:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,138,90,0.4)}
+.btn.blue{
+  background:linear-gradient(180deg,#5a7a9a,#4a6a8a);
+}
+.btn.blue:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,122,154,0.4)}
+.btn.purple{
+  background:linear-gradient(180deg,#7a5a9a,#6a4a8a);
+}
+.btn.purple:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(122,90,154,0.4)}
+
+.empty{padding:20px;text-align:center;color:#a09090}
+
+/* Week 4: Notification styling */
+#notif{
+  position:fixed;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#3d2817,#5c4033);
+  color:#FFD700;
+  padding:10px 20px;
+  border:3px solid #8B6F47;
+  border-radius:0;
+  font-size:12px;
+  z-index:999;
+  display:none;
+  text-align:center;
+  min-width:200px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+.float-text{
+  position:fixed;
+  pointer-events:none;
+  font-size:16px;
+  font-weight:bold;
+  animation:floatUp 1s ease-out forwards;
+  z-index:1000;
+  text-shadow:2px 2px 0 rgba(0,0,0,0.8);
+}
+#notif-area{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:998;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  align-items:center;
+}
+.notif-item{
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  color:#FFD700;
+  padding:8px 16px;
+  border:2px solid #8B6F47;
+  border-radius:0;
+  font-size:11px;
+  animation:none;
+  box-shadow:0 2px 8px rgba(0,0,0,0.4);
+}
 .notif-item.animate{animation:none}
-.equip-slot{padding:8px;margin:5px 0;background:#16213e;border:2px dashed #333;border-radius:6px;display:flex;justify-content:space-between;align-items:center}
-.equip-slot.owned{border-color:#28a745;border-style:solid}
-.equip-slot.locked{opacity:0.5;border-color:#555}
-.stat-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a1a3e}
-.stat-label{color:#a0a0b0}
-.stat-value{color:#FFD700}
-.mood-bar{width:60px;height:8px;background:#333;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle}
-.mood-fill{height:100%;transition:width 0.5s}
-.mood-high .mood-fill{background:#28a745}
-.mood-med .mood-fill{background:#FFD700}
-.mood-low .mood-fill{background:#FF6347}
-.level-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold}
-.l1{background:#666}.l2{background:#95a5a6}.l3{background:#3498db}
-.l4{background:#9b59b6}.l5{background:#e74c3c}.l6{background:#FFD700;color:#000}
-#daynight{position:absolute;top:5px;right:10px;font-size:20px}
-.section-title{color:#FFD700;margin:15px 0 8px 0;font-size:13px;border-left:3px solid #FFD700;padding-left:8px}
+
+/* Week 4: Equipment slots */
+.equip-slot{
+  padding:10px;
+  margin:5px 0;
+  background:#2a1810;
+  border:3px dashed #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+}
+.equip-slot.owned{
+  border-color:#5a8a5a;
+  border-style:solid;
+  background:rgba(90,138,90,0.1);
+}
+.equip-slot.locked{
+  opacity:0.5;
+  border-color:#4a4a4a;
+}
+
+/* Week 4: Stats and mood bars */
+.stat-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:2px solid #3d2817;
+}
+.stat-label{color:#a09090}
+.stat-value{color:#FFD700;text-shadow:0 0 5px rgba(255,215,0,0.3)}
+
+.mood-bar{
+  width:60px;
+  height:10px;
+  background:#2a1810;
+  border:2px solid #5c4033;
+  border-radius:0;
+  overflow:hidden;
+  display:inline-block;
+  vertical-align:middle;
+  image-rendering:pixelated;
+}
+.mood-fill{
+  height:100%;
+  transition:width 0.5s;
+}
+.mood-high .mood-fill{background:linear-gradient(90deg,#5a8a5a,#7aaa7a)}
+.mood-med .mood-fill{background:linear-gradient(90deg,#8B6F47,#FFD700)}
+.mood-low .mood-fill{background:linear-gradient(90deg,#8B475D,#A05A6B)}
+
+/* Week 4: Level badges */
+.level-badge{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:0;
+  font-size:10px;
+  font-weight:bold;
+  border:2px solid #2a1810;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+}
+.l1{background:#666;color:#fff}
+.l2{background:#95a5a6;color:#fff}
+.l3{background:#5a7a9a;color:#fff}
+.l4{background:#7a5a9a;color:#fff}
+.l5{background:#8B475D;color:#fff}
+.l6{background:#FFD700;color:#2a1810}
+
+#daynight{position:absolute;top:8px;right:12px;font-size:20px;text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.section-title{
+  color:#FFD700;
+  margin:15px 0 10px 0;
+  font-size:13px;
+  border-left:4px solid #8B6F47;
+  padding-left:10px;
+  text-shadow:0 0 5px rgba(255,215,0,0.3);
+}
 .customer-avatar{font-size:24px;margin-right:8px}
-.tip-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:flex;justify-content:center;align-items:center;z-index:1001}
-.tip-content{background:#16213e;border:3px solid #FFD700;border-radius:12px;padding:20px;max-width:350px;text-align:center;animation:sparkle 0.5s ease-out}
-.tip-content h3{color:#FFD700;margin-bottom:10px}
-.tip-content p{color:#e8e8e8;margin-bottom:15px;line-height:1.6}
-.reputation-stars{color:#FFD700;letter-spacing:2px}
-.venue-card{padding:12px;margin:8px 0;background:linear-gradient(145deg,#0f3460,#16213e);border:2px solid #000;border-radius:8px;display:flex;justify-content:space-between;align-items:center;transition:transform 0.2s,box-shadow 0.2s}
-.venue-card.current{border-color:#28a745;background:linear-gradient(145deg,#164829,#1a1a4e)}
-.venue-card.upgrade{border-color:#FFD700;border-style:dashed;cursor:pointer}
-.venue-card.upgrade:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(255,215,0,0.2)}
-.venue-card.locked{opacity:0.5;border-color:#555}
-.venue-stats{font-size:10px;color:#a0a0b0}
-.venue-stats span{display:block;margin:2px 0}
+
+/* Week 4: Modal styling */
+.tip-modal{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1001;
+}
+.tip-content{
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:4px solid #8B6F47;
+  border-radius:0;
+  padding:24px;
+  max-width:350px;
+  text-align:center;
+  animation:sparkle 0.5s ease-out;
+  box-shadow:0 0 40px rgba(139,111,71,0.5);
+}
+.tip-content h3{color:#FFD700;margin-bottom:12px;text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.tip-content p{color:#f5e6d3;margin-bottom:15px;line-height:1.6}
+
+.reputation-stars{color:#FFD700;letter-spacing:3px;text-shadow:0 0 5px rgba(255,215,0,0.5)}
+
+/* Week 4: Venue cards */
+.venue-card{
+  padding:12px;
+  margin:8px 0;
+  background:linear-gradient(145deg,#3d2817,#2a1810);
+  border:3px solid #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+  position:relative;
+}
+.venue-card.current{
+  border-color:#5a8a5a;
+  background:linear-gradient(145deg,#2a3a2a,#1a2a1a);
+}
+.venue-card.upgrade{
+  border-color:#FFD700;
+  border-style:dashed;
+  cursor:pointer;
+}
+.venue-card.upgrade:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(255,215,0,0.3);
+}
+.venue-card.locked{
+  opacity:0.5;
+  border-color:#4a4a4a;
+}
+.venue-stats{font-size:10px;color:#a09090}
+.venue-stats span{display:block;margin:3px 0}
 .venue-stats .gold{font-size:12px}
+
+/* Week 4: Loading screen */
+#loading-screen{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,#1a0f0a,#2a1810);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:opacity 0.5s;
+}
+#loading-screen.fade-out{
+  opacity:0;
+  pointer-events:none;
+}
+.loading-title{
+  font-size:24px;
+  color:#FFD700;
+  margin-bottom:20px;
+  text-shadow:0 0 20px rgba(255,215,0,0.5);
+  animation:warmPulse 2s ease-in-out infinite;
+}
+.loading-bar-container{
+  width:200px;
+  height:16px;
+  background:#2a1810;
+  border:3px solid #8B6F47;
+  overflow:hidden;
+}
+.loading-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,#8B475D,#FFD700);
+  width:0%;
+  transition:width 0.3s;
+}
+.loading-text{
+  margin-top:10px;
+  color:#a09090;
+  font-size:11px;
+}
 </style>
 </head>
 <body>
+<!-- Week 4: Loading screen with progress bar -->
+<div id="loading-screen">
+  <div class="loading-title">☕ Trendy Cafe</div>
+  <div class="loading-bar-container">
+    <div class="loading-bar-fill" id="loading-bar"></div>
+  </div>
+  <div class="loading-text" id="loading-text">Brewing your cafe...</div>
+</div>
+
 <div id="notif"></div>
 <div id="notif-area"></div>
 
@@ -96,10 +471,13 @@ body{font-family:'Courier New',monospace;background:#0d0d1a;color:#e8e8e8;max-wi
   <!-- ☕ CAFE SCENE V11 — PixiJS Enhanced pixel art shop layer with particles -->
   <!-- Week 1 Foundation: Palette, Lighting, Enhanced Sprites -->
   <!-- Week 2 Core Assets: Tileset, Objects, Enhanced Characters -->
+  <!-- Week 3 Polish: Enhanced Scene, Animation, UI -->
+  <!-- Week 4 Refinement: Environment, Particles, Performance -->
   <script src="palette.js"></script>
   <script src="lighting.js"></script>
   <script src="tileset.js"></script>
   <script src="objects.js"></script>
+  <script src="environment.js"></script>
   <script src="cafe_scene_v11.js"></script>
   <script src="ai_agents.js"></script>
 

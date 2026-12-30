@@ -17,7 +17,8 @@
       speedRange: [0.3, 0.8],
       gravity: -0.02,
       turbulence: 0.15,
-      lifetime: [60, 120]
+      lifetime: [60, 120],
+      wobble: true  // Week 4: steam wobble effect
     },
     sparkle: {
       color: [255, 215, 0],
@@ -26,7 +27,8 @@
       speedRange: [1.5, 4],
       gravity: 0.05,
       turbulence: 0.3,
-      lifetime: [30, 60]
+      lifetime: [30, 60],
+      fadeOut: true  // Week 4: smooth fade
     },
     firefly: {
       color: [255, 230, 100],
@@ -36,7 +38,8 @@
       gravity: 0,
       turbulence: 0.08,
       lifetime: [120, 300],
-      glow: true
+      glow: true,
+      pulse: true  // Week 4: pulsing glow
     },
     dust: {
       color: [200, 200, 180],
@@ -45,7 +48,8 @@
       speedRange: [0.05, 0.2],
       gravity: 0.01,
       turbulence: 0.05,
-      lifetime: [90, 180]
+      lifetime: [90, 180],
+      drift: true  // Week 4: gentle drift
     },
     confetti: {
       color: [[255,0,0],[0,255,0],[0,0,255],[255,215,0],[255,0,255]],
@@ -66,6 +70,62 @@
       turbulence: 0.1,
       lifetime: [40, 80],
       streak: true
+    },
+    // Week 4: New particle types
+    snow: {
+      color: [255, 255, 255],
+      alphaRange: [0.4, 0.8],
+      sizeRange: [1, 3],
+      speedRange: [0.5, 1.5],
+      gravity: 0.02,
+      turbulence: 0.3,
+      lifetime: [100, 200],
+      wobble: true,
+      drift: true
+    },
+    leaf: {
+      color: [[255,140,0],[255,99,71],[139,69,19]],  // Autumn colors
+      alphaRange: [0.6, 0.9],
+      sizeRange: [2, 4],
+      speedRange: [0.5, 2],
+      gravity: 0.03,
+      turbulence: 0.4,
+      lifetime: [80, 150],
+      rotation: true,
+      flutter: true
+    },
+    petal: {
+      color: [[255,182,193],[255,192,203],[255,105,180]],  // Pink tones
+      alphaRange: [0.5, 0.8],
+      sizeRange: [2, 4],
+      speedRange: [0.3, 1.2],
+      gravity: 0.02,
+      turbulence: 0.25,
+      lifetime: [90, 160],
+      rotation: true,
+      wobble: true
+    },
+    ember: {
+      color: [[255,100,0],[255,140,0],[255,69,0]],  // Warm embers
+      alphaRange: [0.7, 1.0],
+      sizeRange: [1, 3],
+      speedRange: [1, 3],
+      gravity: -0.05,
+      turbulence: 0.2,
+      lifetime: [40, 80],
+      glow: true,
+      flicker: true
+    },
+    bubble: {
+      color: [200, 220, 255],
+      alphaRange: [0.2, 0.5],
+      sizeRange: [2, 6],
+      speedRange: [0.5, 1.5],
+      gravity: -0.03,
+      turbulence: 0.1,
+      lifetime: [60, 120],
+      wobble: true,
+      shine: true
     }
   };
 
@@ -99,6 +159,17 @@
       this.rotation = typeDef.rotation ? Math.random() * Math.PI * 2 : 0;
       this.rotSpeed = typeDef.rotation ? (Math.random() - 0.5) * 0.2 : 0;
       
+      // Week 4: Enhanced properties
+      this.wobble = typeDef.wobble ? Math.random() * Math.PI * 2 : 0;
+      this.wobbleSpeed = typeDef.wobble ? 0.1 + Math.random() * 0.1 : 0;
+      this.drift = typeDef.drift ? (Math.random() - 0.5) * 0.1 : 0;
+      this.pulse = typeDef.pulse ? Math.random() * Math.PI * 2 : 0;
+      this.pulseSpeed = typeDef.pulse ? 0.05 + Math.random() * 0.05 : 0;
+      this.flutter = typeDef.flutter ? Math.random() * Math.PI * 2 : 0;
+      this.flicker = typeDef.flicker ? Math.random() : 0;
+      this.shine = typeDef.shine ? Math.random() * Math.PI * 2 : 0;
+      this.fadeOut = typeDef.fadeOut || false;
+      
       // Color
       if (Array.isArray(typeDef.color[0])) {
         this.color = typeDef.color[Math.floor(Math.random() * typeDef.color.length)];
@@ -114,6 +185,29 @@
       
       // Gravity
       this.vy += this.gravity * dt;
+      
+      // Drift (horizontal wind effect)
+      if (this.drift) {
+        this.vx += this.drift * dt;
+      }
+      
+      // Wobble (oscillating motion)
+      if (this.wobble) {
+        this.wobble += this.wobbleSpeed * dt;
+        this.vx += Math.sin(this.wobble) * 0.1;
+      }
+      
+      // Flutter (for leaves/petals)
+      if (this.flutter) {
+        this.flutter += 0.15 * dt;
+        this.vx += Math.sin(this.flutter) * 0.15;
+        this.vy += Math.cos(this.flutter * 0.7) * 0.05;
+      }
+      
+      // Pulse (for fireflies/embers)
+      if (this.pulse) {
+        this.pulse += this.pulseSpeed * dt;
+      }
       
       // Position
       this.x += this.vx * dt;
@@ -131,12 +225,22 @@
     }
 
     draw(ctx, scale) {
-      const alpha = Math.max(0, (this.life / this.maxLife) * this.alpha);
+      let alpha = Math.max(0, (this.life / this.maxLife) * this.alpha);
       const size = this.size * scale;
+      
+      // Fade out effect
+      if (this.fadeOut) {
+        alpha *= (this.life / this.maxLife);
+      }
+      
+      // Flicker effect
+      if (this.flicker) {
+        alpha *= (0.7 + 0.3 * Math.sin(performance.now() * 0.01 + this.flicker * 10));
+      }
       
       ctx.save();
       
-      if (this.type === 'confetti') {
+      if (this.type === 'confetti' || this.type === 'leaf' || this.type === 'petal') {
         ctx.translate(this.x * scale, this.y * scale);
         ctx.rotate(this.rotation);
         ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${alpha})`;
@@ -148,11 +252,30 @@
         ctx.moveTo(this.x * scale, this.y * scale);
         ctx.lineTo(this.x * scale, (this.y + this.vy * 2) * scale);
         ctx.stroke();
-      } else if (this.type === 'firefly' && PARTICLE_TYPES.firefly.glow) {
-        const glow = 0.5 + 0.5 * Math.sin(performance.now() * 0.005 + this.x);
+      } else if ((this.type === 'firefly' || this.type === 'ember') && PARTICLE_TYPES[this.type]?.glow) {
+        const glow = this.pulse ? 
+          (0.5 + 0.5 * Math.sin(this.pulse)) :
+          (0.5 + 0.5 * Math.sin(performance.now() * 0.005 + this.x));
         ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${alpha * glow})`;
         ctx.beginPath();
         ctx.arc(this.x * scale, this.y * scale, size, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.type === 'snow') {
+        // Snowflake with wobble
+        ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x * scale, this.y * scale, size/2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.type === 'bubble' && this.shine) {
+        // Bubble with shine highlight
+        ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x * scale, this.y * scale, size/2, 0, Math.PI * 2);
+        ctx.fill();
+        // Shine dot
+        ctx.fillStyle = `rgba(255,255,255,${alpha * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(this.x * scale - size/4, this.y * scale - size/4, size/6, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${alpha})`;
