@@ -70,15 +70,29 @@
     'sandwich': { width: 14, height: 10 },
     'pastry_box': { width: 16, height: 12 },
     
-    // Furniture
+    // Furniture - Tables (3 styles)
     'table_round': { width: 16, height: 20 },
     'table_square': { width: 16, height: 16 },
+    'table_rectangular': { width: 20, height: 14 },
+    'table_booth': { width: 24, height: 18 },
+    
+    // Furniture - Chairs (3 styles)
     'chair_simple': { width: 8, height: 12 },
     'chair_padded': { width: 10, height: 14 },
+    'chair_wooden': { width: 8, height: 14 },
+    'chair_cushioned': { width: 10, height: 14 },
+    'chair_barstool': { width: 6, height: 16 },
     'booth_seat': { width: 24, height: 16 },
     
-    // Shelves & displays
+    // Furniture - Counters (3 variations)
+    'counter_wood': { width: 32, height: 24 },
+    'counter_marble': { width: 32, height: 24 },
+    'counter_metal': { width: 32, height: 24 },
+    
+    // Shelves & displays (3 designs)
     'shelf_wall': { width: 16, height: 24 },
+    'shelf_open': { width: 20, height: 20 },
+    'shelf_glass': { width: 20, height: 24 },
     'display_case': { width: 20, height: 20 },
     'menu_board': { width: 16, height: 20 },
     
@@ -88,12 +102,18 @@
     'candle': { width: 6, height: 10 },
     'book_stack': { width: 12, height: 8 },
     'wall_art': { width: 16, height: 16 },
+    'wall_clock': { width: 12, height: 12 },
+    'wall_mirror': { width: 14, height: 18 },
     'neon_sign': { width: 24, height: 12 },
     
     // Lighting
     'pendant_lamp': { width: 8, height: 16 },
     'table_lamp': { width: 8, height: 12 },
     'ceiling_light': { width: 12, height: 8 },
+    
+    // Floor details (Phase 2)
+    'area_rug': { width: 24, height: 16 },
+    'floor_wear': { width: 16, height: 8 },
   };
 
   // ── Object Renderers ─────────────────────────────────────────
@@ -572,6 +592,248 @@
       // Light glow
       ctx.fillStyle = 'rgba(255,255,200,0.5)';
       ctx.fillRect(1, 1, w - 2, h - 2);
+    },
+
+    // ── Phase 2: Enhanced Furniture Designs ─────────────────────
+    
+    'table_rectangular': function(ctx, w, h) {
+      // Table top (rectangular)
+      ctx.fillStyle = P.brown3;
+      ctx.fillRect(1, 1, w - 2, h - 8);
+      
+      // Table edge highlight
+      ctx.fillStyle = P.brown4;
+      ctx.fillRect(2, 2, w - 4, 2);
+      
+      // Wood grain pattern
+      ctx.fillStyle = 'rgba(139, 111, 71, 0.3)';
+      for (let i = 0; i < 4; i++) {
+        ctx.fillRect(3 + i * 5, 3, 1, h - 12);
+      }
+      
+      // Table legs (4 corners)
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(2, h - 7, 2, 7);
+      ctx.fillRect(w - 4, h - 7, 2, 7);
+      ctx.fillRect(2, h - 4, 2, 4);
+      ctx.fillRect(w - 4, h - 4, 2, 4);
+    },
+
+    'table_booth': function(ctx, w, h) {
+      // Booth table (attached to seating)
+      ctx.fillStyle = P.brown2;
+      ctx.fillRect(0, h - 6, w, 6);
+      
+      // Table surface
+      ctx.fillStyle = P.brown3;
+      ctx.fillRect(2, h - 10, w - 4, 4);
+      
+      // Booth back (cushioned)
+      ctx.fillStyle = P.red1;
+      ctx.fillRect(2, 2, w - 4, h - 12);
+      
+      // Cushion texture
+      ctx.fillStyle = P.red2;
+      ctx.fillRect(3, 3, w - 6, 2);
+      ctx.fillRect(3, 7, w - 6, 2);
+    },
+
+    'chair_wooden': function(ctx, w, h) {
+      // Wooden chair with slatted back
+      ctx.fillStyle = P.brown2;
+      ctx.fillRect(1, h - 5, w - 2, 3);
+      
+      // Chair back (slatted)
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(2, 2, 1, h - 7);
+      ctx.fillRect(w - 3, 2, 1, h - 7);
+      ctx.fillRect(2, 4, w - 4, 1);
+      ctx.fillRect(2, 8, w - 4, 1);
+      
+      // Chair legs
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(1, h - 2, 1, 2);
+      ctx.fillRect(w - 2, h - 2, 1, 2);
+    },
+
+    'chair_cushioned': function(ctx, w, h) {
+      // Cushioned chair with padding
+      ctx.fillStyle = P.red1;
+      ctx.fillRect(1, h - 6, w - 2, 4);
+      
+      // Cushioned back
+      ctx.fillStyle = P.red2;
+      ctx.fillRect(1, 1, w - 2, h - 7);
+      
+      // Cushion highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      ctx.fillRect(2, 2, w - 4, 2);
+      
+      // Wooden legs
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(1, h - 2, 1, 2);
+      ctx.fillRect(w - 2, h - 2, 1, 2);
+    },
+
+    'chair_barstool': function(ctx, w, h) {
+      // Bar stool (tall, no back)
+      ctx.fillStyle = P.brown3;
+      ctx.fillRect(1, h - 8, w - 2, 3);
+      
+      // Stool leg (single center)
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(w/2 - 1, h - 5, 2, 5);
+      
+      // Footrest ring
+      ctx.fillStyle = '#A0A0A0';
+      ctx.fillRect(1, h - 3, w - 2, 1);
+    },
+
+    'counter_wood': function(ctx, w, h) {
+      // Wood counter
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(0, 0, w, h);
+      
+      // Counter top
+      ctx.fillStyle = P.brown2;
+      ctx.fillRect(0, 0, w, 4);
+      
+      // Wood grain
+      ctx.fillStyle = 'rgba(92, 64, 51, 0.3)';
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(2 + i * 5, 5, 1, h - 7);
+      }
+    },
+
+    'counter_marble': function(ctx, w, h) {
+      // Marble counter
+      ctx.fillStyle = '#E8E8E8';
+      ctx.fillRect(0, 0, w, h);
+      
+      // Counter top (marble pattern)
+      ctx.fillStyle = '#F5F5F5';
+      ctx.fillRect(0, 0, w, 4);
+      
+      // Marble veining
+      ctx.fillStyle = 'rgba(200, 200, 210, 0.5)';
+      ctx.fillRect(3, 5, 8, 1);
+      ctx.fillRect(15, 8, 12, 1);
+      ctx.fillRect(5, 12, 6, 1);
+    },
+
+    'counter_metal': function(ctx, w, h) {
+      // Metal counter (stainless steel look)
+      ctx.fillStyle = '#C0C0C0';
+      ctx.fillRect(0, 0, w, h);
+      
+      // Counter top (reflective)
+      ctx.fillStyle = '#D8D8D8';
+      ctx.fillRect(0, 0, w, 4);
+      
+      // Metal reflection highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.fillRect(2, 5, w - 4, 2);
+      
+      // Brushed metal texture
+      ctx.fillStyle = 'rgba(160, 160, 160, 0.2)';
+      for (let i = 0; i < 8; i++) {
+        ctx.fillRect(i * 4, 8, 2, h - 10);
+      }
+    },
+
+    'shelf_open': function(ctx, w, h) {
+      // Open shelf (no doors)
+      ctx.fillStyle = P.brown2;
+      ctx.fillRect(0, h - 3, w, 3);
+      ctx.fillRect(0, 0, w, 2);
+      
+      // Shelf items (books, cups visible)
+      ctx.fillStyle = P.red1;
+      ctx.fillRect(2, h - 8, 3, 5);
+      ctx.fillStyle = P.blue1;
+      ctx.fillRect(6, h - 7, 2, 4);
+      ctx.fillStyle = P.cream1;
+      ctx.fillRect(9, h - 9, 3, 6);
+    },
+
+    'shelf_glass': function(ctx, w, h) {
+      // Glass-front shelf
+      ctx.fillStyle = P.brown2;
+      ctx.fillRect(0, h - 3, w, 3);
+      ctx.fillRect(0, 0, w, 2);
+      
+      // Glass front
+      ctx.fillStyle = 'rgba(200,220,240,0.3)';
+      ctx.fillRect(1, 2, w - 2, h - 5);
+      
+      // Glass reflection
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.fillRect(2, 3, 3, h - 7);
+      
+      // Items inside (visible through glass)
+      ctx.fillStyle = P.green1;
+      ctx.fillRect(5, h - 7, 4, 4);
+    },
+
+    'wall_clock': function(ctx, w, h) {
+      // Clock frame
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(0, 0, w, h);
+      
+      // Clock face
+      ctx.fillStyle = P.cream1;
+      ctx.fillRect(2, 2, w - 4, h - 4);
+      
+      // Clock hands (simplified)
+      ctx.fillStyle = '#2C2C2C';
+      ctx.fillRect(w/2, 3, 1, h/2 - 2);
+      ctx.fillRect(w/2, h/2, w/2 - 2, 1);
+      
+      // Clock center dot
+      ctx.fillStyle = '#2C2C2C';
+      ctx.fillRect(w/2 - 1, h/2 - 1, 2, 2);
+    },
+
+    'wall_mirror': function(ctx, w, h) {
+      // Mirror frame
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(0, 0, w, h);
+      
+      // Mirror surface
+      ctx.fillStyle = 'rgba(200,220,240,0.4)';
+      ctx.fillRect(2, 2, w - 4, h - 4);
+      
+      // Mirror reflection highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.fillRect(3, 3, 3, h - 6);
+    },
+
+    'area_rug': function(ctx, w, h) {
+      // Area rug (floor decoration)
+      ctx.fillStyle = P.red1;
+      ctx.fillRect(0, 0, w, h);
+      
+      // Rug pattern (border)
+      ctx.fillStyle = P.brown1;
+      ctx.fillRect(1, 1, w - 2, 1);
+      ctx.fillRect(1, h - 2, w - 2, 1);
+      ctx.fillRect(1, 1, 1, h - 2);
+      ctx.fillRect(w - 2, 1, 1, h - 2);
+      
+      // Rug texture
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      ctx.fillRect(3, 3, w - 6, 2);
+    },
+
+    'floor_wear': function(ctx, w, h) {
+      // Floor wear pattern (high traffic area)
+      ctx.fillStyle = 'rgba(100, 80, 60, 0.15)';
+      ctx.fillRect(0, 0, w, h);
+      
+      // Wear lines
+      ctx.fillStyle = 'rgba(80, 60, 40, 0.1)';
+      ctx.fillRect(2, 2, w - 4, 1);
+      ctx.fillRect(2, h - 3, w - 4, 1);
     }
   };
 

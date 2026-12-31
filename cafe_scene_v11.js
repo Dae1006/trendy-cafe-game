@@ -480,13 +480,17 @@
     fillRect(259, sy-10, 5, 5, C.plantPot);
   }
 
-  // ── Tables & Chairs ─────────────────────────────────────────
+  // ── Tables & Chairs (Enhanced Phase 2) ─────────────────────
   function drawTable(x,y) {
     fillRect(x-2, y, 16, 8, C.wood);
     fillRect(x-1, y-1, 14, 3, C.woodLight);
     fillRect(x+5, y+8, 2, 10, C.wood);
     fillRect(x+9, y+8, 2, 10, C.wood);
     fillRect(x+1, y-1, 10, 1, rgbStr(255,255,255,0.05));
+    
+    // Shadow under table
+    const shadowAlpha = timeOfDay < 0.5 ? 0.25 : 0.15;
+    fillRect(x-1, y+16, 14, 2, rgbStr(0,0,0,shadowAlpha));
   }
 
   function drawChair(cx,cy) {
@@ -496,6 +500,81 @@
     pxLine(cx+1, cy-4, cx+4, cy-4, C.chair, 2);
     pxLine(cx+0.5, cy+3, cx+0.5, cy+6, C.chairDark, 1);
     pxLine(cx+5, cy+3, cx+5, cy+6, C.chairDark, 1);
+    
+    // Shadow under chair
+    const shadowAlpha = timeOfDay < 0.5 ? 0.2 : 0.12;
+    fillRect(cx, cy+7, 6, 1, rgbStr(0,0,0,shadowAlpha));
+  }
+
+  // ── Foreground Elements (Phase 2: Depth & Composition) ────
+  function drawForegroundElements() {
+    // Hanging plants from ceiling
+    drawHangingPlant(25, 0);
+    drawHangingPlant(290, 0);
+    
+    // Foreground table edge (bottom depth cue)
+    drawForegroundTableEdge(0, 175);
+    
+    // Window frame foreground shadow
+    drawWindowFrameShadow(24, 58);
+    
+    // Environmental details on tables (books, cups)
+    drawTableDetails(75, 70);
+    drawTableDetails(85, 95);
+    drawTableDetails(45, 80);
+  }
+
+  function drawHangingPlant(x, y) {
+    // Hanging rope
+    const sway = Math.sin(animTime * 1.2) * 1.5;
+    fillRect(x + Math.round(sway), y, 2, 8, '#8B7355');
+    
+    // Pot
+    fillRect(x - 2 + Math.round(sway), y + 6, 6, 4, C.plantPot);
+    
+    // Trailing leaves
+    const leafSway = Math.sin(animTime * 1.5) * 2;
+    fillRect(x - 3 + Math.round(leafSway), y + 10, 3, 5, C.plantGreen);
+    fillRect(x + 2 + Math.round(leafSway), y + 10, 3, 5, '#66BB6A');
+    fillRect(x - 1 + Math.round(leafSway), y + 12, 2, 4, '#558B2F');
+  }
+
+  function drawForegroundTableEdge(x, y) {
+    // Foreground table edge (depth cue at bottom)
+    fillRect(x, y, 320, 25, rgbStr(90, 60, 40, 0.3));
+    fillRect(x, y, 320, 3, rgbStr(180, 140, 100, 0.4));
+    
+    // Wood grain pattern
+    for (let i = 0; i < 20; i++) {
+      const gx = i * 16;
+      pxLine(gx, y + 5, gx, y + 25, rgbStr(120, 80, 50, 0.15));
+    }
+  }
+
+  function drawWindowFrameShadow(x, y) {
+    // Cast shadow from window frame
+    const shadowIntensity = timeOfDay < 0.5 ? 0.15 : 0.08;
+    fillRect(x, y, 102, 2, rgbStr(0, 0, 0, shadowIntensity));
+    fillRect(x + 2, y + 2, 98, 1, rgbStr(0, 0, 0, shadowIntensity * 0.5));
+  }
+
+  function drawTableDetails(x, y) {
+    // Books, cups, and small items on tables
+    const detailSeed = (x * 7 + y * 13) % 3;
+    
+    if (detailSeed === 0) {
+      // Book stack
+      fillRect(x + 2, y - 2, 4, 2, '#8B475D');
+      fillRect(x + 3, y - 3, 3, 1, '#6B8CA0');
+    } else if (detailSeed === 1) {
+      // Coffee cup
+      fillRect(x + 10, y - 1, 3, 3, C.cupWhite);
+      fillRect(x + 11, y, 1, 1, C.coffeeDark);
+    } else {
+      // Small plant
+      fillRect(x + 6, y - 2, 2, 2, C.plantGreen);
+      fillRect(x + 6, y - 1, 2, 1, C.plantPot);
+    }
   }
 
   // ── Characters ──────────────────────────────────────────────
@@ -807,6 +886,10 @@
     drawAmbientLighting();
     spawnParticles(timeOfDay);
     drawParticles(ctx, P);
+    
+    // Phase 2: Foreground elements for depth
+    drawForegroundElements();
+    
     drawVignette();
     
     // Phase 2: Update particle system if available

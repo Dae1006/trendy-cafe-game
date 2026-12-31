@@ -128,6 +128,55 @@
     }
   };
 
+  // ── Wall Decorations (Phase 2: Environmental Storytelling) ──
+  const WALL_DECORATIONS = {
+    art: [
+      { id: 'coffee_abstract', name: 'Coffee Abstract', style: 'abstract', colors: ['#8B475D', '#6B8CA0'] },
+      { id: 'latte_art', name: 'Latte Art', style: 'realistic', colors: ['#F5E6D3', '#8B6F47'] },
+      { id: 'cityscape', name: 'City View', style: 'landscape', colors: ['#6B8CA0', '#8BA8B8'] },
+    ],
+    shelves: [
+      { id: 'book_display', name: 'Book Display', items: ['books', 'plant', 'cup'] },
+      { id: 'coffee_display', name: 'Coffee Display', items: ['bags', 'cups', 'grinder'] },
+      { id: 'decorative', name: 'Decorative Shelf', items: ['plant', 'candle', 'art'] },
+    ],
+    clocks: [
+      { id: 'vintage_clock', name: 'Vintage Clock', style: 'ornate' },
+      { id: 'modern_clock', name: 'Modern Clock', style: 'minimal' },
+    ],
+    mirrors: [
+      { id: 'round_mirror', name: 'Round Mirror', shape: 'circular' },
+      { id: 'rectangular_mirror', name: 'Rectangular Mirror', shape: 'rectangular' },
+    ]
+  };
+
+  // ── Floor Details (Phase 2) ─────────────────────────────────
+  const FLOOR_DETAILS = {
+    rugs: [
+      { id: 'welcome_rug', name: 'Welcome Rug', position: 'entrance', color: '#8B475D' },
+      { id: 'quiet_rug', name: 'Quiet Corner Rug', position: 'quiet_area', color: '#6B8CA0' },
+      { id: 'counter_rug', name: 'Counter Rug', position: 'counter', color: '#7A9B76' },
+    ],
+    wear_patterns: [
+      { id: 'counter_wear', name: 'Counter Area Wear', position: 'near_counter' },
+      { id: 'door_wear', name: 'Doorway Wear', position: 'entrance' },
+    ]
+  };
+
+  // ── Corner Decorations (Phase 2) ────────────────────────────
+  const CORNER_DECORATIONS = {
+    plants: [
+      { id: 'corner_plant_large', name: 'Large Corner Plant', type: 'fern' },
+      { id: 'corner_plant_small', name: 'Small Corner Plant', type: 'succulent' },
+    ],
+    books: [
+      { id: 'book_corner', name: 'Book Corner', items: ['stack', 'reading_light'] },
+    ],
+    coffee_bags: [
+      { id: 'coffee_bag_display', name: 'Coffee Bag Display', bags: 3 },
+    ]
+  };
+
   // ── Area State ────────────────────────────────────────────────
   let currentAreas = {};
   let activeSeason = 'autumn';
@@ -248,6 +297,37 @@
     }
   }
 
+  // ── Get Corner Decoration ────────────────────────────────────
+  function getCornerDecoration(id) {
+    for (const category of Object.values(CORNER_DECORATIONS)) {
+      const found = category.find(d => d.id === id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  // ── Get Wall Decoration ──────────────────────────────────────
+  function getWallDecoration(category, id) {
+    const categoryData = WALL_DECORATIONS[category];
+    if (!categoryData) return null;
+    return categoryData.find(d => d.id === id);
+  }
+
+  // ── Get All Wall Decorations ─────────────────────────────────
+  function getAllWallDecorations() {
+    return WALL_DECORATIONS;
+  }
+
+  // ── Get Floor Details ────────────────────────────────────────
+  function getFloorDetails() {
+    return FLOOR_DETAILS;
+  }
+
+  // ── Get Corner Decorations ───────────────────────────────────
+  function getCornerDecorations() {
+    return CORNER_DECORATIONS;
+  }
+
   // ── Public API ─────────────────────────────────────────────────
   window.environment = {
     initAreas,
@@ -258,9 +338,20 @@
     getAllAreas,
     getAreaDecorationState,
     updateAreaDecoration,
+    
+    // Phase 2: Environmental Storytelling
+    getCornerDecoration,
+    getWallDecoration,
+    getAllWallDecorations,
+    getFloorDetails,
+    getCornerDecorations,
+    
     AREAS,
     SEASONS,
-    STORY_ELEMENTS
+    STORY_ELEMENTS,
+    WALL_DECORATIONS,
+    FLOOR_DETAILS,
+    CORNER_DECORATIONS
   };
 
   // Auto-initialize
