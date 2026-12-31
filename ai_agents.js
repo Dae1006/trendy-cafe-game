@@ -36,7 +36,7 @@ const AI = {
   manager: {
     think() {
       if (!AI.state.enabled) return null;
-      if (this.state.lastTip && (this.now() - this.state.lastTip) < 15000) return null;
+      if (AI.state.manager.lastTip && (AI.now() - AI.state.manager.lastTip) < 15000) return null;
 
       const g = G;
       const tips = [];
@@ -128,8 +128,8 @@ const AI = {
       if (tips.length === 0) return null;
 
       const top = tips[0];
-      this.state.lastTip = this.now();
-      this.state.tipCount++;
+      AI.state.manager.lastTip = AI.now();
+      AI.state.manager.tipCount++;
 
       if (typeof notify === 'function') {
         notify(top.icon + ' ' + top.text, 5000);
@@ -169,24 +169,24 @@ const AI = {
   // ============================================================
   coach: {
     trackServe(order) {
-      const timeTaken = (this.now() - (order.created || this.now())) / 1000;
-      this.state.serveTimes.push(timeTaken);
-      if (this.state.serveTimes.length > 20) this.state.serveTimes.shift();
-      this.state.totalServed++;
+      const timeTaken = (AI.now() - (order.created || AI.now())) / 1000;
+      AI.state.coach.serveTimes.push(timeTaken);
+      if (AI.state.coach.serveTimes.length > 20) AI.state.coach.serveTimes.shift();
+      AI.state.coach.totalServed++;
     },
 
     trackLost() {
-      this.state.lostOrders++;
+      AI.state.coach.lostOrders++;
     },
 
     review() {
       if (!AI.state.enabled) return;
-      if (this.state.lastReview && (this.now() - this.state.lastReview) < 30000) return;
-      if (this.state.totalServed < 5) return;
+      if (AI.state.coach.lastReview && (AI.now() - AI.state.coach.lastReview) < 30000) return;
+      if (AI.state.coach.totalServed < 5) return;
 
       const g = G;
-      const avgServe = this.state.serveTimes.reduce((a,b)=>a+b,0) / this.state.serveTimes.length;
-      const lossRate = this.state.lostOrders / Math.max(1, this.state.totalServed + this.state.lostOrders);
+      const avgServe = AI.state.coach.serveTimes.reduce((a,b)=>a+b,0) / AI.state.coach.serveTimes.length;
+      const lossRate = AI.state.coach.lostOrders / Math.max(1, AI.state.coach.totalServed + AI.state.coach.lostOrders);
       const issues = [];
       const score = 100;
 
@@ -214,7 +214,7 @@ const AI = {
         issues.push({ icon:'⭐', text:'Đang chơi rất tốt! Phục vụ nhanh, ít khách mất. Tiếp tục!'});
       }
 
-      this.state.lastReview = this.now();
+      AI.state.coach.lastReview = AI.now();
 
       let panel = document.getElementById('ai-coach-panel');
       if (!panel) {
@@ -240,7 +240,7 @@ const AI = {
         </div>
         ${issues.map(i => `<div style="color:#e8e8e8;margin:4px 0">${i.icon} ${i.text}</div>`).join('')}
         <div style="color:#888;font-size:10px;margin-top:8px">
-          📊 ${this.state.totalServed} served | avg ${avgServe.toFixed(1)}s | ${Math.round(lossRate*100)}% lost
+          📊 ${AI.state.coach.totalServed} served | avg ${avgServe.toFixed(1)}s | ${Math.round(lossRate*100)}% lost
         </div>
       `;
       setTimeout(() => { if (panel.parentNode) panel.style.opacity = '0'; }, 10000);
@@ -253,8 +253,8 @@ const AI = {
   rival: {
     think() {
       if (!AI.state.enabled) return;
-      const r = this.state;
-      const now = this.now();
+      const r = AI.state.rival;
+      const now = AI.now();
       if (now - r.lastMove < 8000) return;
       r.lastMove = now;
 
@@ -290,7 +290,7 @@ const AI = {
     },
 
     render() {
-      const r = this.state;
+      const r = AI.state.rival;
       let panel = document.getElementById('ai-rival-panel');
       if (!panel) {
         panel = document.createElement('div');
@@ -329,11 +329,11 @@ const AI = {
         </div>
         <div style="color:#FFD700;margin-bottom:4px">${r.name}</div>
         <div style="color:#a0a0b0">
-          💰 ${this.fmt(r.coins)} | 📦 ${r.served} served | Lv${r.level}
+          💰 ${AI.fmt(r.coins)} | 📦 ${r.served} served | Lv${r.level}
         </div>
         <div style="border-top:1px solid #333;margin:6px 0"></div>
         <div style="color:#a0a0b0;font-size:10px">
-          BẠN: 💰 ${this.fmt(g.coins)} | 📦 ${g.totalServed} served | Lv${g.lv}
+          BẠN: 💰 ${AI.fmt(g.coins)} | 📦 ${g.totalServed} served | Lv${g.lv}
         </div>
       `;
     }
@@ -358,6 +358,7 @@ const AI = {
     // Start main loop
     setInterval(() => {
       if (!AI.state.enabled) return;
+      if (typeof gamePaused !== 'undefined' && gamePaused) return; // T02: pause freezes AI agents
       AI.manager.think();
       AI.coach.review();
       AI.rival.think();

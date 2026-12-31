@@ -905,6 +905,13 @@ let gameSpeedMultiplier = 1;
 
 function toggleGamePause() {
   gamePaused = !gamePaused;
+  // T02: notify scene of pause state so animation freezes cleanly
+  try {
+    if (window.cafeSceneV13) {
+      if (gamePaused) window.cafeSceneV13.still();
+      else window.cafeSceneV13.play();
+    }
+  } catch (e) { /* scene may not be mounted yet */ }
   notify(gamePaused ? '⏸️ Game Paused' : '▶️ Game Resumed', 1500);
   announceToScreenReader(gamePaused ? 'Game paused' : 'Game resumed');
 }
@@ -1657,31 +1664,34 @@ function serveOrder(idx) {
     revenue = Math.floor(revenue * 1.15);
   }
   
-  // FAN customer tip bonus
+  // SMART POS buff: tip bonus
+  const tipMult = 1 + (G.equipment.smart_pos || 0) * 0.20;
+  const finalTip = Math.floor(o.tip * tipMult);
+
+  // FAN customer tip bonus (must come AFTER finalTip is defined — T02 fix)
   if (o.fanType && FAN_CUSTOMERS[o.fanType]) {
     const fan = FAN_CUSTOMERS[o.fanType];
     revenue = Math.floor(revenue * (fan.revenueMult || 1));
     const fanTipBonus = Math.floor(finalTip * (fan.tipMult || 1));
     G.totalTips += (fanTipBonus - finalTip);
   }
-  
-  // SMART POS buff: tip bonus
-  const tipMult = 1 + (G.equipment.smart_pos || 0) * 0.20;
-  const finalTip = Math.floor(o.tip * tipMult);
-  
+
   // NET PROFIT
   const netProfit = revenue + finalTip - finalCost;
-  
+
   // RUSH HOUR COIN MULTIPLIER
   const rushMult = getRushMultiplier();
   const rushBonus = Math.floor(netProfit * (rushMult - 1));
-  
+
   G.coins += netProfit + rushBonus;
   G.totalRevenue += revenue;
   G.totalExpenses += finalCost;
   G.totalServed++;
   G.ordersToday++;
   G.totalTips += finalTip;
+
+  // T02 fix: remove the served order so it can never be double-served
+  G.orders.splice(idx, 1);
   
   // TRACK COMBO
   trackCombo(serveTime);
@@ -2565,6 +2575,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 let lastOrderCount = 0;
 let lastGameDay = G.gameDay || 1;
 setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes all game timers
   processFinancialCycles(); // Process salaries + charges
   
   // RUSH HOUR: random trigger check every tick
@@ -2628,6 +2639,7 @@ setInterval(function() {
 
 // ============ AUTO ORDER GENERATION ============
 setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes order generation
   autoGenerateOrder();
 }, 1000);
 
@@ -2635,6 +2647,7 @@ setInterval(function() {
 let lastAutoServe = 0;
 let lastAutoServeInterval = 3500;
 setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes staff auto-serve
   const now = Date.now();
   if (now - lastAutoServe < lastAutoServeInterval) return; // dynamic throttle
   
@@ -2795,6 +2808,7 @@ setInterval(function() {
 
 // ============ MOOD RECOVERY ============
 setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes mood recovery
   let moodRecoverBuff = 0;
   G.staff.forEach(s => {
     const sDef = STAFF.find(st => st.id === s.id);
