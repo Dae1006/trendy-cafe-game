@@ -71,6 +71,9 @@
   let effectsInitialized = false;
   let particleSystemEnabled = true;
   
+  // Phase 3: Weather system integration
+  let weatherEnabled = true;
+  
   // ── Parallax Layer System (Phase 1 Foundation) ───────────────
   const PARALLAX_LAYERS = {
     background: { scrollSpeed: 0.3, zIndex: 1, offsetX: 0 },  // Sky, distant buildings
@@ -891,6 +894,20 @@
     drawForegroundElements();
     
     drawVignette();
+    
+    // Phase 3: Weather system update and drawing
+    if (weatherEnabled && window.weatherSystem) {
+      window.weatherSystem.update(1/60);
+      
+      // Emit weather particles
+      const weatherInfo = window.weatherSystem.getWeatherForScene();
+      if (weatherInfo.particleType && weatherInfo.particleRate > 0) {
+        window.weatherSystem.emitWeatherParticles(0, 0, W, H);
+      }
+      
+      // Draw weather overlay on window area
+      window.weatherSystem.drawWeatherOverlay(ctx, 30*P, 10*P, 90*P, 30*P, animTime);
+    }
     
     // Phase 2: Update particle system if available
     if (window.particleSystem && particleSystemEnabled) {

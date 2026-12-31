@@ -14,6 +14,7 @@ const tileset = fs.readFileSync('tileset.js', 'utf8');
 const objects = fs.readFileSync('objects.js', 'utf8');
 const environment = fs.readFileSync('environment.js', 'utf8');  // Week 4: Environmental storytelling
 const shadows = fs.readFileSync('shadows.js', 'utf8');  // Phase 2: Shadow casting system
+const weather = fs.readFileSync('weather.js', 'utf8');  // Phase 3: Weather system
 
 if (scene.includes('</' + 'script>')) console.log('WARNING: scene has closing script tag');
 if (ai.includes('</' + 'script>')) console.log('WARNING: ai has closing script tag');
@@ -60,6 +61,12 @@ html = html.replace(
 html = html.replace(
   /<script src="shadows\.js"><\/script>/,
   '<' + 'script>\n' + shadows + '\n</' + 'script>'
+);
+
+// Replace weather.js (new in Phase 3)
+html = html.replace(
+  /<script src="weather\.js"><\/script>/,
+  '<' + 'script>\n' + weather + '\n</' + 'script>'
 );
 
 // Replace lighting.js
