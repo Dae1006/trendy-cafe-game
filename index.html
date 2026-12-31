@@ -709,34 +709,20 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <span>⭐ Rep: <span class="reputation-stars" id="rep-stars">☆☆☆☆☆</span></span>
 </div>
 
-  <!-- ☕ CAFE SCENE V11 — PixiJS Enhanced pixel art shop layer with particles -->
-  <!-- Week 1 Foundation: Palette, Lighting, Enhanced Sprites -->
-  <!-- Week 2 Core Assets: Tileset, Objects, Enhanced Characters -->
-  <!-- Week 3 Polish: Enhanced Scene, Animation, UI -->
-  <!-- Week 4 Refinement: Environment, Particles, Performance -->
-  <script src="palette.js"></script>
-  <script src="lighting.js"></script>
-  <script src="tileset.js"></script>
-  <script src="objects.js"></script>
-  <script src="environment.js"></script>
-  <script src="shadows.js"></script>
+  <!-- ☕ CAFE SCENE V13 — Isometric scene (Graphics Upgrade Phase 1) -->
+  <!-- T03: removed unused legacy scene assets (palette, lighting, tileset, -->
+  <!-- objects, environment, shadows, effects, particles, pixi_renderer, -->
+  <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
+  <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
   <script src="weather.js"></script>
-  <script src="cafe_scene_v11.js"></script>
   <script src="cafe_scene_v13.js"></script>
   <script src="ai_agents.js"></script>
 
-<!-- Phase 2: Visual Effects, Particles, Sprites -->
-<script src="effects.js"></script>
-<script src="particles.js"></script>
+<!-- Phase 4: Audio system -->
 <script src="audio.js"></script>
 
 <!-- ☕ CAFE SCENE CANVAS -->
 <canvas id="cafe-canvas" width="320" height="200" style="display:block;margin:0 auto;max-width:100%"></canvas>
-
-<!-- PixiJS CDN + Renderer -->
-<script src="https://cdn.jsdelivr.net/npm/pixi.js@8.x/dist/pixi.min.js"></script>
-<script src="pixi_renderer.js"></script>
-<script src="sprites.js"></script>
 <script>
 // Remove loading screen after all scripts load
 window.addEventListener('load', function() {
@@ -1010,8 +996,7 @@ function switchTab(tabName) {
 }
 </script>
 
-<!-- GSAP for animations -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<!-- T03: GSAP CDN removed (no longer used) -->
 
 <div id="tabs">
   <button class="tab active" data-tab="orders">📋 Orders</button>
