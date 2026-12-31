@@ -70,6 +70,16 @@
   // Phase 2 integration
   let effectsInitialized = false;
   let particleSystemEnabled = true;
+  
+  // ── Parallax Layer System (Phase 1 Foundation) ───────────────
+  const PARALLAX_LAYERS = {
+    background: { scrollSpeed: 0.3, zIndex: 1, offsetX: 0 },  // Sky, distant buildings
+    midground: { scrollSpeed: 0.7, zIndex: 2, offsetX: 0 },   // Walls, windows, shelves
+    foreground: { scrollSpeed: 1.0, zIndex: 3, offsetX: 0 },  // Characters, furniture
+  };
+  
+  let parallaxEnabled = true;
+  let lastMouseX = 0;
 
   // ── Color Helpers ──────────────────────────────────────────
   function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
@@ -86,6 +96,20 @@
   }
 
   function rgbStr(r,g,b,a=1) { return `rgba(${r},${g},${b},${a})`; }
+
+  // ── Parallax Update ─────────────────────────────────────────
+  function updateParallax(mouseX) {
+    if (!parallaxEnabled) return;
+    
+    // Calculate offset based on mouse position (subtle effect)
+    const centerX = W / 2;
+    const delta = (mouseX - centerX) / centerX;  // -1 to 1
+    
+    // Update each layer's offset with different speeds
+    PARALLAX_LAYERS.background.offsetX = delta * 2;   // Slowest
+    PARALLAX_LAYERS.midground.offsetX = delta * 5;    // Medium
+    PARALLAX_LAYERS.foreground.offsetX = delta * 8;   // Fastest
+  }
 
   // ── Drawing Helpers ────────────────────────────────────────
   function fillRect(x,y,w,h,color) {
@@ -477,49 +501,77 @@
   // ── Characters ──────────────────────────────────────────────
   function drawCustomer(x,y,colors,idx) {
     const bob = Math.sin(animTime*1.8+idx*2)*0.5;
-    const headY = y-14+bob;
+    const headY = y-16+bob;
     
-    fillRect(x-1, headY+4, 6, 9, colors[3]);
-    fillRect(x, headY+5, 4, 7, shadeColor(colors[3],-8));
+    // Body - improved proportions (10px height instead of 9px)
+    fillRect(x-1, headY+6, 8, 10, colors[3]);
+    fillRect(x, headY+7, 6, 8, shadeColor(colors[3],-8));
     
+    // Legs (for standing customers)
     if (y > 70) {
       fillRect(x-1, y+8, 2, 5, '#5C6B7A');
-      fillRect(x+4, y+8, 2, 5, '#5C6B7A');
+      fillRect(x+5, y+8, 2, 5, '#5C6B7A');
       fillRect(Math.max(0,x-2), y+12, 3, 2, '#2C2C2C');
+      fillRect(Math.max(0,x+4), y+12, 3, 2, '#2C2C2C');
     }
     
-    fillRect(x, headY+1, 4, 4, colors[2]);
-    fillRect(x-1, headY-1, 6, 3, colors[0]);
-    pxLine(x, headY-1, x+3, headY-1, colors[0], 2);
+    // Head - 6x6 pixels (improved from 4x4)
+    fillRect(x-1, headY, 6, 6, colors[2]);  // Head base
+    fillRect(x-2, headY-2, 8, 3, colors[0]);  // Hair/hat
+    pxLine(x-1, headY-2, x+5, headY-2, colors[0], 2);
     
+    // Facial features - improved readability
     const blinkInterval = animTime*4+idx;
     if (Math.sin(blinkInterval) > -0.7) {
-      fillRect(x, headY+2, 1, 1, '#2C2C2C');
-      fillRect(x+3, headY+2, 1, 1, '#2C2C2C');
+      // Eyes open (2px wide for better visibility)
+      fillRect(x, headY+2, 2, 1, '#2C2C2C');  // Left eye
+      fillRect(x+4, headY+2, 2, 1, '#2C2C2C'); // Right eye
     } else {
-      pxLine(x, headY+2, x+1, headY+2, '#2C2C2C', 1);
-      pxLine(x+3, headY+2, x+4, headY+2, '#2C2C2C', 1);
+      // Eyes closed (blink)
+      pxLine(x, headY+2, x+2, headY+2, '#2C2C2C', 1);
+      pxLine(x+4, headY+2, x+6, headY+2, '#2C2C2C', 1);
     }
-    pxLine(x+1, headY+3, x+3, headY+3, shadeColor(colors[2],-20), 1);
-
+    
+    // Mouth (1-2px, expression-dependent)
+    if (idx === 0) {
+      // Happy smile
+      pxLine(x+2, headY+4, x+4, headY+4, shadeColor(colors[2],-20), 1);
+    } else if (idx === 1) {
+      // Neutral line
+      fillRect(x+2, headY+4, 2, 1, shadeColor(colors[2],-20));
+    } else {
+      // Subtle smile
+      fillRect(x+2, headY+4, 2, 1, shadeColor(colors[2],-15));
+    }
+    
+    // Optional blush (for idx 0 and 2)
+    if (idx === 0 || idx === 2) {
+      fillRect(x, headY+3, 1, 1, rgbStr(255, 180, 180, 0.3));
+      fillRect(x+5, headY+3, 1, 1, rgbStr(255, 180, 180, 0.3));
+    }
+    
+    // Arms with swing animation
     const armSwing = Math.sin(animTime*2.5+idx*3)*2;
-    fillRect(x+5, headY+6+armSwing, 4, 2, colors[2]);
-    fillRect(x+8, headY+6+armSwing, 2, 3, colors[2]);
+    fillRect(x+6, headY+8+armSwing, 4, 2, colors[2]);
+    fillRect(x+9, headY+8+armSwing, 2, 3, colors[2]);
 
+    // Coffee cup in hand
     const cupBob = Math.sin(animTime*1.5)*0.3;
-    const cupX = x+6;
+    const cupX = x+7;
     fillRect(cupX, y+1+cupBob, 4, 4, C.cupWhite);
     fillRect(cupX+1, y+2+cupBob, 2, 2, C.coffeeDark);
     
+    // Steam from cup
     for (let s=0;s<4;s++) {
       const ssx = cupX+2+Math.sin(animTime*5+s*1.2)*2;
       const ssy = y-3-s*4-Math.sin(animTime*3+s)*2;
       fillRect(Math.round(ssx), Math.round(ssy), 2, 2, rgbStr(255,255,255,Math.max(0,0.35-s*0.08)));
     }
     
+    // Special item for idx 1 (phone)
     if (idx===1 && Math.sin(animTime*0.8)>-0.5) {
-      fillRect(x+6, headY+9, 3, 2, '#4A4A4A');
-      fillRect(x+7, headY+9, 1, 1, '#87CEEB');
+      fillRect(x+7, headY+11, 3, 2, '#4A4A4A');
+      fillRect(x+8, headY+11, 1, 1, '#87CEEB');
     }
   }
 
@@ -527,49 +579,59 @@
     const bx=215, by=52;
     const breathe = Math.sin(animTime*1.8)*0.3;
     
-    // Legs - scaled from 3x20 to 2x12
-    fillRect(bx, by+52, 2, 12, C.baristaPants);
-    fillRect(bx+4, by+52, 2, 12, C.baristaPants);
-    fillRect(bx-1, by+64, 4, 2, '#2C2C2C');
-    fillRect(bx+3, by+64, 4, 2, '#2C2C2C');
+    // Legs - consistent with customer proportions (1.2x larger)
+    fillRect(bx, by+54, 2, 14, C.baristaPants);
+    fillRect(bx+5, by+54, 2, 14, C.baristaPants);
+    fillRect(bx-1, by+68, 4, 2, '#2C2C2C');
+    fillRect(bx+4, by+68, 4, 2, '#2C2C2C');
     
-    // Body - scaled from 11x40 to 8x26
-    fillRect(bx-1, by+22, 8, 26, C.baristaShirt);
-    fillRect(bx, by+24, 6, 22, shadeColor(C.baristaShirt,-5));
-    fillRect(bx+1, by+28, 5, 16, '#F5F0E8');
-    fillRect(bx+2, by+29, 4, 14, rgbStr(255,255,255,0.3));
-    fillRect(bx+3, by+33, 2, 2, '#FFF8E1');
+    // Body - improved proportions (10px height, consistent with customers but 1.3x scale)
+    fillRect(bx-1, by+24, 10, 30, C.baristaShirt);  // Main torso
+    fillRect(bx, by+26, 8, 26, shadeColor(C.baristaShirt,-5));  // Inner layer
+    fillRect(bx+1, by+30, 7, 20, '#F5F0E8');  // Apron/shirt detail
+    fillRect(bx+2, by+31, 6, 18, rgbStr(255,255,255,0.3));  // Highlight
+    fillRect(bx+3, by+35, 3, 2, '#FFF8E1');  // Badge/name tag
     
-    // Arms - scaled proportionally
+    // Arms - proportional swing
     const armSwing = Math.sin(animTime*3)*2;
-    fillRect(bx-2, by+26+armSwing, 3, 6, C.baristaSkin);
-    pxLine(bx-2, by+28+armSwing, bx-4, by+22+armSwing, C.baristaSkin, 2);
-    const rArmY = by+26-armSwing;
-    fillRect(bx+7, rArmY, 3, 6, C.baristaSkin);
-    pxLine(bx+7, rArmY+2, bx+10, rArmY-1, C.baristaSkin, 2);
+    fillRect(bx-3, by+28+armSwing, 4, 7, C.baristaSkin);  // Left arm
+    pxLine(bx-3, by+30+armSwing, bx-5, by+24+armSwing, C.baristaSkin, 2);
+    const rArmY = by+28-armSwing;
+    fillRect(bx+8, rArmY, 4, 7, C.baristaSkin);  // Right arm
+    pxLine(bx+8, rArmY+2, bx+11, rArmY-1, C.baristaSkin, 2);
     
-    // Head - scaled from 8x7 to 6x5
+    // Head - 6x6 pixels (consistent with customers, but barista slightly larger overall)
     const headBob = breathe;
-    fillRect(bx, by+12+headBob, 6, 5, C.baristaSkin);
-    fillRect(bx-1, by+10+headBob, 8, 2, C.baristaHair);
-    fillRect(bx, by+9+headBob, 5, 1, shadeColor(C.baristaHair,-10));
+    fillRect(bx, by+12+headBob, 6, 6, C.baristaSkin);  // Head base (6x6)
+    fillRect(bx-1, by+10+headBob, 8, 3, C.baristaHair);  // Hair
+    fillRect(bx, by+9+headBob, 6, 2, shadeColor(C.baristaHair,-10));  // Hair top
     
-    // Eyes - adjusted positions
+    // Facial features - improved readability (matching customer style)
     const blink = Math.sin(animTime*4) > -0.9;
     if (blink) {
-      fillRect(bx+1, by+14+headBob, 1, 1, '#2C2C2C');
-      fillRect(bx+4, by+14+headBob, 1, 1, '#2C2C2C');
+      // Eyes open (2px wide)
+      fillRect(bx+1, by+14+headBob, 2, 1, '#2C2C2C');  // Left eye
+      fillRect(bx+4, by+14+headBob, 2, 1, '#2C2C2C');  // Right eye
     } else {
-      pxLine(bx+1, by+14+headBob, bx+2, by+14+headBob, '#2C2C2C', 1);
-      pxLine(bx+4, by+14+headBob, bx+5, by+14+headBob, '#2C2C2C', 1);
+      // Eyes closed (blink)
+      pxLine(bx+1, by+14+headBob, bx+3, by+14+headBob, '#2C2C2C', 1);
+      pxLine(bx+4, by+14+headBob, bx+6, by+14+headBob, '#2C2C2C', 1);
     }
-    pxLine(bx+1, by+16+headBob, bx+4, by+16+headBob, '#C89070', 1);
-    fillRect(bx+2, by+30, 3, 2, '#FFF8E1');
-    pxLine(bx+3, by+31, bx+5, by+31, C.coffeeDark, 0.5);
     
-    // Steam particles
+    // Mouth (friendly smile)
+    pxLine(bx+2, by+16+headBob, bx+5, by+16+headBob, '#C89070', 1);
+    
+    // Optional blush
+    fillRect(bx, by+15+headBob, 1, 1, rgbStr(255, 180, 180, 0.2));
+    fillRect(bx+5, by+15+headBob, 1, 1, rgbStr(255, 180, 180, 0.2));
+    
+    // Name tag/badge
+    fillRect(bx+3, by+32, 4, 2, '#FFF8E1');
+    pxLine(bx+4, by+33, bx+6, by+33, C.coffeeDark, 0.5);
+    
+    // Steam particles from coffee machine area
     for (let s=0;s<4;s++) {
-      const sx = bx+9+Math.sin(animTime*5+s*2)*2;
+      const sx = bx+10+Math.sin(animTime*5+s*2)*2;
       const sy = by+18-s*4-Math.sin(animTime*3+s)*1.5;
       fillRect(Math.round(sx), Math.round(sy), 2, 2, rgbStr(255,255,255,Math.max(0,0.3-s*0.07)));
     }
@@ -696,10 +758,27 @@
   function draw() {
     ctx.clearRect(0, 0, W*P, H*P);
     fillRect(0, 0, W, H, '#2A1F14');
+    
+    // Background layer (sky, distant buildings) - slowest parallax
+    const bgOffset = parallaxEnabled ? PARALLAX_LAYERS.background.offsetX : 0;
+    ctx.save();
+    ctx.translate(bgOffset * P, 0);
     drawRoom();
     drawWindow();
+    ctx.restore();
+    
+    // Midground layer (walls, counter, shelves) - medium parallax
+    const mgOffset = parallaxEnabled ? PARALLAX_LAYERS.midground.offsetX : 0;
+    ctx.save();
+    ctx.translate(mgOffset * P, 0);
     drawDoor();
     drawCounter();
+    ctx.restore();
+    
+    // Foreground layer (characters, furniture) - fastest parallax
+    const fgOffset = parallaxEnabled ? PARALLAX_LAYERS.foreground.offsetX : 0;
+    ctx.save();
+    ctx.translate(fgOffset * P, 0);
     drawTable(75, 70);
     drawChair(71, 74); drawChair(87, 74); drawChair(82, 64);
     drawCustomer(76, 68, C.customer1, 0);
@@ -719,6 +798,9 @@
     drawCustomer(44, 78, C.customer3, 2);
     drawCustomer(56, 78, C.customer4, 3);
     drawBarista();
+    ctx.restore();
+    
+    // Effects layer (no parallax - stays fixed)
     drawLights();
     drawMenuBoard(5, 20);
     fillRect(38, 78, 40, 25, rgbStr(180,120,80,0.15));
@@ -764,6 +846,31 @@
     animTime = 0;
     lastTs = performance.now();
     particles = [];
+    
+    // Mouse tracking for parallax effect
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      lastMouseX = e.clientX - rect.left;
+      updateParallax(lastMouseX);
+    });
+    
+    canvas.addEventListener('mouseleave', () => {
+      // Reset parallax when mouse leaves
+      updateParallax(W / 2);
+    });
+    
+    // Touch support for mobile
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const rect = canvas.getBoundingClientRect();
+        lastMouseX = e.touches[0].clientX - rect.left;
+        updateParallax(lastMouseX);
+      }
+    });
+    
+    canvas.addEventListener('touchend', () => {
+      updateParallax(W / 2);
+    });
     
     // Initialize Phase 2 effects if available
     if (window.visualEffects && !effectsInitialized) {
