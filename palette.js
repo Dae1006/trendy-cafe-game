@@ -238,6 +238,156 @@
     return rgbToHex(shiftR, shiftG, shiftB);
   }
 
+  // ── Phase 4: Color Grading System ─────────────────────────────
+  
+  /**
+   * Seasonal color themes
+   */
+  const SEASONAL_THEMES = {
+    spring: {
+      name: 'Spring',
+      emoji: '🌸',
+      primaryShift: { r: 10, g: -5, b: 5 },  // Warmer with pink tint
+      saturation: 1.1,
+      brightness: 1.05,
+      accentColors: ['#FFB7C5', '#98FB98', '#FFE4E1'],
+      description: 'Fresh, blooming atmosphere'
+    },
+    summer: {
+      name: 'Summer',
+      emoji: '☀️',
+      primaryShift: { r: 15, g: 10, b: -10 },  // Warm golden
+      saturation: 1.2,
+      brightness: 1.1,
+      accentColors: ['#FFD700', '#FFA500', '#87CEEB'],
+      description: 'Bright, vibrant summer vibes'
+    },
+    autumn: {
+      name: 'Autumn',
+      emoji: '🍂',
+      primaryShift: { r: 20, g: 5, b: -15 },  // Warm orange/brown
+      saturation: 0.9,
+      brightness: 0.95,
+      accentColors: ['#FF8C00', '#D2691E', '#8B4513'],
+      description: 'Cozy, warm autumn tones'
+    },
+    winter: {
+      name: 'Winter',
+      emoji: '❄️',
+      primaryShift: { r: -5, g: 0, b: 15 },  // Cool blue tint
+      saturation: 0.8,
+      brightness: 0.9,
+      accentColors: ['#E0FFFF', '#B0E0E6', '#4682B4'],
+      description: 'Cool, serene winter palette'
+    }
+  };
+  
+  /**
+   * Mood-based color grading presets
+   */
+  const MOOD_PRESETS = {
+    cozy: {
+      name: 'Cozy',
+      warmth: 1.2,
+      saturation: 0.9,
+      brightness: 0.85,
+      contrast: 1.1,
+      description: 'Warm, intimate cafe feeling'
+    },
+    energetic: {
+      name: 'Energetic',
+      warmth: 0.8,
+      saturation: 1.3,
+      brightness: 1.1,
+      contrast: 1.2,
+      description: 'Bright, lively atmosphere'
+    },
+    calm: {
+      name: 'Calm',
+      warmth: 1.0,
+      saturation: 0.7,
+      brightness: 0.9,
+      contrast: 0.9,
+      description: 'Soft, relaxing mood'
+    },
+    dramatic: {
+      name: 'Dramatic',
+      warmth: 0.6,
+      saturation: 1.1,
+      brightness: 0.7,
+      contrast: 1.4,
+      description: 'High contrast, moody lighting'
+    }
+  };
+  
+  /**
+   * Apply color grading based on multiple factors
+   */
+  function applyColorGrading(baseColor, options = {}) {
+    const {
+      timeOfDay = 'afternoon',
+      season = 'spring',
+      mood = 'cozy',
+      weather = 'clear',
+      intensity = 1.0
+    } = options;
+    
+    let result = baseColor;
+    
+    // Apply time-of-day grading
+    const timePreset = TIME_PRESETS[timeOfDay] || TIME_PRESETS.afternoon;
+    result = applyWarmth(result, timePreset.warmth * intensity);
+    
+    // Apply seasonal theme
+    const seasonTheme = SEASONAL_THEMES[season];
+    if (seasonTheme) {
+      const { r, g, b } = hexToRgb(result);
+      const shifted = rgbToHex(
+        Math.max(0, Math.min(255, r + seasonTheme.primaryShift.r * intensity)),
+        Math.max(0, Math.min(255, g + seasonTheme.primaryShift.g * intensity)),
+        Math.max(0, Math.min(255, b + seasonTheme.primaryShift.b * intensity))
+      );
+      result = shifted;
+    }
+    
+    // Apply mood grading
+    const moodPreset = MOOD_PRESETS[mood];
+    if (moodPreset) {
+      result = applyWarmth(result, (moodPreset.warmth - 1) * intensity);
+      // Adjust saturation would require HSL conversion - simplified here
+    }
+    
+    return result;
+  }
+  
+  /**
+   * Get seasonal theme by name
+   */
+  function getSeasonalTheme(season) {
+    return SEASONAL_THEMES[season] || SEASONAL_THEMES.spring;
+  }
+  
+  /**
+   * Get mood preset by name
+   */
+  function getMoodPreset(mood) {
+    return MOOD_PRESETS[mood] || MOOD_PRESETS.cozy;
+  }
+  
+  /**
+   * Get all seasonal themes
+   */
+  function getAllSeasonalThemes() {
+    return { ...SEASONAL_THEMES };
+  }
+  
+  /**
+   * Get all mood presets
+   */
+  function getAllMoodPresets() {
+    return { ...MOOD_PRESETS };
+  }
+
   // ── Public API ──────────────────────────────────────────────
   window.palette = {
     // Base colors
@@ -245,6 +395,10 @@
     EXTENDED,
     SKIN_TONES,
     TIME_PRESETS,
+    
+    // Phase 4: Color grading
+    SEASONAL_THEMES,
+    MOOD_PRESETS,
     
     // Utility functions
     hexToRgb,
@@ -255,8 +409,17 @@
     getTimePreset,
     getTimePresetByValue,
     hueShift,
+    
+    // Phase 4: Color grading API
+    applyColorGrading,
+    getSeasonalTheme,
+    getMoodPreset,
+    getAllSeasonalThemes,
+    getAllMoodPresets
   };
 
-  console.log('🎨 Palette system loaded:', Object.keys(PALETTE).length, 'base colors');
+  console.log('🎨 Phase 4 palette system loaded:', Object.keys(PALETTE).length, 'base colors,', 
+              Object.keys(SEASONAL_THEMES).length, 'seasonal themes,',
+              Object.keys(MOOD_PRESETS).length, 'mood presets');
 
 })();

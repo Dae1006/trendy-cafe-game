@@ -10,6 +10,7 @@ const pixiRenderer = fs.readFileSync('pixi_renderer.js', 'utf8');
 const sprites = fs.readFileSync('sprites.js', 'utf8');
 const effects = fs.readFileSync('effects.js', 'utf8');
 const particles = fs.readFileSync('particles.js', 'utf8');
+const audio = fs.readFileSync('audio.js', 'utf8');  // Phase 4: Audio system
 const tileset = fs.readFileSync('tileset.js', 'utf8');
 const objects = fs.readFileSync('objects.js', 'utf8');
 const environment = fs.readFileSync('environment.js', 'utf8');  // Week 4: Environmental storytelling
@@ -91,6 +92,12 @@ html = html.replace(
 html = html.replace(
   /<script src="particles\.js"><\/script>/,
   '<' + 'script>\n' + particles + '\n</' + 'script>'
+);
+
+// Replace audio.js (Phase 4)
+html = html.replace(
+  /<script src="audio\.js"><\/script>/,
+  '<' + 'script>\n' + audio + '\n</' + 'script>'
 );
 
 // Replace PixiJS CDN and renderer scripts

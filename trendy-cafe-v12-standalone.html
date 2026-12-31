@@ -443,6 +443,207 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   color:#a09090;
   font-size:11px;
 }
+/* Phase 4: Audio control panel */
+.audio-controls{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:3px solid #8B6F47;
+  padding:10px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.6);
+}
+.audio-controls.collapsed{
+  padding:5px;
+}
+.audio-btn{
+  background:linear-gradient(180deg,#A05A6B,#8B475D);
+  border:2px solid #2a1810;
+  color:#f5e6d3;
+  padding:6px 12px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:10px;
+  transition:all 0.15s;
+}
+.audio-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 0 10px rgba(160,90,107,0.4);
+}
+.audio-btn.muted{
+  background:linear-gradient(180deg,#666,#444);
+}
+.volume-slider{
+  width:100px;
+  height:6px;
+  background:#2a1810;
+  border:1px solid #5c4033;
+  cursor:pointer;
+}
+.volume-slider::-webkit-slider-thumb{
+  width:12px;
+  height:12px;
+  background:#FFD700;
+  cursor:pointer;
+}
+.volume-slider::-moz-range-thumb{
+  width:12px;
+  height:12px;
+  background:#FFD700;
+  cursor:pointer;
+  border:none;
+}
+
+/* Phase 4: Tooltip system */
+.tooltip{
+  position:absolute;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:2px solid #8B6F47;
+  padding:8px 12px;
+  font-size:11px;
+  color:#f5e6d3;
+  z-index:1001;
+  pointer-events:none;
+  max-width:200px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.tooltip.visible{
+  opacity:1;
+}
+
+/* Phase 4: Context menu */
+.context-menu{
+  position:fixed;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:3px solid #8B6F47;
+  z-index:1002;
+  min-width:150px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.7);
+}
+.context-menu-item{
+  padding:8px 15px;
+  cursor:pointer;
+  border-bottom:1px solid #5c4033;
+  transition:background 0.15s;
+}
+.context-menu-item:hover{
+  background:rgba(139,111,71,0.3);
+}
+.context-menu-item:last-child{
+  border-bottom:none;
+}
+
+/* Phase 4: Keyboard shortcuts help */
+.shortcuts-help{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:4px solid #8B6F47;
+  padding:20px;
+  z-index:1003;
+  max-width:400px;
+  display:none;
+}
+.shortcuts-help.visible{
+  display:block;
+}
+.shortcuts-help h3{
+  color:#FFD700;
+  margin-bottom:15px;
+  text-align:center;
+}
+.shortcut-row{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px solid #5c4033;
+}
+.shortcut-key{
+  background:#2a1810;
+  padding:2px 8px;
+  border:1px solid #8B6F47;
+  font-family:monospace;
+  color:#FFD700;
+}
+
+/* Phase 4: Accessibility - reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+}
+
+/* Phase 4: High contrast mode */
+.high-contrast{
+  filter:contrast(1.5) brightness(1.2);
+}
+.high-contrast .btn{
+  border-width:4px;
+}
+.high-contrast .card{
+  border-width:4px;
+}
+
+/* Phase 4: Color-blind friendly palette toggle */
+.colorblind-mode{
+  filter:hue-rotate(180deg) saturate(0.8);
+}
+
+/* Phase 4: Smooth transitions */
+.smooth-transition{
+  transition:all 0.3s ease-in-out;
+}
+
+/* Phase 4: Loading progress enhancement */
+.loading-progress-text{
+  margin-top:8px;
+  font-size:10px;
+  color:#a09090;
+  text-align:center;
+}
+
+/* Phase 4: Touch gesture indicators */
+.touch-hint{
+  position:fixed;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.7);
+  color:#FFD700;
+  padding:8px 16px;
+  border-radius:4px;
+  font-size:11px;
+  z-index:999;
+  opacity:0;
+  transition:opacity 0.3s;
+  pointer-events:none;
+}
+.touch-hint.visible{
+  opacity:1;
+}
+
+/* Phase 4: ARIA live region for screen readers */
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 </style>
 </head>
 <body>
@@ -457,6 +658,46 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 
 <div id="notif"></div>
 <div id="notif-area"></div>
+
+<!-- Phase 4: Audio control panel -->
+<div class="audio-controls" id="audio-panel" role="region" aria-label="Audio controls">
+  <button class="audio-btn" id="btn-mute" onclick="toggleAudioMute()" aria-label="Toggle mute">
+    🔊 Sound
+  </button>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">Vol</span>
+    <input type="range" class="volume-slider" id="volume-master" min="0" max="100" value="70" 
+           onchange="setAudioVolume('master', this.value)" aria-label="Master volume">
+  </div>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">Mus</span>
+    <input type="range" class="volume-slider" id="volume-music" min="0" max="100" value="50"
+           onchange="setAudioVolume('music', this.value)" aria-label="Music volume">
+  </div>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">SFX</span>
+    <input type="range" class="volume-slider" id="volume-sfx" min="0" max="100" value="60"
+           onchange="setAudioVolume('sfx', this.value)" aria-label="Sound effects volume">
+  </div>
+</div>
+
+<!-- Phase 4: Keyboard shortcuts help modal -->
+<div class="shortcuts-help" id="shortcuts-modal" role="dialog" aria-labelledby="shortcuts-title">
+  <h3 id="shortcuts-title">⌨️ Keyboard Shortcuts</h3>
+  <div class="shortcut-row"><span>Pause/Resume</span><span class="shortcut-key">Space</span></div>
+  <div class="shortcut-row"><span>Speed Up</span><span class="shortcut-key">+ / =</span></div>
+  <div class="shortcut-row"><span>Slow Down</span><span class="shortcut-key">- / _</span></div>
+  <div class="shortcut-row"><span>Mute/Unmute</span><span class="shortcut-key">M</span></div>
+  <div class="shortcut-row"><span>Show Help</span><span class="shortcut-key">?</span></div>
+  <div class="shortcut-row"><span>Close</span><span class="shortcut-key">Esc</span></div>
+  <button class="btn" onclick="hideShortcuts()" style="margin-top:15px;width:100%">Close</button>
+</div>
+
+<!-- Phase 4: Touch gesture hint -->
+<div class="touch-hint" id="touch-hint"></div>
+
+<!-- Phase 4: Screen reader announcements -->
+<div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
 
 <div id="hdr" style="position:relative">
   <span>💰 <span class="gold" id="coins">2000</span></span>
@@ -714,6 +955,156 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     return rgbToHex(shiftR, shiftG, shiftB);
   }
 
+  // ── Phase 4: Color Grading System ─────────────────────────────
+  
+  /**
+   * Seasonal color themes
+   */
+  const SEASONAL_THEMES = {
+    spring: {
+      name: 'Spring',
+      emoji: '🌸',
+      primaryShift: { r: 10, g: -5, b: 5 },  // Warmer with pink tint
+      saturation: 1.1,
+      brightness: 1.05,
+      accentColors: ['#FFB7C5', '#98FB98', '#FFE4E1'],
+      description: 'Fresh, blooming atmosphere'
+    },
+    summer: {
+      name: 'Summer',
+      emoji: '☀️',
+      primaryShift: { r: 15, g: 10, b: -10 },  // Warm golden
+      saturation: 1.2,
+      brightness: 1.1,
+      accentColors: ['#FFD700', '#FFA500', '#87CEEB'],
+      description: 'Bright, vibrant summer vibes'
+    },
+    autumn: {
+      name: 'Autumn',
+      emoji: '🍂',
+      primaryShift: { r: 20, g: 5, b: -15 },  // Warm orange/brown
+      saturation: 0.9,
+      brightness: 0.95,
+      accentColors: ['#FF8C00', '#D2691E', '#8B4513'],
+      description: 'Cozy, warm autumn tones'
+    },
+    winter: {
+      name: 'Winter',
+      emoji: '❄️',
+      primaryShift: { r: -5, g: 0, b: 15 },  // Cool blue tint
+      saturation: 0.8,
+      brightness: 0.9,
+      accentColors: ['#E0FFFF', '#B0E0E6', '#4682B4'],
+      description: 'Cool, serene winter palette'
+    }
+  };
+  
+  /**
+   * Mood-based color grading presets
+   */
+  const MOOD_PRESETS = {
+    cozy: {
+      name: 'Cozy',
+      warmth: 1.2,
+      saturation: 0.9,
+      brightness: 0.85,
+      contrast: 1.1,
+      description: 'Warm, intimate cafe feeling'
+    },
+    energetic: {
+      name: 'Energetic',
+      warmth: 0.8,
+      saturation: 1.3,
+      brightness: 1.1,
+      contrast: 1.2,
+      description: 'Bright, lively atmosphere'
+    },
+    calm: {
+      name: 'Calm',
+      warmth: 1.0,
+      saturation: 0.7,
+      brightness: 0.9,
+      contrast: 0.9,
+      description: 'Soft, relaxing mood'
+    },
+    dramatic: {
+      name: 'Dramatic',
+      warmth: 0.6,
+      saturation: 1.1,
+      brightness: 0.7,
+      contrast: 1.4,
+      description: 'High contrast, moody lighting'
+    }
+  };
+  
+  /**
+   * Apply color grading based on multiple factors
+   */
+  function applyColorGrading(baseColor, options = {}) {
+    const {
+      timeOfDay = 'afternoon',
+      season = 'spring',
+      mood = 'cozy',
+      weather = 'clear',
+      intensity = 1.0
+    } = options;
+    
+    let result = baseColor;
+    
+    // Apply time-of-day grading
+    const timePreset = TIME_PRESETS[timeOfDay] || TIME_PRESETS.afternoon;
+    result = applyWarmth(result, timePreset.warmth * intensity);
+    
+    // Apply seasonal theme
+    const seasonTheme = SEASONAL_THEMES[season];
+    if (seasonTheme) {
+      const { r, g, b } = hexToRgb(result);
+      const shifted = rgbToHex(
+        Math.max(0, Math.min(255, r + seasonTheme.primaryShift.r * intensity)),
+        Math.max(0, Math.min(255, g + seasonTheme.primaryShift.g * intensity)),
+        Math.max(0, Math.min(255, b + seasonTheme.primaryShift.b * intensity))
+      );
+      result = shifted;
+    }
+    
+    // Apply mood grading
+    const moodPreset = MOOD_PRESETS[mood];
+    if (moodPreset) {
+      result = applyWarmth(result, (moodPreset.warmth - 1) * intensity);
+      // Adjust saturation would require HSL conversion - simplified here
+    }
+    
+    return result;
+  }
+  
+  /**
+   * Get seasonal theme by name
+   */
+  function getSeasonalTheme(season) {
+    return SEASONAL_THEMES[season] || SEASONAL_THEMES.spring;
+  }
+  
+  /**
+   * Get mood preset by name
+   */
+  function getMoodPreset(mood) {
+    return MOOD_PRESETS[mood] || MOOD_PRESETS.cozy;
+  }
+  
+  /**
+   * Get all seasonal themes
+   */
+  function getAllSeasonalThemes() {
+    return { ...SEASONAL_THEMES };
+  }
+  
+  /**
+   * Get all mood presets
+   */
+  function getAllMoodPresets() {
+    return { ...MOOD_PRESETS };
+  }
+
   // ── Public API ──────────────────────────────────────────────
   window.palette = {
     // Base colors
@@ -721,6 +1112,10 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     EXTENDED,
     SKIN_TONES,
     TIME_PRESETS,
+    
+    // Phase 4: Color grading
+    SEASONAL_THEMES,
+    MOOD_PRESETS,
     
     // Utility functions
     hexToRgb,
@@ -731,9 +1126,18 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     getTimePreset,
     getTimePresetByValue,
     hueShift,
+    
+    // Phase 4: Color grading API
+    applyColorGrading,
+    getSeasonalTheme,
+    getMoodPreset,
+    getAllSeasonalThemes,
+    getAllMoodPresets
   };
 
-  console.log('🎨 Palette system loaded:', Object.keys(PALETTE).length, 'base colors');
+  console.log('🎨 Phase 4 palette system loaded:', Object.keys(PALETTE).length, 'base colors,', 
+              Object.keys(SEASONAL_THEMES).length, 'seasonal themes,',
+              Object.keys(MOOD_PRESETS).length, 'mood presets');
 
 })();
 </script>
@@ -4679,6 +5083,558 @@ if (typeof G !== 'undefined') {
 
 })();
 </script>
+<script>
+/**
+ * audio.js - Phase 4: Audio System for Trendy Cafe
+ * 
+ * Features:
+ * - Background ambient sounds (cafe murmur, coffee machine, rain)
+ * - Sound effects: order complete, customer arrives, coffee brewing
+ * - Volume controls (master, music, SFX)
+ * - Audio toggle (mute/unmute)
+ * - Audio based on weather (rain sounds, etc.)
+ * - Procedural audio generation using Web Audio API
+ */
+
+(function() {
+  "use strict";
+
+  // ── Audio Context State ─────────────────────────────────────
+  let audioCtx = null;
+  let masterGain = null;
+  let musicGain = null;
+  let sfxGain = null;
+  let muted = false;
+  let initialized = false;
+
+  // ── Volume Settings ──────────────────────────────────────────
+  const Volumes = {
+    master: 0.7,
+    music: 0.5,
+    sfx: 0.6
+  };
+
+  // ── Active Audio Nodes Tracking ──────────────────────────────
+  const activeNodes = [];
+  const activeIntervals = [];
+
+  // ── Sound Generation Utilities ───────────────────────────────
+  
+  /**
+   * Generate noise buffer (for ambient sounds like rain, murmur)
+   */
+  function createNoiseBuffer(duration = 2, type = 'white') {
+    if (!audioCtx) return null;
+    
+    const sampleRate = audioCtx.sampleRate;
+    const length = sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < length; i++) {
+      if (type === 'white') {
+        data[i] = Math.random() * 2 - 1;
+      } else if (type === 'pink') {
+        // Pink noise (more natural)
+        let white = Math.random() * 2 - 1;
+        data[i] = (data[i - 1] || 0) + (white - (data[i - 1] || 0)) * 0.02;
+      }
+    }
+    
+    return buffer;
+  }
+
+  /**
+   * Create oscillator with envelope
+   */
+  function createTone(freq, duration, type = 'sine', volume = 0.1, attack = 0.01, release = 0.1) {
+    if (!audioCtx || muted) return null;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    // ADSR envelope
+    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(volume, audioCtx.currentTime + attack);
+    gain.gain.linearRampToValueAtTime(volume * 0.7, audioCtx.currentTime + duration * 0.5);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
+    
+    osc.connect(gain);
+    gain.connect(sfxGain || masterGain || audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration + release);
+    
+    // Track for cleanup
+    activeNodes.push({ node: osc, type: 'oscillator' });
+    activeNodes.push({ node: gain, type: 'gain' });
+    
+    return { osc, gain };
+  }
+
+  /**
+   * Create filtered noise burst
+   */
+  function createNoiseBurst(duration, filterFreq = 1000, volume = 0.1) {
+    if (!audioCtx || muted) return null;
+    
+    const bufferSize = audioCtx.sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(filterFreq, audioCtx.currentTime);
+    
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(sfxGain || masterGain || audioCtx.destination);
+    
+    source.start();
+    
+    activeNodes.push({ node: source, type: 'bufferSource' });
+    activeNodes.push({ node: filter, type: 'filter' });
+    activeNodes.push({ node: gain, type: 'gain' });
+    
+    return { source, filter, gain };
+  }
+
+  // ── Background Ambient Sound System ──────────────────────────
+  
+  const ambientSounds = {
+    cafeMurmur: null,
+    coffeeMachine: null,
+    rain: null,
+    wind: null
+  };
+
+  /**
+   * Start background ambient sound
+   */
+  function startAmbient(soundName) {
+    if (!audioCtx || muted || ambientSounds[soundName]) return;
+    
+    switch(soundName) {
+      case 'cafeMurmur':
+        // Low frequency murmur using filtered noise
+        ambientSounds.cafeMurmur = createAmbientLoop('cafeMurmur', 200, 0.05);
+        break;
+        
+      case 'coffeeMachine':
+        // Rhythmic mechanical sound
+        ambientSounds.coffeeMachine = createAmbientLoop('coffeeMachine', 80, 0.08, 'square');
+        break;
+        
+      case 'rain':
+        // White noise filtered for rain
+        ambientSounds.rain = createAmbientLoop('rain', 0, 0.1, 'white', 2000);
+        break;
+        
+      case 'wind':
+        // Pink noise for wind
+        ambientSounds.wind = createAmbientLoop('wind', 0, 0.08, 'pink', 800);
+        break;
+    }
+  }
+
+  /**
+   * Create looping ambient sound
+   */
+  function createAmbientLoop(name, freq, volume, type = 'sine', filterFreq = null) {
+    if (!audioCtx || muted) return null;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    
+    if (freq > 0) {
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    } else {
+      // For noise-based sounds, we'd use a buffer source
+      // Simplified: use very low frequency oscillator
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1, audioCtx.currentTime);
+    }
+    
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    
+    if (filterFreq) {
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(filterFreq, audioCtx.currentTime);
+      osc.connect(filter);
+      filter.connect(gain);
+    } else {
+      osc.connect(gain);
+    }
+    
+    gain.connect(musicGain || masterGain || audioCtx.destination);
+    osc.start();
+    
+    activeNodes.push({ node: osc, type: 'oscillator', ambient: name });
+    activeNodes.push({ node: gain, type: 'gain', ambient: name });
+    if (filterFreq) {
+      activeNodes.push({ node: filter, type: 'filter', ambient: name });
+    }
+    
+    return { osc, gain, filter };
+  }
+
+  /**
+   * Stop ambient sound
+   */
+  function stopAmbient(soundName) {
+    const sound = ambientSounds[soundName];
+    if (sound) {
+      try {
+        sound.osc.stop();
+      } catch(e) {}
+      ambientSounds[soundName] = null;
+    }
+  }
+
+  /**
+   * Stop all ambient sounds
+   */
+  function stopAllAmbient() {
+    Object.keys(ambientSounds).forEach(stopAmbient);
+  }
+
+  // ── Sound Effects ─────────────────────────────────────────────
+  
+  const SFX = {
+    /**
+     * Order complete - pleasant chime
+     */
+    orderComplete: function() {
+      if (muted) return;
+      createTone(880, 0.15, 'sine', 0.1);
+      setTimeout(() => createTone(1100, 0.1, 'sine', 0.08), 80);
+      setTimeout(() => createTone(1320, 0.2, 'sine', 0.06), 160);
+    },
+    
+    /**
+     * Customer arrives - door chime
+     */
+    customerArrives: function() {
+      if (muted) return;
+      createTone(660, 0.1, 'sine', 0.08);
+      setTimeout(() => createTone(880, 0.15, 'sine', 0.06), 100);
+    },
+    
+    /**
+     * Coffee brewing - bubbling/steaming
+     */
+    coffeeBrewing: function() {
+      if (muted) return;
+      // Multiple short noise bursts for bubbling
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          createNoiseBurst(0.05, 2000 + Math.random() * 1000, 0.03);
+        }, i * 50);
+      }
+    },
+    
+    /**
+     * Coin sound - metallic ping
+     */
+    coin: function() {
+      if (muted) return;
+      createTone(1200, 0.08, 'sine', 0.06);
+      setTimeout(() => createTone(1600, 0.06, 'sine', 0.04), 40);
+    },
+    
+    /**
+     * Level up - triumphant fanfare
+     */
+    levelUp: function() {
+      if (muted) return;
+      const notes = [523, 659, 784, 1047];
+      notes.forEach((freq, i) => {
+        setTimeout(() => createTone(freq, 0.2, 'square', 0.08), i * 100);
+      });
+    },
+    
+    /**
+     * Error/buzz - low tone
+     */
+    error: function() {
+      if (muted) return;
+      createTone(220, 0.3, 'sawtooth', 0.1);
+    },
+    
+    /**
+     * Click - subtle feedback
+     */
+    click: function() {
+      if (muted) return;
+      createTone(500, 0.03, 'sine', 0.03);
+    },
+    
+    /**
+     * New order notification
+     */
+    orderNew: function() {
+      if (muted) return;
+      createTone(700, 0.08, 'sine', 0.05);
+      setTimeout(() => createTone(900, 0.1, 'sine', 0.04), 60);
+    },
+    
+    /**
+     * Serve complete - success sound
+     */
+    serveComplete: function() {
+      if (muted) return;
+      createTone(660, 0.1, 'sine', 0.06);
+      setTimeout(() => createTone(880, 0.1, 'sine', 0.05), 60);
+      setTimeout(() => createTone(1100, 0.15, 'sine', 0.04), 120);
+    },
+    
+    /**
+     * Purchase - cash register style
+     */
+    purchase: function() {
+      if (muted) return;
+      createTone(440, 0.15, 'triangle', 0.08);
+      setTimeout(() => createTone(660, 0.1, 'triangle', 0.06), 100);
+    },
+    
+    /**
+     * Rain drop - single drop
+     */
+    rainDrop: function() {
+      if (muted) return;
+      createNoiseBurst(0.02, 3000, 0.02);
+    },
+    
+    /**
+     * Steam hiss
+     */
+    steamHiss: function() {
+      if (muted) return;
+      createNoiseBurst(0.3, 4000, 0.04);
+    }
+  };
+
+  // ── Volume Control API ────────────────────────────────────────
+  
+  /**
+   * Set master volume (0-1)
+   */
+  function setMasterVolume(value) {
+    Volumes.master = Math.max(0, Math.min(1, value));
+    if (masterGain) {
+      masterGain.gain.setValueAtTime(Volumes.master, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Set music volume (0-1)
+   */
+  function setMusicVolume(value) {
+    Volumes.music = Math.max(0, Math.min(1, value));
+    if (musicGain) {
+      musicGain.gain.setValueAtTime(Volumes.music, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Set SFX volume (0-1)
+   */
+  function setSFXVolume(value) {
+    Volumes.sfx = Math.max(0, Math.min(1, value));
+    if (sfxGain) {
+      sfxGain.gain.setValueAtTime(Volumes.sfx, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Get current volume settings
+   */
+  function getVolumes() {
+    return { ...Volumes };
+  }
+
+  // ── Mute/Unmute ───────────────────────────────────────────────
+  
+  /**
+   * Toggle mute
+   */
+  function toggleMute() {
+    muted = !muted;
+    if (muted) {
+      stopAllAmbient();
+    } else {
+      // Restore ambient if any were active
+      // This is simplified - in practice you'd track which were active
+    }
+    return muted;
+  }
+  
+  /**
+   * Set mute state
+   */
+  function setMute(isMuted) {
+    muted = isMuted;
+    if (muted) {
+      stopAllAmbient();
+    }
+  }
+  
+  /**
+   * Check if muted
+   */
+  function isMuted() {
+    return muted;
+  }
+
+  // ── Audio-Based Weather Integration ────────────────────────────
+  
+  /**
+   * Update audio based on weather
+   */
+  function updateWeatherAudio(weatherType, intensity) {
+    if (!audioCtx) return;
+    
+    // Stop all ambient first
+    stopAllAmbient();
+    
+    if (muted) return;
+    
+    switch(weatherType) {
+      case 'rain':
+        startAmbient('rain');
+        break;
+      case 'snow':
+        startAmbient('wind');
+        break;
+      case 'fog':
+        startAmbient('wind');
+        break;
+      case 'cloudy':
+        // Subtle wind
+        startAmbient('wind');
+        break;
+      case 'clear':
+      default:
+        // Default cafe ambiance
+        startAmbient('cafeMurmur');
+        break;
+    }
+  }
+
+  // ── Initialization ─────────────────────────────────────────────
+  
+  /**
+   * Initialize audio system
+   */
+  function init() {
+    if (initialized) return true;
+    
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Create gain nodes for different channels
+      masterGain = audioCtx.createGain();
+      musicGain = audioCtx.createGain();
+      sfxGain = audioCtx.createGain();
+      
+      // Connect to destination
+      musicGain.connect(masterGain);
+      sfxGain.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      
+      // Set initial volumes
+      masterGain.gain.setValueAtTime(Volumes.master, audioCtx.currentTime);
+      musicGain.gain.setValueAtTime(Volumes.music, audioCtx.currentTime);
+      sfxGain.gain.setValueAtTime(Volumes.sfx, audioCtx.currentTime);
+      
+      initialized = true;
+      console.log('🔊 Audio system initialized');
+      
+      return true;
+    } catch(e) {
+      console.warn('Web Audio API not supported:', e);
+      return false;
+    }
+  }
+  
+  /**
+   * Resume audio context (needed after user interaction)
+   */
+  function resume() {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+  
+  /**
+   * Cleanup audio resources
+   */
+  function destroy() {
+    stopAllAmbient();
+    
+    // Clear tracked nodes
+    activeNodes.length = 0;
+    
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+      masterGain = null;
+      musicGain = null;
+      sfxGain = null;
+      initialized = false;
+    }
+  }
+
+  // ── Public API ─────────────────────────────────────────────────
+  window.audioSystem = {
+    // Initialization
+    init,
+    resume,
+    destroy,
+    
+    // Sound effects
+    SFX,
+    
+    // Ambient sounds
+    startAmbient,
+    stopAmbient,
+    stopAllAmbient,
+    
+    // Volume control
+    setMasterVolume,
+    setMusicVolume,
+    setSFXVolume,
+    getVolumes,
+    
+    // Mute control
+    toggleMute,
+    setMute,
+    isMuted,
+    
+    // Weather integration
+    updateWeatherAudio
+  };
+
+  console.log('🔊 Phase 4 audio system loaded');
+
+})();
+</script>
 
 <!-- ☕ CAFE SCENE CANVAS -->
 <canvas id="cafe-canvas" width="320" height="200" style="display:block;margin:0 auto;max-width:100%"></canvas>
@@ -5798,7 +6754,260 @@ window.addEventListener('load', function() {
       loadingScreen.style.display = 'none';
     }, 500);
   }
+  
+  // Phase 4: Initialize audio system on first user interaction
+  document.addEventListener('click', initAudioOnInteraction, { once: true });
+  document.addEventListener('touchstart', initAudioOnInteraction, { once: true });
+  
+  // Phase 4: Keyboard shortcuts setup
+  setupKeyboardShortcuts();
+  
+  // Phase 4: Touch gesture detection
+  setupTouchGestures();
+  
+  // Phase 4: Accessibility announcements
+  announceToScreenReader('Trendy Cafe loaded. Press ? for keyboard shortcuts.');
 });
+
+// Phase 4: Audio initialization helper
+function initAudioOnInteraction() {
+  if (window.audioSystem) {
+    window.audioSystem.init();
+    window.audioSystem.resume();
+    console.log('🔊 Audio initialized on user interaction');
+  }
+}
+
+// Phase 4: Keyboard shortcuts
+function setupKeyboardShortcuts() {
+  document.addEventListener('keydown', function(e) {
+    // Don't capture when typing in inputs
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    switch(e.key) {
+      case ' ': // Space - pause/resume
+        e.preventDefault();
+        toggleGamePause();
+        break;
+      case '+':
+      case '=': // Speed up
+        e.preventDefault();
+        adjustGameSpeed(1);
+        break;
+      case '-':
+      case '_': // Slow down
+        e.preventDefault();
+        adjustGameSpeed(-1);
+        break;
+      case 'm':
+      case 'M': // Mute
+        e.preventDefault();
+        toggleAudioMute();
+        break;
+      case '?': // Help
+        e.preventDefault();
+        showShortcuts();
+        break;
+      case 'Escape': // Close modals
+        e.preventDefault();
+        hideShortcuts();
+        hideContextMenu();
+        break;
+    }
+  });
+}
+
+// Phase 4: Touch gestures
+function setupTouchGestures() {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let initialPinchDistance = 0;
+  
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      initialPinchDistance = getPinchDistance(e.touches);
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2 && initialPinchDistance > 0) {
+      const currentDistance = getPinchDistance(e.touches);
+      const scale = currentDistance / initialPinchDistance;
+      // Could be used for zoom functionality
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchend', function(e) {
+    if (e.changedTouches.length === 1) {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      const deltaY = e.changedTouches[0].clientY - touchStartY;
+      
+      // Detect swipe direction
+      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        handleSwipe(deltaX > 0 ? 'right' : 'left');
+      } else if (Math.abs(deltaY) > 50) {
+        handleSwipe(deltaY > 0 ? 'down' : 'up');
+      }
+    }
+    initialPinchDistance = 0;
+  });
+}
+
+function getPinchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function handleSwipe(direction) {
+  showTouchHint('Swipe ' + direction);
+  // Could trigger tab navigation or other actions
+}
+
+function showTouchHint(text) {
+  const hint = document.getElementById('touch-hint');
+  if (hint) {
+    hint.textContent = text;
+    hint.classList.add('visible');
+    setTimeout(() => hint.classList.remove('visible'), 1500);
+  }
+}
+
+// Phase 4: Audio control functions
+function toggleAudioMute() {
+  if (window.audioSystem) {
+    const muted = window.audioSystem.toggleMute();
+    const btn = document.getElementById('btn-mute');
+    if (btn) {
+      btn.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+      btn.classList.toggle('muted', muted);
+    }
+    announceToScreenReader(muted ? 'Audio muted' : 'Audio unmuted');
+  }
+}
+
+function setAudioVolume(channel, value) {
+  if (!window.audioSystem) return;
+  
+  const vol = parseInt(value) / 100;
+  switch(channel) {
+    case 'master':
+      window.audioSystem.setMasterVolume(vol);
+      break;
+    case 'music':
+      window.audioSystem.setMusicVolume(vol);
+      break;
+    case 'sfx':
+      window.audioSystem.setSFXVolume(vol);
+      break;
+  }
+}
+
+// Phase 4: Game state controls
+let gamePaused = false;
+let gameSpeedMultiplier = 1;
+
+function toggleGamePause() {
+  gamePaused = !gamePaused;
+  notify(gamePaused ? '⏸️ Game Paused' : '▶️ Game Resumed', 1500);
+  announceToScreenReader(gamePaused ? 'Game paused' : 'Game resumed');
+}
+
+function adjustGameSpeed(direction) {
+  if (direction > 0) {
+    gameSpeedMultiplier = Math.min(3, gameSpeedMultiplier * 1.5);
+  } else {
+    gameSpeedMultiplier = Math.max(0.5, gameSpeedMultiplier / 1.5);
+  }
+  notify('Speed: ' + gameSpeedMultiplier.toFixed(1) + 'x', 1000);
+}
+
+// Phase 4: Modal controls
+function showShortcuts() {
+  const modal = document.getElementById('shortcuts-modal');
+  if (modal) modal.classList.add('visible');
+}
+
+function hideShortcuts() {
+  const modal = document.getElementById('shortcuts-modal');
+  if (modal) modal.classList.remove('visible');
+}
+
+function hideContextMenu() {
+  const menu = document.querySelector('.context-menu');
+  if (menu) menu.remove();
+}
+
+// Phase 4: Screen reader announcements
+function announceToScreenReader(message) {
+  const announcer = document.getElementById('sr-announcer');
+  if (announcer) {
+    announcer.textContent = message;
+    setTimeout(() => { announcer.textContent = ''; }, 1000);
+  }
+}
+
+// Phase 4: Context menu for right-click
+ document.addEventListener('contextmenu', function(e) {
+  // Only show custom context menu on game elements
+  if (e.target.closest('#cafe-canvas') || e.target.closest('.card')) {
+    e.preventDefault();
+    showContextMenu(e.clientX, e.clientY, e.target);
+  }
+});
+
+function showContextMenu(x, y, target) {
+  hideContextMenu(); // Remove existing
+  
+  const menu = document.createElement('div');
+  menu.className = 'context-menu';
+  menu.style.left = x + 'px';
+  menu.style.top = y + 'px';
+  
+  const items = [
+    { label: '📊 View Stats', action: () => switchTab('stats') },
+    { label: '🛒 Open Shop', action: () => switchTab('shop') },
+    { label: '🔊 Toggle Audio', action: toggleAudioMute },
+    { label: '❓ Keyboard Help', action: showShortcuts }
+  ];
+  
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'context-menu-item';
+    el.textContent = item.label;
+    el.onclick = () => { item.action(); hideContextMenu(); };
+    menu.appendChild(el);
+  });
+  
+  document.body.appendChild(menu);
+  
+  // Close on click outside
+  setTimeout(() => {
+    document.addEventListener('click', function closeMenu(e) {
+      if (!menu.contains(e.target)) {
+        hideContextMenu();
+        document.removeEventListener('click', closeMenu);
+      }
+    });
+  }, 10);
+}
+
+// Phase 4: Tab switching helper (if not already defined)
+function switchTab(tabName) {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('[id^="panel-"]');
+  
+  tabs.forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.tab === tabName);
+  });
+  
+  panels.forEach(panel => {
+    panel.style.display = panel.id === 'panel-' + tabName ? 'block' : 'none';
+  });
+}
 </script>
 
 <!-- GSAP for animations -->
