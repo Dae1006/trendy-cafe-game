@@ -80,6 +80,28 @@
       flicker: 0.2,
       falloff: 'radial',
     },
+    // Phase 1: Enhanced light sources
+    warmGlow: {
+      color: [255, 179, 102],  // FFB366 - atmospheric warm glow
+      intensity: 0.9,
+      radius: 45,
+      flicker: 0.15,
+      falloff: 'radial',
+    },
+    lampLight: {
+      color: [255, 214, 153],  // FFD699 - pendant lamp
+      intensity: 1.1,
+      radius: 50,
+      flicker: 0.05,
+      falloff: 'linear',
+    },
+  };
+
+  // ── Lighting Layers (Phase 1 Foundation) ─────────────────────
+  const LIGHTING_LAYERS = {
+    ambient: { intensity: 1.0, warmth: 0.5, brightness: 0.8 },
+    localLight: { intensity: 1.0, radius: 40, falloff: 'radial' },
+    specular: { intensity: 0.4, highlightColor: [255, 255, 200] },
   };
 
   // ── Interpolation Helpers ───────────────────────────────────
@@ -222,7 +244,25 @@
     const colors = getTimeColors(time);
     ambientColor = { r: colors.ambientR, g: colors.ambientG, b: colors.ambientB };
     ambientIntensity = colors.intensity;
+    
+    // Update lighting layers based on time
+    LIGHTING_LAYERS.ambient.intensity = colors.intensity;
+    LIGHTING_LAYERS.ambient.warmth = colors.intensity < 0.5 ? 0.8 : 0.3;
+    LIGHTING_LAYERS.ambient.brightness = colors.intensity;
+    
     return colors;
+  }
+
+  // ── Specular Highlight Rendering (Phase 1) ───────────────────
+  function drawSpecularHighlights(ctx, x, y, width, height, time) {
+    // Add bright spots on reflective surfaces (coffee machine, ceramic cups)
+    const highlightAlpha = LIGHTING_LAYERS.specular.intensity;
+    const [hr, hg, hb] = LIGHTING_LAYERS.specular.highlightColor;
+    
+    // Pulsing highlight effect
+    const pulse = 0.7 + 0.3 * Math.sin(time * 2);
+    ctx.fillStyle = `rgba(${hr},${hg},${hb},${highlightAlpha * pulse})`;
+    ctx.fillRect(x, y, width, height);
   }
 
   // ── Gradient Overlay ────────────────────────────────────────
@@ -314,6 +354,10 @@
     // Utilities
     lerp,
     lerpColorHex,
+    
+    // Phase 1: Lighting layers
+    LIGHTING_LAYERS,
+    drawSpecularHighlights,
   };
 
   console.log('💡 Lighting system loaded');
