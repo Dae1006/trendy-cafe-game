@@ -114,7 +114,7 @@
     PARALLAX_LAYERS.foreground.offsetX = delta * 8;   // Fastest
   }
 
-  // ── Drawing Helpers ────────────────────────────────────────
+  // ── Smooth Drawing Helpers ─────────────────────────────────
   function fillRect(x,y,w,h,color) {
     ctx.fillStyle = color;
     ctx.fillRect(x*P, y*P, w*P, h*P);
@@ -123,10 +123,64 @@
   function pxLine(x1,y1,x2,y2,color,width=1) {
     ctx.strokeStyle = color;
     ctx.lineWidth = width * P;
+    ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(x1*P, y1*P);
     ctx.lineTo(x2*P, y2*P);
     ctx.stroke();
+  }
+
+  // Smooth rounded rectangle
+  function smoothRoundRect(x,y,w,h,r,color) {
+    r = Math.min(r, w/2, h/2);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo((x+r)*P, y*P);
+    ctx.lineTo((x+w-r)*P, y*P);
+    ctx.quadraticCurveTo((x+w)*P, y*P, (x+w)*P, (y+r)*P);
+    ctx.lineTo((x+w)*P, (y+h-r)*P);
+    ctx.quadraticCurveTo((x+w)*P, (y+h)*P, (x+w-r)*P, (y+h)*P);
+    ctx.lineTo((x+r)*P, (y+h)*P);
+    ctx.quadraticCurveTo(x*P, (y+h)*P, x*P, (y+h-r)*P);
+    ctx.lineTo(x*P, (y+r)*P);
+    ctx.quadraticCurveTo(x*P, y*P, (x+r)*P, y*P);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Smooth ellipse
+  function smoothEllipse(cx,cy,rx,ry,color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(cx*P, cy*P, rx*P, ry*P, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // Smooth circle
+  function smoothCircle(cx,cy,r,color) {
+    smoothEllipse(cx,cy,r,r,color);
+  }
+
+  // Gradient fill for smooth surfaces
+  function smoothGradientRect(x,y,w,h,c1,c2,vertical) {
+    const grad = vertical
+      ? ctx.createLinearGradient(x*P, y*P, x*P, (y+h)*P)
+      : ctx.createLinearGradient(x*P, y*P, (x+w)*P, y*P);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(x*P, y*P, w*P, h*P);
+  }
+
+  // Soft shadow
+  function smoothShadow(cx,cy,w,h,alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha || 0.15;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(cx*P, cy*P, w*P, h*P, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
   }
 
   // ── Particle System ─────────────────────────────────────────
@@ -497,16 +551,28 @@
   }
 
   function drawChair(cx,cy) {
-    fillRect(cx, cy, 6, 3, C.chair);
+    // Seat - smooth rounded
+    smoothRoundRect(cx, cy, 6, 3, 1.5, C.chair);
+    // Back - smooth curved top
+    ctx.fillStyle = C.chair;
+    ctx.beginPath();
+    ctx.moveTo((cx+1)*P, (cy-4)*P);
+    ctx.quadraticCurveTo((cx+3)*P, (cy-5)*P, (cx+5)*P, (cy-4)*P);
+    ctx.lineTo((cx+5)*P, cy*P);
+    ctx.lineTo((cx+1)*P, cy*P);
+    ctx.closePath();
+    ctx.fill();
+    // Back support
     pxLine(cx+1, cy-4, cx+1, cy, C.chair, 2);
     pxLine(cx+4, cy-4, cx+4, cy, C.chair, 2);
-    pxLine(cx+1, cy-4, cx+4, cy-4, C.chair, 2);
-    pxLine(cx+0.5, cy+3, cx+0.5, cy+6, C.chairDark, 1);
-    pxLine(cx+5, cy+3, cx+5, cy+6, C.chairDark, 1);
+    pxLine(cx+0.5, cy-4, cx+5.5, cy-4, C.chair, 2);
+    // Legs - smooth
+    smoothRoundRect(cx+0.5, cy+3, 1.5, 6, 0.5, C.chairDark);
+    smoothRoundRect(cx+4, cy+3, 1.5, 6, 0.5, C.chairDark);
     
-    // Shadow under chair
-    const shadowAlpha = timeOfDay < 0.5 ? 0.2 : 0.12;
-    fillRect(cx, cy+7, 6, 1, rgbStr(0,0,0,shadowAlpha));
+    // Soft shadow
+    const shadowAlpha = timeOfDay < 0.5 ? 0.18 : 0.1;
+    smoothShadow(cx+3, cy+8, 3, 0.8, shadowAlpha);
   }
 
   // ── Foreground Elements (Phase 2: Depth & Composition) ────
@@ -584,138 +650,211 @@
   function drawCustomer(x,y,colors,idx) {
     const bob = Math.sin(animTime*1.8+idx*2)*0.5;
     const headY = y-16+bob;
+    const cx = x + 3; // center x
     
-    // Body - improved proportions (10px height instead of 9px)
-    fillRect(x-1, headY+6, 8, 10, colors[3]);
-    fillRect(x, headY+7, 6, 8, shadeColor(colors[3],-8));
+    // Soft shadow under character
+    smoothShadow(cx, y+14, 5, 1.5, 0.12);
     
-    // Legs (for standing customers)
+    // Body - smooth rounded torso with gradient
+    smoothGradientRect(x-1, headY+6, 8, 10, shadeColor(colors[3],15), colors[3], false);
+    smoothRoundRect(x, headY+7, 6, 8, 2, shadeColor(colors[3],-8));
+    
+    // Legs (for standing customers) - smooth rounded
     if (y > 70) {
-      fillRect(x-1, y+8, 2, 5, '#5C6B7A');
-      fillRect(x+5, y+8, 2, 5, '#5C6B7A');
-      fillRect(Math.max(0,x-2), y+12, 3, 2, '#2C2C2C');
-      fillRect(Math.max(0,x+4), y+12, 3, 2, '#2C2C2C');
+      smoothRoundRect(x-1, y+8, 2, 5, 1, '#5C6B7A');
+      smoothRoundRect(x+5, y+8, 2, 5, 1, '#5C6B7A');
+      smoothRoundRect(Math.max(0,x-2), y+12, 3, 2, 0.5, '#2C2C2C');
+      smoothRoundRect(Math.max(0,x+4), y+12, 3, 2, 0.5, '#2C2C2C');
     }
     
-    // Head - 6x6 pixels (improved from 4x4)
-    fillRect(x-1, headY, 6, 6, colors[2]);  // Head base
-    fillRect(x-2, headY-2, 8, 3, colors[0]);  // Hair/hat
-    pxLine(x-1, headY-2, x+5, headY-2, colors[0], 2);
+    // Head - smooth oval with gradient
+    smoothEllipse(cx, headY+3, 3.5, 3.5, colors[2]);
+    // Head highlight
+    smoothEllipse(cx-1, headY+1.5, 1.5, 1, rgbStr(255,255,255,0.1));
     
-    // Facial features - improved readability
+    // Hair - smooth curve
+    smoothEllipse(cx, headY-0.5, 4, 2, colors[0]);
+    ctx.strokeStyle = colors[0];
+    ctx.lineWidth = 2*P;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo((x-1)*P, (headY-1)*P);
+    ctx.quadraticCurveTo(cx*P, (headY-2.5)*P, (x+5)*P, (headY-1)*P);
+    ctx.stroke();
+    
+    // Facial features - smooth
     const blinkInterval = animTime*4+idx;
     if (Math.sin(blinkInterval) > -0.7) {
-      // Eyes open (2px wide for better visibility)
-      fillRect(x, headY+2, 2, 1, '#2C2C2C');  // Left eye
-      fillRect(x+4, headY+2, 2, 1, '#2C2C2C'); // Right eye
+      // Eyes - smooth circles
+      smoothCircle(x+0.5, headY+2, 0.7, '#2C2C2C');
+      smoothCircle(x+4.5, headY+2, 0.7, '#2C2C2C');
+      // Eye highlights
+      smoothCircle(x+0.8, headY+1.7, 0.3, '#FFFFFF');
+      smoothCircle(x+4.8, headY+1.7, 0.3, '#FFFFFF');
     } else {
-      // Eyes closed (blink)
-      pxLine(x, headY+2, x+2, headY+2, '#2C2C2C', 1);
-      pxLine(x+4, headY+2, x+6, headY+2, '#2C2C2C', 1);
+      // Eyes closed (blink) - smooth lines
+      ctx.strokeStyle = '#2C2C2C';
+      ctx.lineWidth = 1*P;
+      ctx.beginPath();
+      ctx.moveTo(x*P, (headY+2)*P);
+      ctx.lineTo((x+2)*P, (headY+2)*P);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo((x+4)*P, (headY+2)*P);
+      ctx.lineTo((x+6)*P, (headY+2)*P);
+      ctx.stroke();
     }
     
-    // Mouth (1-2px, expression-dependent)
+    // Mouth - smooth curve
+    ctx.strokeStyle = shadeColor(colors[2],-20);
+    ctx.lineWidth = 1*P;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
     if (idx === 0) {
-      // Happy smile
-      pxLine(x+2, headY+4, x+4, headY+4, shadeColor(colors[2],-20), 1);
+      // Happy smile - curved
+      ctx.arc((x+3)*P, (headY+4.5)*P, 1.5*P, 0.2, Math.PI-0.2);
     } else if (idx === 1) {
       // Neutral line
-      fillRect(x+2, headY+4, 2, 1, shadeColor(colors[2],-20));
+      ctx.moveTo((x+2)*P, (headY+4)*P);
+      ctx.lineTo((x+4)*P, (headY+4)*P);
     } else {
       // Subtle smile
-      fillRect(x+2, headY+4, 2, 1, shadeColor(colors[2],-15));
+      ctx.arc((x+3)*P, (headY+4.5)*P, 1*P, 0.3, Math.PI-0.3);
     }
+    ctx.stroke();
     
-    // Optional blush (for idx 0 and 2)
+    // Blush - smooth circles
     if (idx === 0 || idx === 2) {
-      fillRect(x, headY+3, 1, 1, rgbStr(255, 180, 180, 0.3));
-      fillRect(x+5, headY+3, 1, 1, rgbStr(255, 180, 180, 0.3));
+      smoothCircle(x+0.5, headY+3, 0.6, rgbStr(255, 180, 180, 0.25));
+      smoothCircle(x+5.5, headY+3, 0.6, rgbStr(255, 180, 180, 0.25));
     }
     
-    // Arms with swing animation
+    // Arms with swing - smooth curves
     const armSwing = Math.sin(animTime*2.5+idx*3)*2;
-    fillRect(x+6, headY+8+armSwing, 4, 2, colors[2]);
-    fillRect(x+9, headY+8+armSwing, 2, 3, colors[2]);
+    ctx.fillStyle = colors[2];
+    ctx.beginPath();
+    ctx.moveTo((x+6)*P, (headY+8)*P);
+    ctx.quadraticCurveTo((x+8)*P, (headY+8+armSwing)*P, (x+10)*P, (headY+9+armSwing)*P);
+    ctx.lineTo((x+10)*P, (headY+11+armSwing)*P);
+    ctx.quadraticCurveTo((x+8)*P, (headY+10+armSwing)*P, (x+6)*P, (headY+10)*P);
+    ctx.closePath();
+    ctx.fill();
 
-    // Coffee cup in hand
+    // Coffee cup in hand - smooth
     const cupBob = Math.sin(animTime*1.5)*0.3;
     const cupX = x+7;
-    fillRect(cupX, y+1+cupBob, 4, 4, C.cupWhite);
-    fillRect(cupX+1, y+2+cupBob, 2, 2, C.coffeeDark);
+    smoothRoundRect(cupX, y+1+cupBob, 4, 4, 1, C.cupWhite);
+    smoothEllipse(cupX+2, y+2.5+cupBob, 1, 0.8, C.coffeeDark);
     
-    // Steam from cup
+    // Steam from cup - smooth circles with fade
     for (let s=0;s<4;s++) {
       const ssx = cupX+2+Math.sin(animTime*5+s*1.2)*2;
       const ssy = y-3-s*4-Math.sin(animTime*3+s)*2;
-      fillRect(Math.round(ssx), Math.round(ssy), 2, 2, rgbStr(255,255,255,Math.max(0,0.35-s*0.08)));
+      smoothCircle(ssx, ssy, 1-Math.max(0,0.35-s*0.08), rgbStr(255,255,255,Math.max(0,0.3-s*0.07)));
     }
     
     // Special item for idx 1 (phone)
     if (idx===1 && Math.sin(animTime*0.8)>-0.5) {
-      fillRect(x+7, headY+11, 3, 2, '#4A4A4A');
-      fillRect(x+8, headY+11, 1, 1, '#87CEEB');
+      smoothRoundRect(x+7, headY+11, 3, 2, 0.5, '#4A4A4A');
+      smoothCircle(x+8.5, headY+11.5, 0.5, '#87CEEB');
     }
   }
 
   function drawBarista() {
     const bx=215, by=52;
     const breathe = Math.sin(animTime*1.8)*0.3;
+    const cx = bx + 4; // center x
     
-    // Legs - consistent with customer proportions (1.2x larger)
-    fillRect(bx, by+54, 2, 14, C.baristaPants);
-    fillRect(bx+5, by+54, 2, 14, C.baristaPants);
-    fillRect(bx-1, by+68, 4, 2, '#2C2C2C');
-    fillRect(bx+4, by+68, 4, 2, '#2C2C2C');
+    // Soft shadow
+    smoothShadow(cx, by+70, 5, 1.5, 0.12);
     
-    // Body - improved proportions (10px height, consistent with customers but 1.3x scale)
-    fillRect(bx-1, by+24, 10, 30, C.baristaShirt);  // Main torso
-    fillRect(bx, by+26, 8, 26, shadeColor(C.baristaShirt,-5));  // Inner layer
-    fillRect(bx+1, by+30, 7, 20, '#F5F0E8');  // Apron/shirt detail
-    fillRect(bx+2, by+31, 6, 18, rgbStr(255,255,255,0.3));  // Highlight
-    fillRect(bx+3, by+35, 3, 2, '#FFF8E1');  // Badge/name tag
+    // Legs - smooth rounded
+    smoothRoundRect(bx, by+54, 2, 14, 1, C.baristaPants);
+    smoothRoundRect(bx+5, by+54, 2, 14, 1, C.baristaPants);
+    smoothRoundRect(bx-1, by+68, 4, 2, 0.5, '#2C2C2C');
+    smoothRoundRect(bx+4, by+68, 4, 2, 0.5, '#2C2C2C');
     
-    // Arms - proportional swing
+    // Body - smooth gradient torso
+    smoothGradientRect(bx-1, by+24, 10, 30, shadeColor(C.baristaShirt,15), C.baristaShirt, false);
+    smoothRoundRect(bx, by+26, 8, 26, 2, shadeColor(C.baristaShirt,-5));
+    // Apron - smooth
+    smoothRoundRect(bx+1, by+30, 7, 20, 1.5, '#F5F0E8');
+    smoothRoundRect(bx+2, by+31, 6, 18, 1, rgbStr(255,255,255,0.25));
+    // Name tag
+    smoothRoundRect(bx+3, by+35, 3, 2, 0.5, '#FFF8E1');
+    
+    // Arms - smooth curves with swing
     const armSwing = Math.sin(animTime*3)*2;
-    fillRect(bx-3, by+28+armSwing, 4, 7, C.baristaSkin);  // Left arm
-    pxLine(bx-3, by+30+armSwing, bx-5, by+24+armSwing, C.baristaSkin, 2);
+    ctx.fillStyle = C.baristaSkin;
+    // Left arm
+    ctx.beginPath();
+    ctx.moveTo((bx-3)*P, (by+28)*P);
+    ctx.quadraticCurveTo((bx-5)*P, (by+26+armSwing)*P, (bx-4)*P, (by+35+armSwing)*P);
+    ctx.lineTo((bx-1)*P, (by+35+armSwing)*P);
+    ctx.quadraticCurveTo((bx-2)*P, (by+28+armSwing)*P, (bx-1)*P, (by+28)*P);
+    ctx.closePath();
+    ctx.fill();
+    // Right arm
     const rArmY = by+28-armSwing;
-    fillRect(bx+8, rArmY, 4, 7, C.baristaSkin);  // Right arm
-    pxLine(bx+8, rArmY+2, bx+11, rArmY-1, C.baristaSkin, 2);
+    ctx.beginPath();
+    ctx.moveTo((bx+8)*P, (rArmY)*P);
+    ctx.quadraticCurveTo((bx+11)*P, (rArmY-2)*P, (bx+10)*P, (rArmY+7)*P);
+    ctx.lineTo((bx+7)*P, (rArmY+7)*P);
+    ctx.quadraticCurveTo((bx+8)*P, (rArmY+2)*P, (bx+7)*P, (rArmY)*P);
+    ctx.closePath();
+    ctx.fill();
     
-    // Head - 6x6 pixels (consistent with customers, but barista slightly larger overall)
+    // Head - smooth oval
     const headBob = breathe;
-    fillRect(bx, by+12+headBob, 6, 6, C.baristaSkin);  // Head base (6x6)
-    fillRect(bx-1, by+10+headBob, 8, 3, C.baristaHair);  // Hair
-    fillRect(bx, by+9+headBob, 6, 2, shadeColor(C.baristaHair,-10));  // Hair top
+    smoothEllipse(cx, by+15+headBob, 3.5, 3.5, C.baristaSkin);
+    smoothEllipse(cx-1, by+13.5+headBob, 1.5, 1, rgbStr(255,255,255,0.1));
     
-    // Facial features - improved readability (matching customer style)
+    // Hair - smooth curve
+    smoothEllipse(cx, by+11.5+headBob, 4, 2, C.baristaHair);
+    ctx.strokeStyle = shadeColor(C.baristaHair,-10);
+    ctx.lineWidth = 2*P;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo((bx)*P, (by+10+headBob)*P);
+    ctx.quadraticCurveTo(cx*P, (by+8.5+headBob)*P, (bx+6)*P, (by+10+headBob)*P);
+    ctx.stroke();
+    
+    // Facial features - smooth
     const blink = Math.sin(animTime*4) > -0.9;
     if (blink) {
-      // Eyes open (2px wide)
-      fillRect(bx+1, by+14+headBob, 2, 1, '#2C2C2C');  // Left eye
-      fillRect(bx+4, by+14+headBob, 2, 1, '#2C2C2C');  // Right eye
+      smoothCircle(bx+1, by+14+headBob, 0.7, '#2C2C2C');
+      smoothCircle(bx+4, by+14+headBob, 0.7, '#2C2C2C');
+      smoothCircle(bx+1.3, by+13.7+headBob, 0.3, '#FFFFFF');
+      smoothCircle(bx+4.3, by+13.7+headBob, 0.3, '#FFFFFF');
     } else {
-      // Eyes closed (blink)
-      pxLine(bx+1, by+14+headBob, bx+3, by+14+headBob, '#2C2C2C', 1);
-      pxLine(bx+4, by+14+headBob, bx+6, by+14+headBob, '#2C2C2C', 1);
+      ctx.strokeStyle = '#2C2C2C';
+      ctx.lineWidth = 1*P;
+      ctx.beginPath();
+      ctx.moveTo((bx+1)*P, (by+14+headBob)*P);
+      ctx.lineTo((bx+3)*P, (by+14+headBob)*P);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo((bx+4)*P, (by+14+headBob)*P);
+      ctx.lineTo((bx+6)*P, (by+14+headBob)*P);
+      ctx.stroke();
     }
     
-    // Mouth (friendly smile)
-    pxLine(bx+2, by+16+headBob, bx+5, by+16+headBob, '#C89070', 1);
+    // Mouth - smooth smile
+    ctx.strokeStyle = '#C89070';
+    ctx.lineWidth = 1*P;
+    ctx.beginPath();
+    ctx.arc((bx+3)*P, (by+16.5+headBob)*P, 1.5*P, 0.2, Math.PI-0.2);
+    ctx.stroke();
     
-    // Optional blush
-    fillRect(bx, by+15+headBob, 1, 1, rgbStr(255, 180, 180, 0.2));
-    fillRect(bx+5, by+15+headBob, 1, 1, rgbStr(255, 180, 180, 0.2));
+    // Blush
+    smoothCircle(bx+0.5, by+15+headBob, 0.6, rgbStr(255, 180, 180, 0.2));
+    smoothCircle(bx+5.5, by+15+headBob, 0.6, rgbStr(255, 180, 180, 0.2));
     
-    // Name tag/badge
-    fillRect(bx+3, by+32, 4, 2, '#FFF8E1');
-    pxLine(bx+4, by+33, bx+6, by+33, C.coffeeDark, 0.5);
-    
-    // Steam particles from coffee machine area
+    // Steam particles - smooth
     for (let s=0;s<4;s++) {
       const sx = bx+10+Math.sin(animTime*5+s*2)*2;
       const sy = by+18-s*4-Math.sin(animTime*3+s)*1.5;
-      fillRect(Math.round(sx), Math.round(sy), 2, 2, rgbStr(255,255,255,Math.max(0,0.3-s*0.07)));
+      smoothCircle(sx, sy, 1, rgbStr(255,255,255,Math.max(0,0.25-s*0.06)));
     }
   }
 
