@@ -38,6 +38,33 @@
     // Green accent (plants, freshness, nature)
     green1:  '#7A9B76',  // Sage green
     green2:  '#9DB89A',  // Light sage
+    
+    // ── Atmospheric Colors (Phase 1 Foundation) ─────────────────
+    // Warm light sources
+    warmGlow:   '#FFB366',  // Soft amber glow (candles, warm light)
+    lampLight:  '#FFD699',  // Warm pendant lamp glow
+    neonPink:   '#FF6EC7',  // Neon sign pink
+    neonBlue:   '#4FC3F7',  // Neon sign blue
+    
+    // Shadow tones (for depth - hue-shifted cooler)
+    shadow1:    '#3D2B1F',  // Deep brown shadow (hue-shifted cooler)
+    shadow2:    '#4A3728',  // Medium shadow
+    shadow3:    '#5C4033',  // Light shadow (warmer highlight)
+    
+    // Material tones (ceramic, metal, glass)
+    ceramic:    '#F5F0E8',  // Coffee cup white (no pure white)
+    metal:      '#808080',  // Coffee machine steel
+    glass:      'rgba(200,220,240,0.3)',  // Window glass tint
+    
+    // Nature/plant tones
+    plantGreen: '#7A9B76',  // Sage green (matches green1)
+    plantDark:  '#5A7B56',  // Dark leaf green
+    plantLight: '#9DB89A',  // Light leaf green (matches green2)
+    
+    // Food/pastry tones
+    pastryGold: '#E8C87A',  // Croissant golden
+    pastryBrown:'#C49A6C',  // Bread brown
+    pastryDark: '#A0724A',  // Crust dark
   };
 
   // ── Extended Palette (derived shades for depth) ─────────────
@@ -78,35 +105,67 @@
     dark:   '#C4A080',
   };
 
-  // ── Time-of-Day Color Presets ───────────────────────────────
+  // ── Time-of-Day Color Presets (Enhanced 5-stage) ──────────────
   const TIME_PRESETS = {
+    dawn: {
+      sky: ['#2C3E50', '#34495E', '#5D6D7E'],
+      ambient: '#8B7D7D',
+      warmth: 0.3,
+      brightness: 0.5,
+      lightIntensity: 0.4,
+      shadowTint: '#3D2B1F',  // Cooler shadows at dawn
+      highlightTint: '#FFD699',  // Warmer highlights
+    },
     morning: {
       sky: ['#B8D4E8', '#D4E8F0', '#E8F4FF'],
       ambient: '#FFF8DC',
       warmth: 0.8,
       brightness: 0.9,
+      lightIntensity: 0.6,
+      shadowTint: '#4A3728',  // Medium shadows
+      highlightTint: '#FFB366',  // Warm glow
     },
     afternoon: {
       sky: ['#87CEEB', '#B0E0F0', '#D6F0FF'],
       ambient: '#FFFACD',
       warmth: 0.9,
       brightness: 1.0,
+      lightIntensity: 0.8,
+      shadowTint: '#5C4033',  // Lighter shadows
+      highlightTint: '#FFD699',  // Lamp light
     },
     evening: {
       sky: ['#FF6B35', '#FF9966', '#FFD4A0'],
       ambient: '#FFD700',
       warmth: 1.0,
       brightness: 0.7,
+      lightIntensity: 1.0,
+      shadowTint: '#4A3728',  // Deep shadows for contrast
+      highlightTint: '#FFB366',  // Strong warm glow
     },
     night: {
       sky: ['#0D1B2A', '#1B2838', '#2C3E50'],
       ambient: '#483D8B',
       warmth: 0.4,
       brightness: 0.3,
+      lightIntensity: 1.2,
+      shadowTint: '#3D2B1F',  // Deep shadows
+      highlightTint: '#FFB366',  // Warm light sources stand out
     },
   };
 
   // ── Utility Functions ────────────────────────────────────────
+  
+  /**
+   * Get time-of-day preset based on t value (0-1)
+   */
+  function getTimePresetByValue(t) {
+    if (t < 0.1) return TIME_PRESETS.dawn;
+    if (t < 0.3) return TIME_PRESETS.morning;
+    if (t < 0.5) return TIME_PRESETS.afternoon;
+    if (t < 0.7) return TIME_PRESETS.evening;
+    return TIME_PRESETS.night;
+  }
   
   /**
    * Convert hex to RGB components
@@ -159,10 +218,24 @@
   }
   
   /**
-   * Get time-of-day preset colors
+   * Get time-of-day preset by name
    */
   function getTimePreset(preset) {
     return TIME_PRESETS[preset] || TIME_PRESETS.afternoon;
+  }
+  
+  /**
+   * Apply hue shift to a color (cooler shadows, warmer highlights)
+   * @param {string} hex - Base color
+   * @param {number} shift - Positive = warmer, negative = cooler
+   */
+  function hueShift(hex, shift) {
+    const { r, g, b } = hexToRgb(hex);
+    // Shift toward warm (increase red, decrease blue) or cool (decrease red, increase blue)
+    const shiftR = Math.max(0, Math.min(255, r + shift * 10));
+    const shiftG = Math.max(0, Math.min(255, g + shift * 5));
+    const shiftB = Math.max(0, Math.min(255, b - shift * 10));
+    return rgbToHex(shiftR, shiftG, shiftB);
   }
 
   // ── Public API ──────────────────────────────────────────────
@@ -180,6 +253,8 @@
     applyWarmth,
     getColor,
     getTimePreset,
+    getTimePresetByValue,
+    hueShift,
   };
 
   console.log('🎨 Palette system loaded:', Object.keys(PALETTE).length, 'base colors');
