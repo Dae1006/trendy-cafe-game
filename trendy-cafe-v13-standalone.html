@@ -1,0 +1,4782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☕ Trendy Cafe - V12 Ultimate</title>
+<style>
+/* Week 4: Pixel-art consistent UI with warm cozy theme */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;overflow-x:hidden}
+html{overflow-x:hidden;position:relative}
+body{
+  font-family:'Courier New',monospace;
+  background:linear-gradient(180deg,#1a0f0a 0%,#2a1810 50%,#1a0f0a 100%);
+  color:#f5e6d3;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  font-size:12px;
+  overflow-x:hidden;
+  position:relative;
+  image-rendering:pixelated;
+}
+
+/* Week 4: Custom cursor for pixel art feel */
+body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect x="7" y="0" width="2" height="16" fill="%23FFD700"/><rect x="0" y="7" width="16" height="2" fill="%23FFD700"/></svg>') 8 8, crosshair}
+
+/* Week 4: Enhanced animations */
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes coinRain{0%{transform:translateY(-20px);opacity:1}100%{transform:translateY(30px);opacity:0}}
+@keyframes glow{0%,100%{text-shadow:0 0 5px #FFD700}50%{text-shadow:0 0 20px #FFD700,0 0 40px #FFD700}}
+@keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes sparkle{0%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes warmPulse{0%,100%{box-shadow:0 0 5px rgba(255,215,0,0.3)}50%{box-shadow:0 0 20px rgba(255,215,0,0.6)}}
+@keyframes cozyGlow{0%,100%{background:rgba(139,111,71,0.2)}50%{background:rgba(139,111,71,0.4)}}
+@keyframes pixelBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Week 4: Warm cozy header */
+#hdr{
+  padding:12px 15px;
+  background:linear-gradient(135deg,#3d2817 0%,#5c4033 50%,#3d2817 100%);
+  border-bottom:4px solid #8B6F47;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  position:relative;
+}
+#hdr::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#FFD700,transparent);
+}
+
+.gold{color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,0.5)}
+.gold:hover{animation:glow 1s ease-in-out}
+
+/* Week 4: Enhanced XP bar with warm gradient */
+.xp-bar{
+  width:100%;
+  height:8px;
+  background:#2a1810;
+  border:2px solid #5c4033;
+  border-radius:0;
+  margin-top:4px;
+  overflow:hidden;
+  image-rendering:pixelated;
+}
+.xp-fill{
+  height:100%;
+  background:linear-gradient(90deg,#8B475D,#FFD700);
+  transition:width 0.5s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Week 4: Pixel-art tabs */
+#tabs{
+  display:flex;
+  overflow-x:auto;
+  border-bottom:3px solid #5c4033;
+  background:linear-gradient(180deg,#2a1810,#1a0f0a);
+  scrollbar-width:thin;
+  scrollbar-color:#8B6F47 #2a1810;
+}
+#tabs::-webkit-scrollbar{height:6px}
+#tabs::-webkit-scrollbar-track{background:#2a1810}
+#tabs::-webkit-scrollbar-thumb{background:#8B6F47;border-radius:0}
+
+.tab{
+  padding:10px 14px;
+  border:none;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:#a09090;
+  font-family:inherit;
+  cursor:pointer;
+  white-space:nowrap;
+  font-size:11px;
+  transition:all 0.2s;
+  position:relative;
+}
+.tab.active{
+  color:#FFD700;
+  background:rgba(139,111,71,0.3);
+  border-bottom-color:#FFD700;
+}
+.tab:hover{
+  background:rgba(139,111,71,0.2);
+  color:#f5e6d3;
+}
+
+/* Week 4: Cozy content area */
+#content{
+  min-height:400px;
+  padding:15px;
+  background:linear-gradient(180deg,#1a0f0a,#2a1810);
+  position:relative;
+}
+#content::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,111,71,0.5),transparent);
+}
+
+/* Week 4: Pixel-art cards with warm borders */
+.card{
+  padding:12px;
+  margin:8px 0;
+  background:linear-gradient(145deg,#3d2817,#2a1810);
+  border:3px solid #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+  position:relative;
+  image-rendering:pixelated;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:4px;height:4px;
+  background:#FFD700;
+}
+.card::after{
+  content:'';
+  position:absolute;
+  bottom:0;right:0;
+  width:4px;height:4px;
+  background:#FFD700;
+}
+.card.new-card{animation:none}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(139,111,71,0.4);
+  border-color:#8B6F47;
+}
+.card.rare{border-color:#9b59b6;background:linear-gradient(145deg,#2c1a4a,#1a1a4e)}
+.card.epic{border-color:#e74c3c;background:linear-gradient(145deg,#4a1a1a,#1a1a4e)}
+
+/* Week 4: Pixel-art buttons */
+.btn{
+  padding:8px 16px;
+  border:3px solid #2a1810;
+  background:linear-gradient(180deg,#A05A6B,#8B475D);
+  color:#f5e6d3;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:11px;
+  margin:4px;
+  border-radius:0;
+  transition:all 0.15s;
+  position:relative;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 2px 0 #2a1810;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(160,90,107,0.4);
+}
+.btn:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 0 #2a1810;
+}
+.btn:disabled{
+  background:#4a4a4a;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+  opacity:0.6;
+}
+.btn.green{
+  background:linear-gradient(180deg,#5a8a5a,#4a7a4a);
+}
+.btn.green:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,138,90,0.4)}
+.btn.blue{
+  background:linear-gradient(180deg,#5a7a9a,#4a6a8a);
+}
+.btn.blue:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,122,154,0.4)}
+.btn.purple{
+  background:linear-gradient(180deg,#7a5a9a,#6a4a8a);
+}
+.btn.purple:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(122,90,154,0.4)}
+
+.empty{padding:20px;text-align:center;color:#a09090}
+
+/* Week 4: Notification styling */
+#notif{
+  position:fixed;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#3d2817,#5c4033);
+  color:#FFD700;
+  padding:10px 20px;
+  border:3px solid #8B6F47;
+  border-radius:0;
+  font-size:12px;
+  z-index:999;
+  display:none;
+  text-align:center;
+  min-width:200px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+.float-text{
+  position:fixed;
+  pointer-events:none;
+  font-size:16px;
+  font-weight:bold;
+  animation:floatUp 1s ease-out forwards;
+  z-index:1000;
+  text-shadow:2px 2px 0 rgba(0,0,0,0.8);
+}
+#notif-area{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:998;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  align-items:center;
+}
+.notif-item{
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  color:#FFD700;
+  padding:8px 16px;
+  border:2px solid #8B6F47;
+  border-radius:0;
+  font-size:11px;
+  animation:none;
+  box-shadow:0 2px 8px rgba(0,0,0,0.4);
+}
+.notif-item.animate{animation:none}
+
+/* Week 4: Equipment slots */
+.equip-slot{
+  padding:10px;
+  margin:5px 0;
+  background:#2a1810;
+  border:3px dashed #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+}
+.equip-slot.owned{
+  border-color:#5a8a5a;
+  border-style:solid;
+  background:rgba(90,138,90,0.1);
+}
+.equip-slot.locked{
+  opacity:0.5;
+  border-color:#4a4a4a;
+}
+
+/* Week 4: Stats and mood bars */
+.stat-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:2px solid #3d2817;
+}
+.stat-label{color:#a09090}
+.stat-value{color:#FFD700;text-shadow:0 0 5px rgba(255,215,0,0.3)}
+
+.mood-bar{
+  width:60px;
+  height:10px;
+  background:#2a1810;
+  border:2px solid #5c4033;
+  border-radius:0;
+  overflow:hidden;
+  display:inline-block;
+  vertical-align:middle;
+  image-rendering:pixelated;
+}
+.mood-fill{
+  height:100%;
+  transition:width 0.5s;
+}
+.mood-high .mood-fill{background:linear-gradient(90deg,#5a8a5a,#7aaa7a)}
+.mood-med .mood-fill{background:linear-gradient(90deg,#8B6F47,#FFD700)}
+.mood-low .mood-fill{background:linear-gradient(90deg,#8B475D,#A05A6B)}
+
+/* Week 4: Level badges */
+.level-badge{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:0;
+  font-size:10px;
+  font-weight:bold;
+  border:2px solid #2a1810;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+}
+.l1{background:#666;color:#fff}
+.l2{background:#95a5a6;color:#fff}
+.l3{background:#5a7a9a;color:#fff}
+.l4{background:#7a5a9a;color:#fff}
+.l5{background:#8B475D;color:#fff}
+.l6{background:#FFD700;color:#2a1810}
+
+#daynight{position:absolute;top:8px;right:12px;font-size:20px;text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.section-title{
+  color:#FFD700;
+  margin:15px 0 10px 0;
+  font-size:13px;
+  border-left:4px solid #8B6F47;
+  padding-left:10px;
+  text-shadow:0 0 5px rgba(255,215,0,0.3);
+}
+.customer-avatar{font-size:24px;margin-right:8px}
+
+/* Week 4: Modal styling */
+.tip-modal{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1001;
+}
+.tip-content{
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:4px solid #8B6F47;
+  border-radius:0;
+  padding:24px;
+  max-width:350px;
+  text-align:center;
+  animation:sparkle 0.5s ease-out;
+  box-shadow:0 0 40px rgba(139,111,71,0.5);
+}
+.tip-content h3{color:#FFD700;margin-bottom:12px;text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.tip-content p{color:#f5e6d3;margin-bottom:15px;line-height:1.6}
+
+.reputation-stars{color:#FFD700;letter-spacing:3px;text-shadow:0 0 5px rgba(255,215,0,0.5)}
+
+/* Week 4: Venue cards */
+.venue-card{
+  padding:12px;
+  margin:8px 0;
+  background:linear-gradient(145deg,#3d2817,#2a1810);
+  border:3px solid #5c4033;
+  border-radius:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:all 0.2s;
+  position:relative;
+}
+.venue-card.current{
+  border-color:#5a8a5a;
+  background:linear-gradient(145deg,#2a3a2a,#1a2a1a);
+}
+.venue-card.upgrade{
+  border-color:#FFD700;
+  border-style:dashed;
+  cursor:pointer;
+}
+.venue-card.upgrade:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(255,215,0,0.3);
+}
+.venue-card.locked{
+  opacity:0.5;
+  border-color:#4a4a4a;
+}
+.venue-stats{font-size:10px;color:#a09090}
+.venue-stats span{display:block;margin:3px 0}
+.venue-stats .gold{font-size:12px}
+
+/* Week 4: Loading screen */
+#loading-screen{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,#1a0f0a,#2a1810);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:opacity 0.5s;
+}
+#loading-screen.fade-out{
+  opacity:0;
+  pointer-events:none;
+}
+.loading-title{
+  font-size:24px;
+  color:#FFD700;
+  margin-bottom:20px;
+  text-shadow:0 0 20px rgba(255,215,0,0.5);
+  animation:warmPulse 2s ease-in-out infinite;
+}
+.loading-bar-container{
+  width:200px;
+  height:16px;
+  background:#2a1810;
+  border:3px solid #8B6F47;
+  overflow:hidden;
+}
+.loading-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,#8B475D,#FFD700);
+  width:0%;
+  transition:width 0.3s;
+}
+.loading-text{
+  margin-top:10px;
+  color:#a09090;
+  font-size:11px;
+}
+/* Phase 4: Audio control panel */
+.audio-controls{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:3px solid #8B6F47;
+  padding:10px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.6);
+}
+.audio-controls.collapsed{
+  padding:5px;
+}
+.audio-btn{
+  background:linear-gradient(180deg,#A05A6B,#8B475D);
+  border:2px solid #2a1810;
+  color:#f5e6d3;
+  padding:6px 12px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:10px;
+  transition:all 0.15s;
+}
+.audio-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 0 10px rgba(160,90,107,0.4);
+}
+.audio-btn.muted{
+  background:linear-gradient(180deg,#666,#444);
+}
+.volume-slider{
+  width:100px;
+  height:6px;
+  background:#2a1810;
+  border:1px solid #5c4033;
+  cursor:pointer;
+}
+.volume-slider::-webkit-slider-thumb{
+  width:12px;
+  height:12px;
+  background:#FFD700;
+  cursor:pointer;
+}
+.volume-slider::-moz-range-thumb{
+  width:12px;
+  height:12px;
+  background:#FFD700;
+  cursor:pointer;
+  border:none;
+}
+
+/* Phase 4: Tooltip system */
+.tooltip{
+  position:absolute;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:2px solid #8B6F47;
+  padding:8px 12px;
+  font-size:11px;
+  color:#f5e6d3;
+  z-index:1001;
+  pointer-events:none;
+  max-width:200px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.tooltip.visible{
+  opacity:1;
+}
+
+/* Phase 4: Context menu */
+.context-menu{
+  position:fixed;
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:3px solid #8B6F47;
+  z-index:1002;
+  min-width:150px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.7);
+}
+.context-menu-item{
+  padding:8px 15px;
+  cursor:pointer;
+  border-bottom:1px solid #5c4033;
+  transition:background 0.15s;
+}
+.context-menu-item:hover{
+  background:rgba(139,111,71,0.3);
+}
+.context-menu-item:last-child{
+  border-bottom:none;
+}
+
+/* Phase 4: Keyboard shortcuts help */
+.shortcuts-help{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(135deg,#3d2817,#2a1810);
+  border:4px solid #8B6F47;
+  padding:20px;
+  z-index:1003;
+  max-width:400px;
+  display:none;
+}
+.shortcuts-help.visible{
+  display:block;
+}
+.shortcuts-help h3{
+  color:#FFD700;
+  margin-bottom:15px;
+  text-align:center;
+}
+.shortcut-row{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px solid #5c4033;
+}
+.shortcut-key{
+  background:#2a1810;
+  padding:2px 8px;
+  border:1px solid #8B6F47;
+  font-family:monospace;
+  color:#FFD700;
+}
+
+/* Phase 4: Accessibility - reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+}
+
+/* Phase 4: High contrast mode */
+.high-contrast{
+  filter:contrast(1.5) brightness(1.2);
+}
+.high-contrast .btn{
+  border-width:4px;
+}
+.high-contrast .card{
+  border-width:4px;
+}
+
+/* Phase 4: Color-blind friendly palette toggle */
+.colorblind-mode{
+  filter:hue-rotate(180deg) saturate(0.8);
+}
+
+/* Phase 4: Smooth transitions */
+.smooth-transition{
+  transition:all 0.3s ease-in-out;
+}
+
+/* Phase 4: Loading progress enhancement */
+.loading-progress-text{
+  margin-top:8px;
+  font-size:10px;
+  color:#a09090;
+  text-align:center;
+}
+
+/* Phase 4: Touch gesture indicators */
+.touch-hint{
+  position:fixed;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.7);
+  color:#FFD700;
+  padding:8px 16px;
+  border-radius:4px;
+  font-size:11px;
+  z-index:999;
+  opacity:0;
+  transition:opacity 0.3s;
+  pointer-events:none;
+}
+.touch-hint.visible{
+  opacity:1;
+}
+
+/* Phase 4: ARIA live region for screen readers */
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+</style>
+</head>
+<body>
+<!-- Week 4: Loading screen with progress bar -->
+<div id="loading-screen">
+  <div class="loading-title">☕ Trendy Cafe</div>
+  <div class="loading-bar-container">
+    <div class="loading-bar-fill" id="loading-bar"></div>
+  </div>
+  <div class="loading-text" id="loading-text">Brewing your cafe...</div>
+</div>
+
+<div id="notif"></div>
+<div id="notif-area"></div>
+
+<!-- Phase 4: Audio control panel -->
+<div class="audio-controls" id="audio-panel" role="region" aria-label="Audio controls">
+  <button class="audio-btn" id="btn-mute" onclick="toggleAudioMute()" aria-label="Toggle mute">
+    🔊 Sound
+  </button>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">Vol</span>
+    <input type="range" class="volume-slider" id="volume-master" min="0" max="100" value="70" 
+           onchange="setAudioVolume('master', this.value)" aria-label="Master volume">
+  </div>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">Mus</span>
+    <input type="range" class="volume-slider" id="volume-music" min="0" max="100" value="50"
+           onchange="setAudioVolume('music', this.value)" aria-label="Music volume">
+  </div>
+  <div style="display:flex;align-items:center;gap:5px">
+    <span style="font-size:9px;color:#a09090">SFX</span>
+    <input type="range" class="volume-slider" id="volume-sfx" min="0" max="100" value="60"
+           onchange="setAudioVolume('sfx', this.value)" aria-label="Sound effects volume">
+  </div>
+</div>
+
+<!-- Phase 4: Keyboard shortcuts help modal -->
+<div class="shortcuts-help" id="shortcuts-modal" role="dialog" aria-labelledby="shortcuts-title">
+  <h3 id="shortcuts-title">⌨️ Keyboard Shortcuts</h3>
+  <div class="shortcut-row"><span>Pause/Resume</span><span class="shortcut-key">Space</span></div>
+  <div class="shortcut-row"><span>Speed Up</span><span class="shortcut-key">+ / =</span></div>
+  <div class="shortcut-row"><span>Slow Down</span><span class="shortcut-key">- / _</span></div>
+  <div class="shortcut-row"><span>Mute/Unmute</span><span class="shortcut-key">M</span></div>
+  <div class="shortcut-row"><span>Show Help</span><span class="shortcut-key">?</span></div>
+  <div class="shortcut-row"><span>Close</span><span class="shortcut-key">Esc</span></div>
+  <button class="btn" onclick="hideShortcuts()" style="margin-top:15px;width:100%">Close</button>
+</div>
+
+<!-- Phase 4: Touch gesture hint -->
+<div class="touch-hint" id="touch-hint"></div>
+
+<!-- Phase 4: Screen reader announcements -->
+<div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+<div id="hdr" style="position:relative">
+  <span>💰 <span class="gold" id="coins">2000</span></span>
+  <span style="flex:1;text-align:center">
+    Lv<span class="gold level-badge" id="lv-badge">1</span> 
+    <span class="gold" id="lv-text">Lv1</span>
+    <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+  </span>
+  <span>⭐ Rep: <span class="reputation-stars" id="rep-stars">☆☆☆☆☆</span></span>
+</div>
+
+  <!-- ☕ CAFE SCENE V13 — Isometric scene (Graphics Upgrade Phase 1) -->
+  <!-- T03: removed unused legacy scene assets (palette, lighting, tileset, -->
+  <!-- objects, environment, shadows, effects, particles, pixi_renderer, -->
+  <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
+  <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
+  <script>
+/**
+ * weather.js - Phase 3: Weather System for Cafe Atmosphere
+ * 
+ * Weather types: clear, cloudy, rain, snow
+ * - Weather affects lighting (darker when cloudy/rainy)
+ * - Weather particles (rain, snow)
+ * - Weather affects window view (outside scene)
+ * - Time-based weather changes (optional)
+ * 
+ * Integrates with lighting.js and particles.js
+ */
+
+(function() {
+  "use strict";
+
+  // ── Weather State ───────────────────────────────────────────
+  let currentWeather = 'clear';
+  let weatherIntensity = 0;
+  let weatherTransition = 0;
+  let targetWeather = 'clear';
+  let weatherTimer = 0;
+  let weatherDuration = 300; // frames until weather changes
+  
+  // ── Weather Type Definitions ────────────────────────────────
+  const WEATHER_TYPES = {
+    clear: {
+      name: 'Clear',
+      darkness: 0,
+      particleType: null,
+      particleRate: 0,
+      ambientModifier: 1.0,
+      description: 'Clear sky, optimal lighting'
+    },
+    cloudy: {
+      name: 'Cloudy',
+      darkness: 0.3,
+      particleType: null,
+      particleRate: 0,
+      ambientModifier: 0.85,
+      description: 'Overcast, diffused light'
+    },
+    rain: {
+      name: 'Rain',
+      darkness: 0.5,
+      particleType: 'rain',
+      particleRate: 0.5,
+      ambientModifier: 0.7,
+      description: 'Rainy, moody atmosphere'
+    },
+    snow: {
+      name: 'Snow',
+      darkness: 0.4,
+      particleType: 'snow',
+      particleRate: 0.3,
+      ambientModifier: 0.75,
+      description: 'Snowy, serene atmosphere'
+    },
+    fog: {
+      name: 'Fog',
+      darkness: 0.6,
+      particleType: 'dust',
+      particleRate: 0.2,
+      ambientModifier: 0.6,
+      description: 'Foggy, mysterious atmosphere'
+    }
+  };
+
+  // ── Weather History for smooth transitions ──────────────────
+  let weatherHistory = ['clear'];
+  const maxHistory = 5;
+
+  // ── Initialize ──────────────────────────────────────────────
+  function init() {
+    currentWeather = 'clear';
+    targetWeather = 'clear';
+    weatherIntensity = 0;
+    weatherTransition = 0;
+    weatherTimer = 0;
+    weatherHistory = ['clear'];
+    console.log('🌤️ Weather system initialized');
+  }
+
+  // ── Set Weather ─────────────────────────────────────────────
+  function setWeather(type, intensity = 1.0) {
+    if (!WEATHER_TYPES[type]) {
+      console.warn('Unknown weather type:', type);
+      return;
+    }
+    
+    targetWeather = type;
+    weatherIntensity = Math.max(0, Math.min(1, intensity));
+    weatherTimer = 0;
+    weatherDuration = 300 + Math.random() * 600; // 5-15 seconds at 60fps
+    
+    // Add to history
+    weatherHistory.push(type);
+    if (weatherHistory.length > maxHistory) {
+      weatherHistory.shift();
+    }
+    
+    // Update lighting system if available
+    if (window.lightingSystem && window.lightingSystem.setWeather) {
+      window.lightingSystem.setWeather(type, weatherIntensity);
+    }
+  }
+
+  // ── Get Current Weather ─────────────────────────────────────
+  function getWeather() {
+    return {
+      type: currentWeather,
+      intensity: weatherIntensity,
+      transition: weatherTransition,
+      definition: WEATHER_TYPES[currentWeather]
+    };
+  }
+
+  // ── Update Weather (call each frame) ────────────────────────
+  function update(dt) {
+    weatherTimer += dt * 60; // Convert to frame count
+    
+    // Smooth transition between weather states
+    if (currentWeather !== targetWeather) {
+      weatherTransition += dt * 0.5; // Transition speed
+      
+      if (weatherTransition >= 1) {
+        currentWeather = targetWeather;
+        weatherTransition = 0;
+      }
+    }
+    
+    // Auto-change weather based on timer
+    if (weatherTimer > weatherDuration) {
+      weatherTimer = 0;
+      autoChangeWeather();
+    }
+  }
+
+  // ── Auto Change Weather (random) ────────────────────────────
+  function autoChangeWeather() {
+    const weatherOptions = Object.keys(WEATHER_TYPES);
+    // Weight toward clear weather
+    const weights = weatherOptions.map(w => w === 'clear' ? 3 : 1);
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    
+    let random = Math.random() * totalWeight;
+    let selected = 'clear';
+    
+    for (let i = 0; i < weatherOptions.length; i++) {
+      random -= weights[i];
+      if (random <= 0) {
+        selected = weatherOptions[i];
+        break;
+      }
+    }
+    
+    setWeather(selected, 0.5 + Math.random() * 0.5);
+  }
+
+  // ── Get Weather Darkness Modifier ────────────────────────────
+  function getDarknessModifier() {
+    const weather = WEATHER_TYPES[currentWeather];
+    return weather ? weather.darkness * weatherIntensity : 0;
+  }
+
+  // ── Get Ambient Modifier ─────────────────────────────────────
+  function getAmbientModifier() {
+    const weather = WEATHER_TYPES[currentWeather];
+    return weather ? weather.ambientModifier : 1.0;
+  }
+
+  // ── Emit Weather Particles ──────────────────────────────────
+  function emitWeatherParticles(x, y, width, height) {
+    if (!window.particleSystem) return;
+    
+    const weather = WEATHER_TYPES[currentWeather];
+    if (!weather || !weather.particleType || weather.particleRate <= 0) return;
+    
+    const rate = weather.particleRate * weatherIntensity;
+    const count = Math.ceil(rate * width * height / 1000);
+    
+    if (weather.particleType === 'rain') {
+      // Rain drops from top
+      for (let i = 0; i < count; i++) {
+        const rx = x + Math.random() * width;
+        window.particleSystem.emit('rain', rx, y, 1);
+      }
+    } else if (weather.particleType === 'snow') {
+      // Snow flakes gently falling
+      for (let i = 0; i < count; i++) {
+        const sx = x + Math.random() * width;
+        const sy = y + Math.random() * height * 0.3;
+        window.particleSystem.emit('snow', sx, sy, 1);
+      }
+    } else if (weather.particleType === 'dust') {
+      // Fog/dust particles
+      for (let i = 0; i < Math.ceil(count * 0.5); i++) {
+        const dx = x + Math.random() * width;
+        const dy = y + Math.random() * height;
+        window.particleSystem.emit('dust', dx, dy, 1);
+      }
+    }
+  }
+
+  // ── Draw Weather Overlay (for canvas) ───────────────────────
+  function drawWeatherOverlay(ctx, x, y, w, h, time) {
+    if (currentWeather === 'clear' || weatherIntensity <= 0) return;
+    
+    const weather = WEATHER_TYPES[currentWeather];
+    const alpha = weatherIntensity;
+    
+    if (currentWeather === 'rain') {
+      // Rain streaks on window
+      drawRainOverlay(ctx, x, y, w, h, time, alpha);
+    } else if (currentWeather === 'snow') {
+      // Snow accumulation effect
+      drawSnowOverlay(ctx, x, y, w, h, time, alpha);
+    } else if (currentWeather === 'fog') {
+      // Fog overlay
+      drawFogOverlay(ctx, x, y, w, h, time, alpha);
+    } else if (currentWeather === 'cloudy') {
+      // Subtle cloud shadow
+      drawCloudOverlay(ctx, x, y, w, h, time, alpha);
+    }
+  }
+
+  // ── Rain Overlay ────────────────────────────────────────────
+  function drawRainOverlay(ctx, x, y, w, h, time, alpha) {
+    // Rain streaks
+    const streakCount = Math.floor(20 * alpha);
+    for (let i = 0; i < streakCount; i++) {
+      const rx = x + ((time * 50 + i * 37) % w);
+      const ry = y + ((time * 150 + i * 53) % h);
+      ctx.fillStyle = `rgba(174,194,224,${0.3 * alpha})`;
+      ctx.fillRect(rx, ry, 1, 4 + Math.random() * 4);
+    }
+    
+    // Window droplets (static)
+    const dropletCount = Math.floor(10 * alpha);
+    for (let i = 0; i < dropletCount; i++) {
+      const dx = x + (i * 73 % w);
+      const dy = y + (i * 97 % h);
+      const size = 1 + (i % 3);
+      ctx.fillStyle = `rgba(200,220,240,${0.4 * alpha})`;
+      ctx.beginPath();
+      ctx.arc(dx, dy, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ── Snow Overlay ─────────────────────────────────────────────
+  function drawSnowOverlay(ctx, x, y, w, h, time, alpha) {
+    // Snow accumulation on edges
+    const accumulation = Math.floor(5 * alpha);
+    for (let i = 0; i < accumulation; i++) {
+      const sx = x + (i * 67 % w);
+      const sy = y + (i * 89 % h);
+      const size = 2 + (i % 4);
+      ctx.fillStyle = `rgba(255,255,255,${0.6 * alpha})`;
+      ctx.fillRect(sx, sy, size, size);
+    }
+  }
+
+  // ── Fog Overlay ──────────────────────────────────────────────
+  function drawFogOverlay(ctx, x, y, w, h, time, alpha) {
+    // Fog wisps
+    for (let i = 0; i < 5; i++) {
+      const fx = x + Math.sin(time * 0.3 + i * 1.5) * w * 0.3 + w * 0.5;
+      const fy = y + h * 0.3 + i * h * 0.1;
+      const fw = 40 + Math.sin(time + i) * 20;
+      ctx.fillStyle = `rgba(220,220,230,${0.05 * alpha})`;
+      ctx.fillRect(fx - fw/2, fy, fw, 8);
+    }
+    
+    // Overall fog tint
+    ctx.fillStyle = `rgba(200,200,210,${0.1 * alpha})`;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  // ── Cloud Overlay ────────────────────────────────────────────
+  function drawCloudOverlay(ctx, x, y, w, h, time, alpha) {
+    // Subtle cloud shadow movement
+    const shadowX = Math.sin(time * 0.1) * 20;
+    ctx.fillStyle = `rgba(100,100,120,${0.05 * alpha})`;
+    ctx.fillRect(x + shadowX, y, w, h * 0.3);
+  }
+
+  // ── Get Weather for Scene Integration ────────────────────────
+  function getWeatherForScene() {
+    return {
+      type: currentWeather,
+      intensity: weatherIntensity,
+      darkness: getDarknessModifier(),
+      ambientModifier: getAmbientModifier(),
+      particleType: WEATHER_TYPES[currentWeather]?.particleType,
+      particleRate: WEATHER_TYPES[currentWeather]?.particleRate * weatherIntensity
+    };
+  }
+
+  // ── Force Weather Change (for game events) ──────────────────
+  function forceWeather(type) {
+    setWeather(type, 1.0);
+    weatherTimer = -weatherDuration; // Prevent auto-change for a while
+  }
+
+  // ── Get Weather History ──────────────────────────────────────
+  function getWeatherHistory() {
+    return [...weatherHistory];
+  }
+
+  // ── Public API ──────────────────────────────────────────────
+  window.weatherSystem = {
+    init,
+    setWeather,
+    getWeather,
+    update,
+    forceWeather,
+    getWeatherHistory,
+    
+    // Modifiers
+    getDarknessModifier,
+    getAmbientModifier,
+    
+    // Particle emission
+    emitWeatherParticles,
+    
+    // Drawing
+    drawWeatherOverlay,
+    
+    // Scene integration
+    getWeatherForScene,
+    
+    // Weather types
+    WEATHER_TYPES
+  };
+
+  console.log('🌤️ Weather system loaded:', Object.keys(WEATHER_TYPES).length, 'weather types');
+
+})();
+</script>
+  <script>
+/**
+ * cafe_scene_v13.js — Isometric Cafe Scene (Graphics Upgrade Phase 1)
+ *
+ * Self-contained isometric scene that auto-mounts to #cafe-canvas.
+ * - Reacts to G.venueLevel (0=street, 1=mall, 2=garden, 3=park) live, no reload.
+ * - Exposes window.cafeSceneV13 = { mount, still, play, setVenue, getVenue, destroy }.
+ * - Pauses cleanly when window.gamePaused is true (no errors, freezes scene).
+ * - No external dependencies (no PixiJS, no GSAP, no palette.js).
+ * - Backward compatible: window.cafeSceneV11 proxy kept for old references.
+ */
+(function () {
+  "use strict";
+
+  // ── Constants ──────────────────────────────────────────────
+  const CELL_W = 16;   // iso tile half-width (screen px)
+  const CELL_H = 8;    // iso tile half-height (screen px)
+  const WALL_H = 34;   // wall height in screen px
+  const MAX_PARTICLES = 60;
+
+  // ── Venue palettes ─────────────────────────────────────────
+  // colors: floorA, floorB, wallTop, wallSide, wood, woodDark, accent, sky
+  const VENUES = [
+    { // 0: street
+      name: "Quán Ven Đường",
+      floorA: "#A0826D", floorB: "#8B7355",
+      wallTop: "#F5E6D3", wallSide: "#D4C4A8",
+      wood: "#9B6E4F", woodDark: "#654321",
+      accent: "#A05A6B", sky: "#87CEEB",
+      grid: { w: 12, d: 12 },
+      tables: [
+        { x: 2, y: 2, w: 2, d: 2 },
+        { x: 6, y: 3, w: 2, d: 2 },
+        { x: 3, y: 7, w: 2, d: 2 },
+        { x: 8, y: 8, w: 2, d: 2 }
+      ],
+      counter: { x: 8, y: 2, w: 3, d: 1 },
+      plants: [
+        { x: 1, y: 10 }, { x: 10, y: 1 }, { x: 5, y: 5 }, { x: 9, y: 6 }
+      ],
+      decor: []
+    },
+    { // 1: mall
+      name: "Quán Trong Mall",
+      floorA: "#C8C4BC", floorB: "#B0ACA4",
+      wallTop: "#EDE9E0", wallSide: "#D8D2C6",
+      wood: "#8A6A4F", woodDark: "#5C4433",
+      accent: "#4FC3F7", sky: "#B0E0F0",
+      grid: { w: 14, d: 12 },
+      tables: [
+        { x: 2, y: 2, w: 2, d: 2 },
+        { x: 6, y: 2, w: 2, d: 2 },
+        { x: 10, y: 3, w: 2, d: 2 },
+        { x: 3, y: 7, w: 2, d: 2 },
+        { x: 8, y: 8, w: 2, d: 2 }
+      ],
+      counter: { x: 9, y: 9, w: 4, d: 1 },
+      plants: [
+        { x: 1, y: 10 }, { x: 12, y: 1 }, { x: 5, y: 5 }, { x: 11, y: 6 }
+      ],
+      decor: [
+        { type: "sign", x: 1, y: 0 }, { type: "sign", x: 12, y: 0 }
+      ]
+    },
+    { // 2: garden
+      name: "Quán Sân Vườn",
+      floorA: "#7A9A5A", floorB: "#6B8A4C",
+      wallTop: "#E8E4D8", wallSide: "#CFC9B8",
+      wood: "#8B5E3C", woodDark: "#5C3D2E",
+      accent: "#4CAF50", sky: "#A8D8B8",
+      grid: { w: 16, d: 14 },
+      tables: [
+        { x: 2, y: 3, w: 2, d: 2 },
+        { x: 7, y: 2, w: 2, d: 2 },
+        { x: 12, y: 4, w: 2, d: 2 },
+        { x: 4, y: 8, w: 2, d: 2 },
+        { x: 9, y: 9, w: 2, d: 2 }
+      ],
+      counter: { x: 13, y: 10, w: 3, d: 1 },
+      plants: [
+        { x: 1, y: 1 }, { x: 14, y: 1 }, { x: 1, y: 12 }, { x: 14, y: 12 },
+        { x: 6, y: 6 }, { x: 11, y: 11 }, { x: 3, y: 11 }, { x: 8, y: 5 }
+      ],
+      decor: [
+        { type: "fence", x: 0, y: 0 }, { type: "fence", x: 15, y: 0 }
+      ]
+    },
+    { // 3: park
+      name: "Công Viên Cafe",
+      floorA: "#8FAE6B", floorB: "#7A9A58",
+      wallTop: "#F0EDE4", wallSide: "#DDD8CA",
+      wood: "#A0724A", woodDark: "#6B4A2E",
+      accent: "#FFD54F", sky: "#FFE9A8",
+      grid: { w: 18, d: 14 },
+      tables: [
+        { x: 2, y: 3, w: 2, d: 2 },
+        { x: 7, y: 2, w: 2, d: 2 },
+        { x: 13, y: 3, w: 2, d: 2 },
+        { x: 4, y: 9, w: 2, d: 2 },
+        { x: 10, y: 9, w: 2, d: 2 },
+        { x: 15, y: 8, w: 2, d: 2 }
+      ],
+      counter: { x: 14, y: 11, w: 4, d: 1 },
+      plants: [
+        { x: 1, y: 1 }, { x: 16, y: 1 }, { x: 1, y: 12 }, { x: 16, y: 12 },
+        { x: 5, y: 6 }, { x: 12, y: 6 }, { x: 8, y: 11 }, { x: 3, y: 12 },
+        { x: 14, y: 5 }, { x: 6, y: 12 }
+      ],
+      decor: [
+        { type: "fountain", x: 8, y: 6 },
+        { type: "fence", x: 0, y: 0 }, { type: "fence", x: 17, y: 0 }
+      ]
+    }
+  ];
+
+  // ── State ──────────────────────────────────────────────────
+  let canvas = null;
+  let ctx = null;
+  let mounted = false;
+  let destroyed = false;
+  let rafId = 0;
+  let animTime = 0;
+  let lastTs = 0;
+  let venueLevel = 0;
+  let particles = [];
+  let customers = [];
+  let barista = { x: 0, y: 0, bob: 0 };
+
+  // ── Helpers ────────────────────────────────────────────────
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = clamp(((n >> 16) & 255) + amt, 0, 255);
+    const g = clamp(((n >> 8) & 255) + amt, 0, 255);
+    const b = clamp((n & 255) + amt, 0, 255);
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  // Grid cell (gx, gy) -> screen px (origin at canvas center-top area)
+  function iso(gx, gy) {
+    const gw = VENUES[venueLevel].grid.w;
+    const ox = canvas.width / 2;
+    const oy = 26;
+    return {
+      x: ox + (gx - gy) * CELL_W,
+      y: oy + (gx + gy) * CELL_H
+    };
+  }
+
+  function getVenue() { return venueLevel; }
+
+  function setVenue(level) {
+    const lv = clamp(Math.floor(level) || 0, 0, VENUES.length - 1);
+    if (lv === venueLevel && mounted) return;
+    venueLevel = lv;
+    if (mounted && !destroyed) {
+      spawnCustomers();
+      if (window.gamePaused) {
+        // redraw once so the change is visible even while paused
+        drawFrame(0);
+      }
+    }
+  }
+
+  function spawnCustomers() {
+    customers = [];
+    const v = VENUES[venueLevel];
+    const count = clamp(2 + venueLevel, 2, 6);
+    const palette = ["#E8C87A", "#FFD700", "#FDDCB5", "#D32F2F", "#1565C0", "#2E7D32"];
+    for (let i = 0; i < count; i++) {
+      const t = v.tables[i % v.tables.length];
+      customers.push({
+        tx: t.x + t.w / 2,
+        ty: t.y + t.d / 2,
+        x: t.x + t.w / 2,
+        y: t.y + t.d / 2,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[i % palette.length],
+        seated: true
+      });
+    }
+  }
+
+  // ── Drawing ────────────────────────────────────────────────
+  function drawIsoDiamond(gx, gy, color, height) {
+    const p = iso(gx, gy);
+    const h = height || 0;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y - h);
+    ctx.lineTo(p.x + CELL_W, p.y + CELL_H - h);
+    ctx.lineTo(p.x, p.y + CELL_H * 2 - h);
+    ctx.lineTo(p.x - CELL_W, p.y + CELL_H - h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawIsoBox(gx, gy, w, d, h, topColor, sideColor) {
+    // Top face
+    const p00 = iso(gx, gy);
+    const p10 = iso(gx + w, gy);
+    const p11 = iso(gx + w, gy + d);
+    const p01 = iso(gx, gy + d);
+    // Top
+    ctx.fillStyle = topColor;
+    ctx.beginPath();
+    ctx.moveTo(p00.x, p00.y - h);
+    ctx.lineTo(p10.x, p10.y - h);
+    ctx.lineTo(p11.x, p11.y - h);
+    ctx.lineTo(p01.x, p01.y - h);
+    ctx.closePath();
+    ctx.fill();
+    // Right side
+    ctx.fillStyle = shade(sideColor, -18);
+    ctx.beginPath();
+    ctx.moveTo(p10.x, p10.y - h);
+    ctx.lineTo(p11.x, p11.y - h);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(p10.x, p10.y);
+    ctx.closePath();
+    ctx.fill();
+    // Left side
+    ctx.fillStyle = sideColor;
+    ctx.beginPath();
+    ctx.moveTo(p01.x, p01.y - h);
+    ctx.lineTo(p11.x, p11.y - h);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(p01.x, p01.y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawTable(t) {
+    const v = VENUES[venueLevel];
+    drawIsoBox(t.x, t.y, t.w, t.d, 10, v.wood, v.woodDark);
+    // chairs (simple dots around table)
+    const cx = t.x + t.w / 2, cy = t.y + t.d / 2;
+    const chairColor = shade(v.woodDark, 10);
+    [[-1.2, 0], [1.2, 0], [0, -1.2], [0, 1.2]].forEach(function (off) {
+      const p = iso(cx + off[0], cy + off[1]);
+      ctx.fillStyle = chairColor;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 6, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function drawCounter(c) {
+    const v = VENUES[venueLevel];
+    drawIsoBox(c.x, c.y, c.w, c.d, 14, shade(v.accent, 20), v.woodDark);
+    // espresso machine block
+    const p = iso(c.x + c.w / 2, c.y);
+    ctx.fillStyle = "#3B3B3F";
+    ctx.fillRect(p.x - 5, p.y - 26, 10, 12);
+    ctx.fillStyle = "#FFD700";
+    ctx.fillRect(p.x - 3, p.y - 24, 6, 3);
+  }
+
+  function drawPlant(pt) {
+    const p = iso(pt.x, pt.y);
+    // pot
+    ctx.fillStyle = "#C67B30";
+    ctx.beginPath();
+    ctx.moveTo(p.x - 4, p.y - 2);
+    ctx.lineTo(p.x + 4, p.y - 2);
+    ctx.lineTo(p.x + 3, p.y + 4);
+    ctx.lineTo(p.x - 3, p.y + 4);
+    ctx.closePath();
+    ctx.fill();
+    // leaves
+    ctx.fillStyle = "#4CAF50";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y - 8, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#2E7D32";
+    ctx.beginPath();
+    ctx.arc(p.x - 3, p.y - 11, 4, 0, Math.PI * 2);
+    ctx.arc(p.x + 3, p.y - 10, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawDecor(d) {
+    const p = iso(d.x, d.y);
+    if (d.type === "sign") {
+      ctx.fillStyle = "#FFD54F";
+      ctx.fillRect(p.x - 8, p.y - 30, 16, 10);
+      ctx.fillStyle = "#3B2F1B";
+      ctx.font = "8px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("CAFÉ", p.x, p.y - 22);
+    } else if (d.type === "fence") {
+      ctx.strokeStyle = "#8B5E3C";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(p.x + i * 6, p.y);
+        ctx.lineTo(p.x + i * 6, p.y - 14);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y - 12);
+      ctx.lineTo(p.x + 18, p.y - 12);
+      ctx.stroke();
+    } else if (d.type === "fountain") {
+      ctx.fillStyle = "#A8C8E0";
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, 14, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#D8ECF8";
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y - 2, 8, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#A8C8E0";
+      ctx.fillRect(p.x - 2, p.y - 14, 4, 12);
+    }
+  }
+
+  function drawCustomer(c, t) {
+    const bob = Math.sin(t * 2 + c.phase) * 1.5;
+    const p = iso(c.x, c.y);
+    const y = p.y - 8 + bob;
+    // body
+    ctx.fillStyle = c.color;
+    ctx.fillRect(p.x - 3, y, 6, 8);
+    // head
+    ctx.fillStyle = "#FDDCB5";
+    ctx.beginPath();
+    ctx.arc(p.x, y - 4, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawBarista(t) {
+    const bob = Math.sin(t * 3) * 1;
+    const p = iso(barista.x, barista.y);
+    const y = p.y - 10 + bob;
+    // body (apron)
+    ctx.fillStyle = "#2C5F7C";
+    ctx.fillRect(p.x - 4, y, 8, 10);
+    // head
+    ctx.fillStyle = "#FDDCB5";
+    ctx.beginPath();
+    ctx.arc(p.x, y - 5, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    // hair
+    ctx.fillStyle = "#3B2F1B";
+    ctx.beginPath();
+    ctx.arc(p.x, y - 7, 4, Math.PI, 0);
+    ctx.fill();
+  }
+
+  function emitParticle() {
+    if (particles.length >= MAX_PARTICLES) return;
+    const v = VENUES[venueLevel];
+    const c = v.counter;
+    const p = iso(c.x + c.w / 2, c.y);
+    particles.push({
+      x: p.x + (Math.random() - 0.5) * 6,
+      y: p.y - 20,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -0.4 - Math.random() * 0.3,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.01,
+      size: 1.5 + Math.random() * 2
+    });
+  }
+
+  function updateParticles(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.life -= pt.decay;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  function drawParticles() {
+    particles.forEach(function (pt) {
+      ctx.fillStyle = "rgba(255,255,255," + (pt.life * 0.5).toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size * pt.life, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function drawFrame(t) {
+    if (!ctx || !canvas) return;
+    const v = VENUES[venueLevel];
+    const W = canvas.width, H = canvas.height;
+
+    // Sky gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, v.sky);
+    grad.addColorStop(1, shade(v.sky, -30));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Back wall (two sides of iso room)
+    ctx.fillStyle = v.wallSide;
+    ctx.beginPath();
+    ctx.moveTo(0, 40);
+    ctx.lineTo(W / 2, 8);
+    ctx.lineTo(W, 40);
+    ctx.lineTo(W, 0);
+    ctx.lineTo(0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = v.wallTop;
+    ctx.beginPath();
+    ctx.moveTo(0, 26);
+    ctx.lineTo(W / 2, 0);
+    ctx.lineTo(W, 26);
+    ctx.lineTo(W, 8);
+    ctx.lineTo(W / 2, 0);
+    ctx.lineTo(0, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Floor grid (checkerboard)
+    const gw = v.grid.w, gd = v.grid.d;
+    for (let gy = 0; gy < gd; gy++) {
+      for (let gx = 0; gx < gw; gx++) {
+        const color = (gx + gy) % 2 === 0 ? v.floorA : v.floorB;
+        drawIsoDiamond(gx, gy, color, 0);
+      }
+    }
+
+    // Decor (back)
+    v.decor.forEach(drawDecor);
+
+    // Counter
+    drawCounter(v.counter);
+
+    // Tables
+    v.tables.forEach(drawTable);
+
+    // Plants
+    v.plants.forEach(drawPlant);
+
+    // Customers
+    customers.forEach(function (c) { drawCustomer(c, t); });
+
+    // Barista
+    drawBarista(t);
+
+    // Steam particles
+    drawParticles();
+
+    // Venue label
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(6, H - 20, 150, 14);
+    ctx.fillStyle = "#FFD700";
+    ctx.font = "10px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("☕ " + v.name + " (v13)", 10, H - 9);
+  }
+
+  // ── Main loop ──────────────────────────────────────────────
+  function loop(ts) {
+    if (destroyed) return;
+    rafId = requestAnimationFrame(loop);
+
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    // Pause handling: freeze time, skip updates, still redraw on venue change
+    if (window.gamePaused) {
+      // Draw a static frame occasionally so venue changes are visible
+      if (venueLevel !== lastDrawnVenue) {
+        drawFrame(animTime);
+        lastDrawnVenue = venueLevel;
+      }
+      return;
+    }
+    lastDrawnVenue = venueLevel;
+
+    animTime += dt;
+
+    // Sync venue from game state (live switching via console)
+    if (typeof G !== "undefined" && G && typeof G.venueLevel === "number" && G.venueLevel !== venueLevel) {
+      setVenue(G.venueLevel);
+    }
+
+    // Barista position: behind counter
+    const v = VENUES[venueLevel];
+    barista.x = v.counter.x + v.counter.w / 2;
+    barista.y = v.counter.y - 1;
+
+    // Customer idle bob handled in draw via time
+    updateParticles(dt);
+    if (Math.random() < 0.3) emitParticle();
+
+    drawFrame(animTime);
+  }
+
+  let lastDrawnVenue = 0;
+
+  // ── Mount / lifecycle ──────────────────────────────────────
+  function mount() {
+    if (mounted || destroyed) return;
+    const el = document.getElementById("cafe-canvas");
+    if (!el) return;
+    canvas = el;
+    canvas.width = 320;
+    canvas.height = 200;
+    ctx = canvas.getContext("2d");
+    mounted = true;
+    destroyed = false;
+    animTime = 0;
+    lastTs = 0;
+    particles = [];
+
+    // Read initial venue from game state if available
+    if (typeof G !== "undefined" && G && typeof G.venueLevel === "number") {
+      venueLevel = clamp(G.venueLevel, 0, VENUES.length - 1);
+    }
+    spawnCustomers();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function still() {
+    // Scene pauses via window.gamePaused flag; this is a no-op marker
+    // kept for API compatibility with the pause system.
+  }
+
+  function play() {
+    // Resume handled by clearing window.gamePaused in the game loop.
+  }
+
+  function destroy() {
+    destroyed = true;
+    mounted = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    canvas = null;
+    ctx = null;
+    particles = [];
+    customers = [];
+  }
+
+  // ── Auto-mount ─────────────────────────────────────────────
+  function boot() {
+    mount();
+    // Retry shortly if canvas not yet present (script order safety)
+    if (!mounted) {
+      setTimeout(mount, 100);
+      setTimeout(mount, 500);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  // ── Public API ─────────────────────────────────────────────
+  window.cafeSceneV13 = {
+    mount: mount,
+    still: still,
+    play: play,
+    setVenue: setVenue,
+    getVenue: getVenue,
+    destroy: destroy
+  };
+
+  // Backward compatibility: old code may reference window.cafeSceneV11
+  window.cafeSceneV11 = window.cafeSceneV11 || {
+    getCanvas: function () { return canvas; },
+    setTimeOfDay: function () {},
+    getTimeOfDay: function () { return 0.5; },
+    destroy: destroy
+  };
+})();
+</script>
+  <script>
+// ============================================================
+// TRENDY CAFÉ — AGENTIC AI SYSTEM (v12)
+// 3 autonomous agents: Manager • Coach • Rival
+// Runs 100% in-browser, no API needed
+// ============================================================
+
+const AI = {
+  // ============ SHARED STATE ============
+  state: {
+    manager: { lastTip: 0, tipCount: 0 },
+    coach: { lastReview: 0, serveTimes: [], lostOrders: 0, totalServed: 0 },
+    rival: {
+      name: '☕ CyberBean AI',
+      coins: 2000,
+      served: 0,
+      level: 1,
+      upgrades: 0,
+      revenue: 0,
+      lastMove: 0
+    },
+    enabled: true
+  },
+
+  // ============ UTILITY ============
+  fmt(n) {
+    if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n/1000).toFixed(1) + 'K';
+    return Math.floor(n).toString();
+  },
+
+  now() { return Date.now(); },
+
+  // ============================================================
+  // 🤖 AI MANAGER — Strategic advisor
+  // ============================================================
+  manager: {
+    think() {
+      if (!AI.state.enabled) return null;
+      if (AI.state.manager.lastTip && (AI.now() - AI.state.manager.lastTip) < 15000) return null;
+
+      const g = G;
+      const tips = [];
+
+      // CRITICAL: Bankruptcy risk
+      if (g.coins < 200) {
+        tips.push({
+          priority: 100, icon: '🚨',
+          text: 'Tiền sắp cạn! Ưu tiên phục vụ nhanh, TẠM ĐỪNG mua sắm.',
+          action: 'serve'
+        });
+      }
+
+      // HIGH: No staff but high orders
+      if (g.staff.length === 0 && g.orders.length >= 3 && g.coins >= 100) {
+        tips.push({
+          priority: 90, icon: '👥',
+          text: `Đang ${g.orders.length} order nhưng KHÔNG có nhân viên! Tuyến ngay 1 Intern (100💰)`,
+          action: 'hire', target: 'intern'
+        });
+      }
+
+      // HIGH: Low staff for order volume
+      const staffPerOrder = g.staff.length / Math.max(1, g.orders.length);
+      if (staffPerOrder < 0.5 && g.coins >= 300 && g.staff.length < 3) {
+        tips.push({
+          priority: 80, icon: '👥',
+          text: 'Khách đông, nhân viên thiếu. Tuyến thêm 1 Barista (300💰) để tăng tốc.',
+          action: 'hire', target: 'barista'
+        });
+      }
+
+      // MEDIUM: Equipment gap
+      if (!g.equipment.espresso_mach && g.coins >= 200) {
+        tips.push({
+          priority: 70, icon: '☕',
+          text: 'Chưa có Espresso Machine! +5% doanh thu/lv — đáng đầu tư sớm.',
+          action: 'buy', target: 'espresso_mach'
+        });
+      }
+
+      if (g.equipment.espresso_mach === 1 && g.coins >= 400) {
+        tips.push({
+          priority: 60, icon: '☕',
+          text: 'Nâng cấp Espresso Machine Lv2 (400💰) → +10% revenue total.',
+          action: 'buy', target: 'espresso_mach'
+        });
+      }
+
+      // MEDIUM: Seating when orders max out
+      if (g.orders.length >= 6 && g.coins >= 300 && !g.equipment.seating) {
+        tips.push({
+          priority: 65, icon: '🪑',
+          text: 'Bàn đầy! Mua Seating (300💰) để nhận thêm order.',
+          action: 'buy', target: 'seating'
+        });
+      }
+
+      // MEDIUM: Menu unlock opportunity
+      if (g.lv >= 2 && !g.unlockedMenu.includes('latte')) {
+        tips.push({
+          priority: 50, icon: '🥤',
+          text: 'Đã đủ Lv2 — Latte & Matcha đã mở! Menu cao = giá cao hơn.',
+          action: 'none'
+        });
+      }
+
+      // LOW: Trend decorations
+      const trendCount = g.trendItems.length;
+      if (trendCount < 3 && g.coins >= 1500) {
+        tips.push({
+          priority: 40, icon: '🌟',
+          text: `Chỉ có ${trendCount} decor. Mua 1 Trend (200-300💰) để tăng revenue + rep.`,
+          action: 'buy', target: 't_doge'
+        });
+      }
+
+      // LOW: Venue upgrade
+      if (g.venueLevel === 0 && g.coins >= 3000) {
+        tips.push({
+          priority: 55, icon: '🏬',
+          text: 'Đủ 3,000💰! Mở rộng lên Quán Trong Mall → +15% revenue, khách VIP hơn.',
+          action: 'expand'
+        });
+      }
+
+      // Sort by priority, take top
+      tips.sort((a, b) => b.priority - a.priority);
+      if (tips.length === 0) return null;
+
+      const top = tips[0];
+      AI.state.manager.lastTip = AI.now();
+      AI.state.manager.tipCount++;
+
+      if (typeof notify === 'function') {
+        notify(top.icon + ' ' + top.text, 5000);
+      }
+
+      this.renderTip(top);
+      return top;
+    },
+
+    renderTip(tip) {
+      let panel = document.getElementById('ai-manager-panel');
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'ai-manager-panel';
+        panel.style.cssText = `
+          position:fixed;bottom:80px;right:15px;z-index:997;
+          background:linear-gradient(135deg,#1a1a4e,#16213e);
+          border:2px solid #00d4ff;border-radius:12px;
+          padding:12px 16px;max-width:280px;
+          box-shadow:0 0 20px rgba(0,212,255,0.3);
+          animation:slideIn 0.3s ease-out;
+          font-family:'Courier New',monospace;font-size:12px;
+        `;
+        document.body.appendChild(panel);
+      }
+      panel.innerHTML = `
+        <div style="color:#00d4ff;font-weight:bold;margin-bottom:6px">🤖 AI MANAGER</div>
+        <div style="color:#e8e8e8">${tip.icon} ${tip.text}</div>
+        <div style="color:#888;font-size:10px;margin-top:8px">Gợi ý #${AI.state.manager.tipCount}</div>
+      `;
+      setTimeout(() => { if (panel.parentNode) panel.style.opacity = '0'; }, 8000);
+    }
+  },
+
+  // ============================================================
+  // 🎯 AI COACH — Performance analysis
+  // ============================================================
+  coach: {
+    trackServe(order) {
+      const timeTaken = (AI.now() - (order.created || AI.now())) / 1000;
+      AI.state.coach.serveTimes.push(timeTaken);
+      if (AI.state.coach.serveTimes.length > 20) AI.state.coach.serveTimes.shift();
+      AI.state.coach.totalServed++;
+    },
+
+    trackLost() {
+      AI.state.coach.lostOrders++;
+    },
+
+    review() {
+      if (!AI.state.enabled) return;
+      if (AI.state.coach.lastReview && (AI.now() - AI.state.coach.lastReview) < 30000) return;
+      if (AI.state.coach.totalServed < 5) return;
+
+      const g = G;
+      const avgServe = AI.state.coach.serveTimes.reduce((a,b)=>a+b,0) / AI.state.coach.serveTimes.length;
+      const lossRate = AI.state.coach.lostOrders / Math.max(1, AI.state.coach.totalServed + AI.state.coach.lostOrders);
+      const issues = [];
+      const score = 100;
+
+      if (avgServe > 5) {
+        issues.push({ icon:'🐢', text:`Tốc độ phục vụ trung bình ${avgServe.toFixed(1)}s — hơi chậm. Cân nhắc thêm nhân viên hoặc nâng cấp Auto Espresso Bot.` });
+        score -= 15;
+      }
+
+      if (lossRate > 0.3) {
+        issues.push({ icon:'😤', text:`${Math.round(lossRate*100)}% khách bỏ đi! Cần phục vụ nhanh hơn hoặc thêm chỗ ngồi.` });
+        score -= 20;
+      }
+
+      if (g.totalTips / Math.max(1, g.totalServed) < 5) {
+        issues.push({ icon:'💸', text:'Tip trung bình thấp. Nâng rep hoặc mua Smart POS (+20% tip/lv).'});
+        score -= 10;
+      }
+
+      if (!g.unlockedMenu.includes('special') && g.lv >= 6) {
+        issues.push({ icon:'📋', text:`Đã Lv${g.lv} nhưng chưa có Chef Special (60-80💰/order) — nâng cấp Bar Counter!`});
+        score -= 10;
+      }
+
+      if (issues.length === 0 && score >= 80) {
+        issues.push({ icon:'⭐', text:'Đang chơi rất tốt! Phục vụ nhanh, ít khách mất. Tiếp tục!'});
+      }
+
+      AI.state.coach.lastReview = AI.now();
+
+      let panel = document.getElementById('ai-coach-panel');
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'ai-coach-panel';
+        panel.style.cssText = `
+          position:fixed;bottom:170px;right:15px;z-index:997;
+          background:linear-gradient(135deg,#2d1b4e,#1a1a4e);
+          border:2px solid #9b59b6;border-radius:12px;
+          padding:12px 16px;max-width:280px;
+          box-shadow:0 0 20px rgba(155,89,182,0.3);
+          animation:slideIn 0.3s ease-out;
+          font-family:'Courier New',monospace;font-size:12px;
+        `;
+        document.body.appendChild(panel);
+      }
+
+      const scoreColor = score >= 80 ? '#28a745' : score >= 60 ? '#FFD700' : '#FF6347';
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="color:#9b59b6;font-weight:bold">🎯 AI COACH</span>
+          <span style="color:${scoreColor};font-weight:bold;font-size:14px">Score: ${score}</span>
+        </div>
+        ${issues.map(i => `<div style="color:#e8e8e8;margin:4px 0">${i.icon} ${i.text}</div>`).join('')}
+        <div style="color:#888;font-size:10px;margin-top:8px">
+          📊 ${AI.state.coach.totalServed} served | avg ${avgServe.toFixed(1)}s | ${Math.round(lossRate*100)}% lost
+        </div>
+      `;
+      setTimeout(() => { if (panel.parentNode) panel.style.opacity = '0'; }, 10000);
+    }
+  },
+
+  // ============================================================
+  // 🏆 AI RIVAL — Competing AI cafe
+  // ============================================================
+  rival: {
+    think() {
+      if (!AI.state.enabled) return;
+      const r = AI.state.rival;
+      const now = AI.now();
+      if (now - r.lastMove < 8000) return;
+      r.lastMove = now;
+
+      if (r.coins < 100) {
+        r.coins += rand(5, 15);
+        r.served++;
+        return;
+      }
+
+      const roll = Math.random();
+
+      if (roll < 0.4 && r.coins >= 200) {
+        r.coins -= rand(100, 200);
+        r.upgrades++;
+      } else if (roll < 0.7 && r.coins >= 100) {
+        r.coins -= rand(50, 150);
+        r.upgrades++;
+      } else {
+        const serveCount = rand(1, 3);
+        const revenue = serveCount * rand(15, 40);
+        r.coins += revenue;
+        r.served += serveCount;
+        r.revenue += revenue;
+      }
+
+      const needed = r.level * 100;
+      if (r.revenue >= needed) {
+        r.level++;
+        r.revenue -= needed;
+      }
+
+      this.render();
+    },
+
+    render() {
+      const r = AI.state.rival;
+      let panel = document.getElementById('ai-rival-panel');
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'ai-rival-panel';
+        panel.style.cssText = `
+          position:fixed;top:80px;right:15px;z-index:997;
+          background:linear-gradient(135deg,#1a0a2e,#0d0d1a);
+          border:2px solid #e74c3c;border-radius:12px;
+          padding:10px 14px;max-width:240px;
+          box-shadow:0 0 15px rgba(231,76,60,0.3);
+          animation:slideIn 0.3s ease-out;
+          font-family:'Courier New',monospace;font-size:11px;
+        `;
+        document.body.appendChild(panel);
+      }
+
+      const g = G;
+      let status = '';
+      let statusColor = '';
+
+      if (r.coins > g.coins && r.served > g.totalServed) {
+        status = '🔥 ĐANG DẪN';
+        statusColor = '#e74c3c';
+      } else if (r.coins < g.coins && r.served < g.totalServed) {
+        status = '😰 ĐANG TRẬM';
+        statusColor = '#28a745';
+      } else {
+        status = '⚔️ GẦN NGANG';
+        statusColor = '#FFD700';
+      }
+
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="color:#e74c3c;font-weight:bold">🏆 AI RIVAL</span>
+          <span style="color:${statusColor};font-size:10px;font-weight:bold">${status}</span>
+        </div>
+        <div style="color:#FFD700;margin-bottom:4px">${r.name}</div>
+        <div style="color:#a0a0b0">
+          💰 ${AI.fmt(r.coins)} | 📦 ${r.served} served | Lv${r.level}
+        </div>
+        <div style="border-top:1px solid #333;margin:6px 0"></div>
+        <div style="color:#a0a0b0;font-size:10px">
+          BẠN: 💰 ${AI.fmt(g.coins)} | 📦 ${g.totalServed} served | Lv${g.lv}
+        </div>
+      `;
+    }
+  },
+
+  // ============================================================
+  // 🚀 INIT — Hook into game
+  // ============================================================
+  init() {
+    console.log('🤖 Trendy Café AI Agents loaded!');
+
+    // Hook serveOrder to track serve times
+    const origServe = window.serveOrder;
+    if (origServe) {
+      window.serveOrder = function(idx) {
+        const order = G.orders[idx];
+        origServe.call(this, idx);
+        if (order) AI.coach.trackServe(order);
+      };
+    }
+
+    // Start main loop
+    setInterval(() => {
+      if (!AI.state.enabled) return;
+      if (typeof gamePaused !== 'undefined' && gamePaused) return; // T02: pause freezes AI agents
+      AI.manager.think();
+      AI.coach.review();
+      AI.rival.think();
+    }, 5000);
+
+    // Toggle button
+    const btn = document.createElement('button');
+    btn.id = 'ai-toggle-btn';
+    btn.style.cssText = `
+      position:fixed;top:80px;right:15px;z-index:998;
+      background:#00d4ff;color:#000;border:none;border-radius:8px;
+      padding:6px 12px;font-family:'Courier New',monospace;
+      font-size:11px;font-weight:bold;cursor:pointer;
+      box-shadow:0 0 10px rgba(0,212,255,0.5);
+    `;
+    btn.textContent = '🤖 AI ON';
+    btn.onclick = () => {
+      AI.state.enabled = !AI.state.enabled;
+      btn.textContent = AI.state.enabled ? '🤖 AI ON' : '🤖 AI OFF';
+      btn.style.background = AI.state.enabled ? '#00d4ff' : '#555';
+      console.log('AI agents:', AI.state.enabled ? 'ENABLED' : 'DISABLED');
+    };
+    document.body.appendChild(btn);
+
+    // Console API for debugging
+    window.AI = AI;
+  }
+};
+
+// Auto-init when game loads
+if (typeof G !== 'undefined') {
+  AI.init();
+} else {
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (typeof G !== 'undefined') AI.init();
+    }, 2000);
+  });
+}
+
+</script>
+
+<!-- Phase 4: Audio system -->
+<script>
+/**
+ * audio.js - Phase 4: Audio System for Trendy Cafe
+ * 
+ * Features:
+ * - Background ambient sounds (cafe murmur, coffee machine, rain)
+ * - Sound effects: order complete, customer arrives, coffee brewing
+ * - Volume controls (master, music, SFX)
+ * - Audio toggle (mute/unmute)
+ * - Audio based on weather (rain sounds, etc.)
+ * - Procedural audio generation using Web Audio API
+ */
+
+(function() {
+  "use strict";
+
+  // ── Audio Context State ─────────────────────────────────────
+  let audioCtx = null;
+  let masterGain = null;
+  let musicGain = null;
+  let sfxGain = null;
+  let muted = false;
+  let initialized = false;
+
+  // ── Volume Settings ──────────────────────────────────────────
+  const Volumes = {
+    master: 0.7,
+    music: 0.5,
+    sfx: 0.6
+  };
+
+  // ── Active Audio Nodes Tracking ──────────────────────────────
+  const activeNodes = [];
+  const activeIntervals = [];
+
+  // ── Sound Generation Utilities ───────────────────────────────
+  
+  /**
+   * Generate noise buffer (for ambient sounds like rain, murmur)
+   */
+  function createNoiseBuffer(duration = 2, type = 'white') {
+    if (!audioCtx) return null;
+    
+    const sampleRate = audioCtx.sampleRate;
+    const length = sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < length; i++) {
+      if (type === 'white') {
+        data[i] = Math.random() * 2 - 1;
+      } else if (type === 'pink') {
+        // Pink noise (more natural)
+        let white = Math.random() * 2 - 1;
+        data[i] = (data[i - 1] || 0) + (white - (data[i - 1] || 0)) * 0.02;
+      }
+    }
+    
+    return buffer;
+  }
+
+  /**
+   * Create oscillator with envelope
+   */
+  function createTone(freq, duration, type = 'sine', volume = 0.1, attack = 0.01, release = 0.1) {
+    if (!audioCtx || muted) return null;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    // ADSR envelope
+    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(volume, audioCtx.currentTime + attack);
+    gain.gain.linearRampToValueAtTime(volume * 0.7, audioCtx.currentTime + duration * 0.5);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
+    
+    osc.connect(gain);
+    gain.connect(sfxGain || masterGain || audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration + release);
+    
+    // Track for cleanup
+    activeNodes.push({ node: osc, type: 'oscillator' });
+    activeNodes.push({ node: gain, type: 'gain' });
+    
+    return { osc, gain };
+  }
+
+  /**
+   * Create filtered noise burst
+   */
+  function createNoiseBurst(duration, filterFreq = 1000, volume = 0.1) {
+    if (!audioCtx || muted) return null;
+    
+    const bufferSize = audioCtx.sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(filterFreq, audioCtx.currentTime);
+    
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(sfxGain || masterGain || audioCtx.destination);
+    
+    source.start();
+    
+    activeNodes.push({ node: source, type: 'bufferSource' });
+    activeNodes.push({ node: filter, type: 'filter' });
+    activeNodes.push({ node: gain, type: 'gain' });
+    
+    return { source, filter, gain };
+  }
+
+  // ── Background Ambient Sound System ──────────────────────────
+  
+  const ambientSounds = {
+    cafeMurmur: null,
+    coffeeMachine: null,
+    rain: null,
+    wind: null
+  };
+
+  /**
+   * Start background ambient sound
+   */
+  function startAmbient(soundName) {
+    if (!audioCtx || muted || ambientSounds[soundName]) return;
+    
+    switch(soundName) {
+      case 'cafeMurmur':
+        // Low frequency murmur using filtered noise
+        ambientSounds.cafeMurmur = createAmbientLoop('cafeMurmur', 200, 0.05);
+        break;
+        
+      case 'coffeeMachine':
+        // Rhythmic mechanical sound
+        ambientSounds.coffeeMachine = createAmbientLoop('coffeeMachine', 80, 0.08, 'square');
+        break;
+        
+      case 'rain':
+        // White noise filtered for rain
+        ambientSounds.rain = createAmbientLoop('rain', 0, 0.1, 'white', 2000);
+        break;
+        
+      case 'wind':
+        // Pink noise for wind
+        ambientSounds.wind = createAmbientLoop('wind', 0, 0.08, 'pink', 800);
+        break;
+    }
+  }
+
+  /**
+   * Create looping ambient sound
+   */
+  function createAmbientLoop(name, freq, volume, type = 'sine', filterFreq = null) {
+    if (!audioCtx || muted) return null;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    
+    if (freq > 0) {
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    } else {
+      // For noise-based sounds, we'd use a buffer source
+      // Simplified: use very low frequency oscillator
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1, audioCtx.currentTime);
+    }
+    
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    
+    if (filterFreq) {
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(filterFreq, audioCtx.currentTime);
+      osc.connect(filter);
+      filter.connect(gain);
+    } else {
+      osc.connect(gain);
+    }
+    
+    gain.connect(musicGain || masterGain || audioCtx.destination);
+    osc.start();
+    
+    activeNodes.push({ node: osc, type: 'oscillator', ambient: name });
+    activeNodes.push({ node: gain, type: 'gain', ambient: name });
+    if (filterFreq) {
+      activeNodes.push({ node: filter, type: 'filter', ambient: name });
+    }
+    
+    return { osc, gain, filter };
+  }
+
+  /**
+   * Stop ambient sound
+   */
+  function stopAmbient(soundName) {
+    const sound = ambientSounds[soundName];
+    if (sound) {
+      try {
+        sound.osc.stop();
+      } catch(e) {}
+      ambientSounds[soundName] = null;
+    }
+  }
+
+  /**
+   * Stop all ambient sounds
+   */
+  function stopAllAmbient() {
+    Object.keys(ambientSounds).forEach(stopAmbient);
+  }
+
+  // ── Sound Effects ─────────────────────────────────────────────
+  
+  const SFX = {
+    /**
+     * Order complete - pleasant chime
+     */
+    orderComplete: function() {
+      if (muted) return;
+      createTone(880, 0.15, 'sine', 0.1);
+      setTimeout(() => createTone(1100, 0.1, 'sine', 0.08), 80);
+      setTimeout(() => createTone(1320, 0.2, 'sine', 0.06), 160);
+    },
+    
+    /**
+     * Customer arrives - door chime
+     */
+    customerArrives: function() {
+      if (muted) return;
+      createTone(660, 0.1, 'sine', 0.08);
+      setTimeout(() => createTone(880, 0.15, 'sine', 0.06), 100);
+    },
+    
+    /**
+     * Coffee brewing - bubbling/steaming
+     */
+    coffeeBrewing: function() {
+      if (muted) return;
+      // Multiple short noise bursts for bubbling
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          createNoiseBurst(0.05, 2000 + Math.random() * 1000, 0.03);
+        }, i * 50);
+      }
+    },
+    
+    /**
+     * Coin sound - metallic ping
+     */
+    coin: function() {
+      if (muted) return;
+      createTone(1200, 0.08, 'sine', 0.06);
+      setTimeout(() => createTone(1600, 0.06, 'sine', 0.04), 40);
+    },
+    
+    /**
+     * Level up - triumphant fanfare
+     */
+    levelUp: function() {
+      if (muted) return;
+      const notes = [523, 659, 784, 1047];
+      notes.forEach((freq, i) => {
+        setTimeout(() => createTone(freq, 0.2, 'square', 0.08), i * 100);
+      });
+    },
+    
+    /**
+     * Error/buzz - low tone
+     */
+    error: function() {
+      if (muted) return;
+      createTone(220, 0.3, 'sawtooth', 0.1);
+    },
+    
+    /**
+     * Click - subtle feedback
+     */
+    click: function() {
+      if (muted) return;
+      createTone(500, 0.03, 'sine', 0.03);
+    },
+    
+    /**
+     * New order notification
+     */
+    orderNew: function() {
+      if (muted) return;
+      createTone(700, 0.08, 'sine', 0.05);
+      setTimeout(() => createTone(900, 0.1, 'sine', 0.04), 60);
+    },
+    
+    /**
+     * Serve complete - success sound
+     */
+    serveComplete: function() {
+      if (muted) return;
+      createTone(660, 0.1, 'sine', 0.06);
+      setTimeout(() => createTone(880, 0.1, 'sine', 0.05), 60);
+      setTimeout(() => createTone(1100, 0.15, 'sine', 0.04), 120);
+    },
+    
+    /**
+     * Purchase - cash register style
+     */
+    purchase: function() {
+      if (muted) return;
+      createTone(440, 0.15, 'triangle', 0.08);
+      setTimeout(() => createTone(660, 0.1, 'triangle', 0.06), 100);
+    },
+    
+    /**
+     * Rain drop - single drop
+     */
+    rainDrop: function() {
+      if (muted) return;
+      createNoiseBurst(0.02, 3000, 0.02);
+    },
+    
+    /**
+     * Steam hiss
+     */
+    steamHiss: function() {
+      if (muted) return;
+      createNoiseBurst(0.3, 4000, 0.04);
+    }
+  };
+
+  // ── Volume Control API ────────────────────────────────────────
+  
+  /**
+   * Set master volume (0-1)
+   */
+  function setMasterVolume(value) {
+    Volumes.master = Math.max(0, Math.min(1, value));
+    if (masterGain) {
+      masterGain.gain.setValueAtTime(Volumes.master, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Set music volume (0-1)
+   */
+  function setMusicVolume(value) {
+    Volumes.music = Math.max(0, Math.min(1, value));
+    if (musicGain) {
+      musicGain.gain.setValueAtTime(Volumes.music, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Set SFX volume (0-1)
+   */
+  function setSFXVolume(value) {
+    Volumes.sfx = Math.max(0, Math.min(1, value));
+    if (sfxGain) {
+      sfxGain.gain.setValueAtTime(Volumes.sfx, audioCtx.currentTime);
+    }
+  }
+  
+  /**
+   * Get current volume settings
+   */
+  function getVolumes() {
+    return { ...Volumes };
+  }
+
+  // ── Mute/Unmute ───────────────────────────────────────────────
+  
+  /**
+   * Toggle mute
+   */
+  function toggleMute() {
+    muted = !muted;
+    if (muted) {
+      stopAllAmbient();
+    } else {
+      // Restore ambient if any were active
+      // This is simplified - in practice you'd track which were active
+    }
+    return muted;
+  }
+  
+  /**
+   * Set mute state
+   */
+  function setMute(isMuted) {
+    muted = isMuted;
+    if (muted) {
+      stopAllAmbient();
+    }
+  }
+  
+  /**
+   * Check if muted
+   */
+  function isMuted() {
+    return muted;
+  }
+
+  // ── Audio-Based Weather Integration ────────────────────────────
+  
+  /**
+   * Update audio based on weather
+   */
+  function updateWeatherAudio(weatherType, intensity) {
+    if (!audioCtx) return;
+    
+    // Stop all ambient first
+    stopAllAmbient();
+    
+    if (muted) return;
+    
+    switch(weatherType) {
+      case 'rain':
+        startAmbient('rain');
+        break;
+      case 'snow':
+        startAmbient('wind');
+        break;
+      case 'fog':
+        startAmbient('wind');
+        break;
+      case 'cloudy':
+        // Subtle wind
+        startAmbient('wind');
+        break;
+      case 'clear':
+      default:
+        // Default cafe ambiance
+        startAmbient('cafeMurmur');
+        break;
+    }
+  }
+
+  // ── Initialization ─────────────────────────────────────────────
+  
+  /**
+   * Initialize audio system
+   */
+  function init() {
+    if (initialized) return true;
+    
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Create gain nodes for different channels
+      masterGain = audioCtx.createGain();
+      musicGain = audioCtx.createGain();
+      sfxGain = audioCtx.createGain();
+      
+      // Connect to destination
+      musicGain.connect(masterGain);
+      sfxGain.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      
+      // Set initial volumes
+      masterGain.gain.setValueAtTime(Volumes.master, audioCtx.currentTime);
+      musicGain.gain.setValueAtTime(Volumes.music, audioCtx.currentTime);
+      sfxGain.gain.setValueAtTime(Volumes.sfx, audioCtx.currentTime);
+      
+      initialized = true;
+      console.log('🔊 Audio system initialized');
+      
+      return true;
+    } catch(e) {
+      console.warn('Web Audio API not supported:', e);
+      return false;
+    }
+  }
+  
+  /**
+   * Resume audio context (needed after user interaction)
+   */
+  function resume() {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+  
+  /**
+   * Cleanup audio resources
+   */
+  function destroy() {
+    stopAllAmbient();
+    
+    // Clear tracked nodes
+    activeNodes.length = 0;
+    
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+      masterGain = null;
+      musicGain = null;
+      sfxGain = null;
+      initialized = false;
+    }
+  }
+
+  // ── Public API ─────────────────────────────────────────────────
+  window.audioSystem = {
+    // Initialization
+    init,
+    resume,
+    destroy,
+    
+    // Sound effects
+    SFX,
+    
+    // Ambient sounds
+    startAmbient,
+    stopAmbient,
+    stopAllAmbient,
+    
+    // Volume control
+    setMasterVolume,
+    setMusicVolume,
+    setSFXVolume,
+    getVolumes,
+    
+    // Mute control
+    toggleMute,
+    setMute,
+    isMuted,
+    
+    // Weather integration
+    updateWeatherAudio
+  };
+
+  console.log('🔊 Phase 4 audio system loaded');
+
+})();
+</script>
+
+<!-- ☕ CAFE SCENE CANVAS -->
+<canvas id="cafe-canvas" width="320" height="200" style="display:block;margin:0 auto;max-width:100%"></canvas>
+<script>
+// Remove loading screen after all scripts load
+window.addEventListener('load', function() {
+  const loadingScreen = document.getElementById('loading-screen');
+  if (loadingScreen) {
+    loadingScreen.classList.add('fade-out');
+    setTimeout(function() {
+      loadingScreen.style.display = 'none';
+    }, 500);
+  }
+  
+  // Phase 4: Initialize audio system on first user interaction
+  document.addEventListener('click', initAudioOnInteraction, { once: true });
+  document.addEventListener('touchstart', initAudioOnInteraction, { once: true });
+  
+  // Phase 4: Keyboard shortcuts setup
+  setupKeyboardShortcuts();
+  
+  // Phase 4: Touch gesture detection
+  setupTouchGestures();
+  
+  // Phase 4: Accessibility announcements
+  announceToScreenReader('Trendy Cafe loaded. Press ? for keyboard shortcuts.');
+});
+
+// Phase 4: Audio initialization helper
+function initAudioOnInteraction() {
+  if (window.audioSystem) {
+    window.audioSystem.init();
+    window.audioSystem.resume();
+    console.log('🔊 Audio initialized on user interaction');
+  }
+}
+
+// Phase 4: Keyboard shortcuts
+function setupKeyboardShortcuts() {
+  document.addEventListener('keydown', function(e) {
+    // Don't capture when typing in inputs
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    switch(e.key) {
+      case ' ': // Space - pause/resume
+        e.preventDefault();
+        toggleGamePause();
+        break;
+      case '+':
+      case '=': // Speed up
+        e.preventDefault();
+        adjustGameSpeed(1);
+        break;
+      case '-':
+      case '_': // Slow down
+        e.preventDefault();
+        adjustGameSpeed(-1);
+        break;
+      case 'm':
+      case 'M': // Mute
+        e.preventDefault();
+        toggleAudioMute();
+        break;
+      case '?': // Help
+        e.preventDefault();
+        showShortcuts();
+        break;
+      case 'Escape': // Close modals
+        e.preventDefault();
+        hideShortcuts();
+        hideContextMenu();
+        break;
+    }
+  });
+}
+
+// Phase 4: Touch gestures
+function setupTouchGestures() {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let initialPinchDistance = 0;
+  
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      initialPinchDistance = getPinchDistance(e.touches);
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2 && initialPinchDistance > 0) {
+      const currentDistance = getPinchDistance(e.touches);
+      const scale = currentDistance / initialPinchDistance;
+      // Could be used for zoom functionality
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchend', function(e) {
+    if (e.changedTouches.length === 1) {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      const deltaY = e.changedTouches[0].clientY - touchStartY;
+      
+      // Detect swipe direction
+      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        handleSwipe(deltaX > 0 ? 'right' : 'left');
+      } else if (Math.abs(deltaY) > 50) {
+        handleSwipe(deltaY > 0 ? 'down' : 'up');
+      }
+    }
+    initialPinchDistance = 0;
+  });
+}
+
+function getPinchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function handleSwipe(direction) {
+  showTouchHint('Swipe ' + direction);
+  // Could trigger tab navigation or other actions
+}
+
+function showTouchHint(text) {
+  const hint = document.getElementById('touch-hint');
+  if (hint) {
+    hint.textContent = text;
+    hint.classList.add('visible');
+    setTimeout(() => hint.classList.remove('visible'), 1500);
+  }
+}
+
+// Phase 4: Audio control functions
+function toggleAudioMute() {
+  if (window.audioSystem) {
+    const muted = window.audioSystem.toggleMute();
+    const btn = document.getElementById('btn-mute');
+    if (btn) {
+      btn.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+      btn.classList.toggle('muted', muted);
+    }
+    announceToScreenReader(muted ? 'Audio muted' : 'Audio unmuted');
+  }
+}
+
+function setAudioVolume(channel, value) {
+  if (!window.audioSystem) return;
+  
+  const vol = parseInt(value) / 100;
+  switch(channel) {
+    case 'master':
+      window.audioSystem.setMasterVolume(vol);
+      break;
+    case 'music':
+      window.audioSystem.setMusicVolume(vol);
+      break;
+    case 'sfx':
+      window.audioSystem.setSFXVolume(vol);
+      break;
+  }
+}
+
+// Phase 4: Game state controls
+let gamePaused = false;
+let gameSpeedMultiplier = 1;
+
+function toggleGamePause() {
+  gamePaused = !gamePaused;
+  // T02: notify scene of pause state so animation freezes cleanly
+  try {
+    if (window.cafeSceneV13) {
+      if (gamePaused) window.cafeSceneV13.still();
+      else window.cafeSceneV13.play();
+    }
+  } catch (e) { /* scene may not be mounted yet */ }
+  notify(gamePaused ? '⏸️ Game Paused' : '▶️ Game Resumed', 1500);
+  announceToScreenReader(gamePaused ? 'Game paused' : 'Game resumed');
+}
+
+function adjustGameSpeed(direction) {
+  if (direction > 0) {
+    gameSpeedMultiplier = Math.min(3, gameSpeedMultiplier * 1.5);
+  } else {
+    gameSpeedMultiplier = Math.max(0.5, gameSpeedMultiplier / 1.5);
+  }
+  notify('Speed: ' + gameSpeedMultiplier.toFixed(1) + 'x', 1000);
+}
+
+// Phase 4: Modal controls
+function showShortcuts() {
+  const modal = document.getElementById('shortcuts-modal');
+  if (modal) modal.classList.add('visible');
+}
+
+function hideShortcuts() {
+  const modal = document.getElementById('shortcuts-modal');
+  if (modal) modal.classList.remove('visible');
+}
+
+function hideContextMenu() {
+  const menu = document.querySelector('.context-menu');
+  if (menu) menu.remove();
+}
+
+// Phase 4: Screen reader announcements
+function announceToScreenReader(message) {
+  const announcer = document.getElementById('sr-announcer');
+  if (announcer) {
+    announcer.textContent = message;
+    setTimeout(() => { announcer.textContent = ''; }, 1000);
+  }
+}
+
+// Phase 4: Context menu for right-click
+ document.addEventListener('contextmenu', function(e) {
+  // Only show custom context menu on game elements
+  if (e.target.closest('#cafe-canvas') || e.target.closest('.card')) {
+    e.preventDefault();
+    showContextMenu(e.clientX, e.clientY, e.target);
+  }
+});
+
+function showContextMenu(x, y, target) {
+  hideContextMenu(); // Remove existing
+  
+  const menu = document.createElement('div');
+  menu.className = 'context-menu';
+  menu.style.left = x + 'px';
+  menu.style.top = y + 'px';
+  
+  const items = [
+    { label: '📊 View Stats', action: () => switchTab('stats') },
+    { label: '🛒 Open Shop', action: () => switchTab('shop') },
+    { label: '🔊 Toggle Audio', action: toggleAudioMute },
+    { label: '❓ Keyboard Help', action: showShortcuts }
+  ];
+  
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'context-menu-item';
+    el.textContent = item.label;
+    el.onclick = () => { item.action(); hideContextMenu(); };
+    menu.appendChild(el);
+  });
+  
+  document.body.appendChild(menu);
+  
+  // Close on click outside
+  setTimeout(() => {
+    document.addEventListener('click', function closeMenu(e) {
+      if (!menu.contains(e.target)) {
+        hideContextMenu();
+        document.removeEventListener('click', closeMenu);
+      }
+    });
+  }, 10);
+}
+
+// Phase 4: Tab switching helper (if not already defined)
+function switchTab(tabName) {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('[id^="panel-"]');
+  
+  tabs.forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.tab === tabName);
+  });
+  
+  panels.forEach(panel => {
+    panel.style.display = panel.id === 'panel-' + tabName ? 'block' : 'none';
+  });
+}
+</script>
+
+<!-- T03: GSAP CDN removed (no longer used) -->
+
+<div id="tabs">
+  <button class="tab active" data-tab="orders">📋 Orders</button>
+  <button class="tab" data-tab="menu">🍽️Menu</button>
+  <button class="tab" data-tab="stats">📊Stats</button>
+  <button class="tab" data-tab="staff">👥Staff</button>
+  <button class="tab" data-tab="equip">🔧Equip</button>
+  <button class="tab" data-tab="shop">🛒Shop</button>
+  <button class="tab" data-tab="expand">🏪Expand</button>
+  <button class="tab" data-tab="trends">🌟Trends</button>
+  <button class="tab" data-tab="events">📅Events</button>
+  <button class="tab" data-tab="achievements">🏆Achievements</button>
+</div>
+
+<div id="content">
+  <div id="panel-orders"></div>
+  <div id="panel-menu" style="display:none"></div>
+  <div id="panel-stats" style="display:none"></div>
+  <div id="panel-staff" style="display:none"></div>
+  <div id="panel-equip" style="display:none"></div>
+  <div id="panel-shop" style="display:none"></div>
+  <div id="panel-expand" style="display:none"></div>
+  <div id="panel-trends" style="display:none"></div>
+  <div id="panel-events" style="display:none"></div>
+  <div id="panel-achievements" style="display:none"></div>
+</div>
+
+<script>
+// ============ GAME CONFIGURATION ============
+const CONFIG = {
+  xpPerLevel: [0, 100, 250, 500, 900, 1500, 2400, 3600, 5200, 7200, 10000, 13500, 18000, 24000, 32000, 42000, 55000, 72000, 95000, 125000, 165000, 220000, 290000, 380000, 500000, 660000, 880000, 1200000, 1600000, 2100000, 2800000, 3700000, 4900000, 6500000, 8700000, 11500000, 15000000, 20000000, 26000000, 35000000, 46000000, 60000000, 78000000, 100000000, 130000000, 170000000, 220000000, 290000000, 380000000, 500000000],
+  maxStaff: 15,
+  maxOrders: 8,
+  orderInterval: [5000, 4500, 4000, 3500, 3000, 2500, 2200, 2000, 1800, 1600, 1400, 1200, 1000, 900, 800, 700, 600, 500, 400, 300],
+  moodDecayRate: [2, 1.8, 1.5, 1.2, 1.0, 0.8, 0.6, 0.5, 0.4, 0.3],
+  baseServeTime: 8000,
+  repThresholds: [0, 10, 30, 60, 100, 150, 220],
+  maxRep: 300,
+  // === DIFFICULTY SETTINGS ===
+  profitMultiplier: 0.8,       // Revenue 80% (tăng margin, chỗ nào lãi)
+  ingredientInflation: 1.2,     // Cost nguyên liệu tăng 20% (giảm inflation)
+  staffSalaryInterval: 45000,   // Lương nhân viên mỗi 45s game (giảm tần suất)
+  fixedChargesInterval: 90000,  // Fixed charges mỗi 90s game (ít hơn)
+  bankruptcyWarningTime: 15000, // Cảnh báo: âm coins 15s
+  bankruptcyTime: 45000,        // Bankruptcy: âm coins 45s (có thời gian xoay)
+  bankruptcyThreshold: 0,       // Threshold for bankruptcy check
+  fixedCharges: {
+    rent: 80,                    // Thuê mặt bằng/cycle (giảm từ 200)
+    electricity: 40,             // Điện/cycle (giảm từ 100)
+    water: 20,                   // Nước/cycle (giảm từ 40)
+    internet: 15,                // WiFi/cycle (giảm từ 30)
+    insurance: 25,               // Bảo hiểm/cycle (giảm từ 80)
+    maintenance: 30              // Bảo trì/cycle (giảm từ 60)
+  },
+  // === DIFFICULTY SCALING ===
+  difficultyPhases: [
+    { startDay: 1,  profitMult: 0.9, inflation: 1.2, staffSalaryMult: 1.0, orderMult: 1.0, warning: '📊 Giai đoạn EASY — Quán mới mở, lợi nhuận dễ!' },
+    { startDay: 16, profitMult: 0.7, inflation: 1.4, staffSalaryMult: 1.1, orderMult: 0.9, warning: '⚠️ Giai đoạn NORMAL — Chi phí tăng, lợi nhuận khó hơn!' },
+    { startDay: 41, profitMult: 0.5, inflation: 1.7, staffSalaryMult: 1.25, orderMult: 0.8, warning: '🔥 Giai đoạn HARD — Áp lực lớn! Cần tối ưu nhân sự!' },
+    { startDay: 76, profitMult: 0.3, inflation: 2.0, staffSalaryMult: 1.5, orderMult: 0.7, warning: '💀 Giai đoạn EXTREME — Chỉ quán top mới vượt qua!' }
+  ]
+};
+
+// === DIFFICULTY SCALING (dynamic per phase) ===
+function getDifficultyPhase(day) {
+  let phase = CONFIG.difficultyPhases[0];
+  for (let i = CONFIG.difficultyPhases.length - 1; i >= 0; i--) {
+    if (day >= CONFIG.difficultyPhases[i].startDay) {
+      phase = CONFIG.difficultyPhases[i];
+      break;
+    }
+  }
+  return phase;
+}
+
+let currentDifficultyPhase = null;
+let previousDifficultyPhase = null;
+let difficultyWarningShown = 0;
+
+// ============ VENUE TYPES (EXPAND SYSTEM) ============
+const VENUE_TYPES = [
+  {id:'street',name:'Quán Ven Đường',icon:'🏪',cost:0,maxOrders:8,bonusRent:0,bonusRevenue:1.0,desc:'Quán nhỏ ven đường'},
+  {id:'mall',name:'Quán Trong Mall',icon:'🏬',cost:3000,maxOrders:14,bonusRent:140,bonusRevenue:1.15,desc:'Mall cao cấp, khách vip hơn'},
+  {id:'garden',name:'Quán Sân Vườn',icon:'🌳',cost:10000,maxOrders:20,bonusRent:290,bonusRevenue:1.25,desc:'Không gian xanh mát, khách ở xa'},
+  {id:'park',name:'Công Viên Cafe',icon:'🏞️',cost:30000,maxOrders:28,bonusRent:540,bonusRevenue:1.4,desc:'Quán ngoài trời rộng lớn, du lịch'}
+];
+
+// ============ MENU ITEMS ============
+const MENU = [
+  {id:'coffee',name:'Black Coffee',icon:'☕',price:[15,20],cost:7,rarity:1},
+  {id:'milk_coffee',name:'Milk Coffee',icon:'🥛',price:[20,28],cost:11,rarity:1},
+  {id:'espresso',name:'Espresso',icon:'☕',price:[25,35],cost:14,rarity:1},
+  {id:'latte',name:'Caramel Latte',icon:'🥤',price:[30,42],cost:17,rarity:2},
+  {id:'matcha',name:'Matcha Tea',icon:'🍵',price:[35,45],cost:21,rarity:2},
+  {id:'bubble_tea',name:'Bubble Tea',icon:'🧋',price:[38,55],cost:25,rarity:3},
+  {id:'smoothie',name:'Berry Smoothie',icon:'🫐',price:[40,50],cost:21,rarity:2},
+  {id:'mocha',name:'Mocha Frappe',icon:'🍫',price:[45,60],cost:28,rarity:3},
+  {id:'cheesecake',name:'Cheesecake',icon:'🍰',price:[30,40],cost:17,rarity:3},
+  {id:'croissant',name:'Butter Croissant',icon:'🥐',price:[25,35],cost:14,rarity:2},
+  {id:'waffle',name:'Strawberry Waffle',icon:'🧇',price:[40,55],cost:25,rarity:3},
+  {id:'tiramisu',name:'Tiramisu',icon:'🍮',price:[50,65],cost:31,rarity:4},
+  {id:'special',name:'Chef Special',icon:'✨',price:[60,80],cost:35,rarity:5}
+];
+
+// ============ STAFF ============
+const STAFF = [
+  {id:'intern',name:'🧑‍🎓 Intern',cost:100,sk:[0.3,0.5],salary:8,desc:'Basic helper'},
+  {id:'barista',name:'☕ Barista',cost:300,sk:[0.5,0.7],salary:18,desc:'Skilled coffee maker',buff:'speed',buffVal:0.10,buffDesc:'+10% serve speed'},
+  {id:'chef',name:'👨‍🍳 Chef',cost:500,sk:[0.7,0.85],salary:28,desc:'Expert cook'},
+  {id:'senior',name:'🧑‍💼 Senior',cost:800,sk:[0.85,0.95],salary:45,desc:'Top performer',buff:'tips',buffVal:0.05,buffDesc:'+5% tips all staff'},
+  {id:'master',name:'👨‍🏫 Master',cost:1500,sk:[0.95,1.1],salary:65,desc:'Legendary skill',buff:'highroll',buffVal:0.15,buffDesc:'+15% profit orders >50₫'},
+  {id:'manager',name:'🎩 Manager',cost:2000,sk:[1.0,1.2],salary:85,desc:'Business wizard',buff:'all_speed',buffVal:0.10,buffDesc:'+10% speed all staff'},
+  {id:'legend',name:'🏆 Legend Chef',cost:3000,sk:[1.1,1.3],salary:120,desc:'Tối thượng! Unlock menu cao cấp',buff:'reputation',buffVal:5,buffDesc:'+5 rep/ngày, unlock menu special'},
+  {id:'epic_coach',name:'🌟 Epic Coach',cost:5000,sk:[1.2,1.4],salary:180,desc:'Master of masters',buff:'coop',buffVal:0.50,buffDesc:'Co-op serve -50% serve time'}
+];
+
+// ============ EQUIPMENT ============
+const EQUIPMENT = [
+  {id:'espresso_mach',name:'Espresso Machine',icon:'☕',cost:200,maxLv:3,desc:'+5% revenue/lv',revenueBonus:0.05},
+  {id:'seating',name:'Cozy Seating',icon:'🪑',cost:300,maxLv:3,desc:'+1 max order/lv',orderBonus:1},
+  {id:'decoration',name:'Wall Decoration',icon:'🎨',cost:400,maxLv:3,desc:'+5 rep/lv',repBonus:5},
+  {id:'speaker',name:'Bluetooth Speaker',icon:'🎵',cost:250,maxLv:2,desc:'+3% customer mood',moodBonus:0.03},
+  {id:'fridge',name:'Premium Fridge',icon:'🧊',cost:600,maxLv:2,desc:'+10% order speed',speedBonus:0.10},
+  {id:'wifi',name:'WiFi Hotspot',icon:'📶',cost:150,maxLv:2,desc:'+2 rep/lv',repBonus2:2},
+  {id:'bakery',name:'Bakery Corner',icon:'🏪',cost:800,maxLv:2,desc:'+unlocks croissant/waffle',newMenu:2},
+  {id:'bar_counter',name:'Bar Counter',icon:'🍸',cost:1200,maxLv:2,desc:'+unlocks mocha/tiramisu',newMenu2:2},
+  {id:'auto_espresso',name:'Auto Espresso Bot',icon:'🤖',cost:2000,maxLv:3,desc:'+10% auto-serve speed/lv',autoServeBonus:0.10},
+  {id:'cooling_sys',name:'Cooling System',icon:'❄️',cost:1500,maxLv:2,desc:'+15% mood recovery/lv',moodRecoverBonus:0.15},
+  {id:'premium_store',name:'Premium Storage',icon:'📦',cost:3000,maxLv:3,desc:'-10% ingredient cost/lv',costReduction:0.10},
+  {id:'outdoor_tent',name:'Outdoor Tent',icon:'⛺',cost:2000,maxLv:2,desc:'+5 max orders/lv',orderBonus:5},
+  {id:'chandelier',name:'Crystal Chandelier',icon:'💎',cost:5000,maxLv:2,desc:'+10 rep/lv, +5% revenue/lv',repBonus:10,revenueBonus:0.05},
+  {id:'smart_pos',name:'Smart POS System',icon:'📲',cost:8000,maxLv:3,desc:'+20% tip rate/lv',tipBonus:0.20}
+];
+
+// ============ TREND DECORATIONS ============
+const TRENDS = [
+  // === COMMON (Lv1+) ===
+  {id:'t_doge',name:'Golden Doge',icon:'🐕',r:'common',cost:300,desc:'+5% revenue'},
+  {id:'t_cat',name:'Stray Cat',icon:'🐱',r:'common',cost:200,desc:'+3% revenue'},
+  {id:'t_plant',name:'Succulent Plant',icon:'🌱',r:'common',cost:150,desc:'+2 rep'},
+  {id:'t_neongirl',name:'Neon Girly Sign',icon:'💜',r:'common',cost:400,desc:'+6% revenue'},
+  {id:'t_fairy',name:'Fairy Light String',icon:'✨',r:'common',cost:500,desc:'+5% ambiance'},
+  {id:'t_miniplant',name:'Mini Plant Set',icon:'🪴',r:'common',cost:250,desc:'+3 rep'},
+  // === RARE (Lv20+) ===
+  {id:'t_girl',name:'Girly Corner',icon:'💖',r:'rare',cost:1000,desc:'+10% revenue'},
+  {id:'t_art',name:'Art Gallery',icon:'🖼️',r:'rare',cost:1500,desc:'+8 rep'},
+  {id:'t_neon',name:'Neon Sign',icon:'🪧',r:'rare',cost:2500,desc:'+12% revenue'},
+  {id:'t_book',name:'Book Corner',icon:'📚',r:'rare',cost:5000,desc:'+10% revenue +10 rep'},
+  {id:'t_mirror',name:'Mirror Room',icon:'🪞',r:'rare',cost:3000,desc:'+8% revenue, khách selfie'},
+  {id:'t_aesthetic',name:'Aesop Aesthetic Corner',icon:'🤍',r:'rare',cost:4000,desc:'+12% revenue, high-end'},
+  {id:'t_minimalist',name:'Minimalist Corner',icon:'🤍',r:'rare',cost:3500,desc:'+10% revenue, clean vibe'},
+  {id:'t_boho',name:'Bohemian Corner',icon:'🪷',r:'rare',cost:4000,desc:'+8% rep, artistic'},
+  {id:'t_kencoffe',name:'Egg Coffee Station',icon:'🥚',r:'rare',cost:5000,desc:'+10% revenue, viral VN'},
+  {id:'t_saltcoffee',name:'Salt Coffee Set',icon:'🧂',r:'rare',cost:4500,desc:'+8% revenue, trending'},
+  {id:'t_duriant',name:'Durian Coffee Station',icon:'🍈',r:'rare',cost:6000,desc:'+15% revenue, viral VN'},
+  {id:'t_kpop',name:'K-Pop Cafe Corner',icon:'🎤',r:'rare',cost:7000,desc:'+15% young customers'},
+  // === EPIC (Lv40+) ===
+  {id:'t_piano',name:'Piano Corner',icon:'🎹',r:'epic',cost:3000,desc:'+15% revenue'},
+  {id:'t_sky',name:'Sky Lounge',icon:'🌃',r:'epic',cost:5000,desc:'+20% revenue'},
+  {id:'t_rooftop',name:'Rooftop Bar',icon:'🌆',r:'epic',cost:8000,desc:'+25% revenue'},
+  {id:'t_artwall',name:'Coffee Art Wall',icon:'🎨',r:'epic',cost:12000,desc:'+20% revenue +12 rep'},
+  {id:'t_privroom',name:'Private Room',icon:'🚪',r:'epic',cost:15000,desc:'+18% revenue +8 rep'},
+  {id:'t_petzone',name:'Pet Café Zone',icon:'🐾',r:'epic',cost:10000,desc:'+15% revenue +15 rep'},
+  {id:'t_gaming',name:'Gaming Corner',icon:'🎮',r:'epic',cost:12000,desc:'+22% revenue'},
+  {id:'t_japanese',name:'Japanese Zen Corner',icon:'🎎',r:'epic',cost:8000,desc:'+10% rep, zen vibe'},
+  {id:'t_industrial',name:'Industrial Corner',icon:'🔧',r:'epic',cost:6000,desc:'+8% revenue, edgy'},
+  {id:'t_karaoke',name:'Karaoke Room',icon:'🎤',r:'epic',cost:10000,desc:'+15% evening customers'},
+  {id:'t_boardgame',name:'Board Game Corner',icon:'🎲',r:'epic',cost:7000,desc:'+12% young customers'},
+  {id:'t_cowork',name:'Co-Working Corner',icon:'💻',r:'epic',cost:6000,desc:'+8% remote workers'},
+  {id:'t_date',name:'Date Night Corner',icon:'💑',r:'epic',cost:8000,desc:'+10% couples'},
+  {id:'t_yoga',name:'Yoga Corner',icon:'🧘',r:'epic',cost:5000,desc:'+8% health customers'},
+  {id:'t_anime',name:'Anime Manga Corner',icon:'🎌',r:'epic',cost:9000,desc:'+12% young customers'},
+  {id:'t_lofig',name:'Lo-Fi Study Corner',icon:'🎧',r:'epic',cost:6000,desc:'+10% study customers'},
+  {id:'t_genshin',name:'Genshin Impact Corner',icon:'🌟',r:'epic',cost:11000,desc:'+12% young customers'},
+  {id:'t_mlbb',name:'Mobile Legends Corner',icon:'⚔️',r:'epic',cost:9000,desc:'+10% VN young customers'},
+  {id:'t_instawall',name:'Instagram Photo Wall',icon:'📸',r:'epic',cost:7500,desc:'+10% customers, photo ops'},
+  {id:'t_tiktok',name:'TikTok Dance Floor',icon:'🕺',r:'epic',cost:10000,desc:'+15% young customers, viral'},
+  {id:'t_duriancoffee',name:'Durian Latte Bar',icon:'🍈',r:'epic',cost:8000,desc:'+12% revenue, VN specialty'},
+  {id:'t_coconutcoffee',name:'Coconut Coffee Bar',icon:'🥥',r:'epic',cost:7000,desc:'+8% revenue, healthy trend'},
+  {id:'t_yuzucoffee',name:'Yuzu Coffee Station',icon:'🍋',r:'epic',cost:9000,desc:'+12% revenue, premium'},
+  {id:'t_rose',name:'Rose Latte Bar',icon:'🌹',r:'epic',cost:8000,desc:'+10% revenue, Instagrammable'},
+  {id:'t_avocado',name:'Avocado Toast Station',icon:'🥑',r:'epic',cost:6000,desc:'+10% revenue, healthy trend'},
+  // === LEGEND (Lv70+) ===
+  {id:'t_chef',name:'Chef Statue',icon:'🗿',r:'legend',cost:10000,desc:'+30% revenue'},
+  {id:'t_livemusic',name:'Live Music Stage',icon:'🎸',r:'legend',cost:25000,desc:'+35% revenue +10 rep'},
+  {id:'t_aromatherapy',name:'Aromatherapy Bar',icon:'🌿',r:'legend',cost:30000,desc:'+40% revenue +12 rep'},
+  {id:'t_rooftopgarden',name:'Rooftop Garden',icon:'🌺',r:'legend',cost:50000,desc:'+50% revenue +15 rep'},
+  {id:'t_smartorder',name:'Smart Order System',icon:'📱',r:'legend',cost:75000,desc:'+45% revenue +20 rep'},
+  {id:'t_secretmenu',name:'Secret Menu',icon:'✨',r:'legend',cost:100000,desc:'+60% revenue +25 rep'},
+  {id:'t_goldespresso',name:'Gold Espresso Machine',icon:'☕',r:'legend',cost:50000,desc:'+50% revenue +20 rep'},
+  {id:'t_diamondseating',name:'Diamond Seating',icon:'💎',r:'legend',cost:80000,desc:'+40% ambiance +25 rep'},
+  {id:'t_privatevip',name:'Private VIP Room',icon:'🚪',r:'legend',cost:100000,desc:'+35% revenue, VIP only'},
+  {id:'t_michelin',name:'Michelin Kitchen',icon:'🍳',r:'legend',cost:200000,desc:'+50% menu items +30 rep'},
+  // === SPORTS (Lv60+ / Event-Only) ===
+  {id:'t_inter',name:'Inter Milan Jersey',icon:'🔵',r:'legend',cost:15000,desc:'+15% fan Inter +10% tips'},
+  {id:'t_real',name:'Real Madrid Jersey',icon:'⚪',r:'legend',cost:15000,desc:'+12% fan Real +8% tips'},
+  {id:'t_barca',name:'Barcelona Jersey',icon:'🔴',r:'legend',cost:15000,desc:'+10% fan Barca +8% tips'},
+  {id:'t_psg',name:'PSG Jersey',icon:'🔵',r:'legend',cost:15000,desc:'+12% fan PSG +10% tips'},
+  {id:'t_vnm',name:'Vietnam National Team',icon:'🟡',r:'legend',cost:10000,desc:'+25% VN customers'},
+  {id:'t_ucl',name:'UCL Trophy Display',icon:'🏆',r:'legend',cost:30000,desc:'+20% all customers'},
+  {id:'t_worldcup',name:'World Cup 2026',icon:'⚽',r:'legend',cost:40000,desc:'+20% all customers +15 rep'},
+  {id:'t_taylor',name:'Taylor Swift Corner',icon:'🎵',r:'legend',cost:20000,desc:'+12% young female customers'},
+  {id:'t_netflix',name:'Netflix Series Corner',icon:'📺',r:'legend',cost:15000,desc:'+8% ambiance'},
+  // === MYTHIC (Lv90+) ===
+  {id:'t_helipad',name:'Private Helipad',icon:'🚁',r:'mythic',cost:500000,desc:'+100% revenue, world-class'},
+  {id:'t_infinity',name:'Rooftop Infinity Pool',icon:'🏊',r:'mythic',cost:150000,desc:'+60% revenue, tourist hotspot'},
+  {id:'t_smarthome',name:'Smart Home System',icon:'🏠',r:'mythic',cost:40000,desc:'+20% efficiency -10% costs'},
+  {id:'t_jazz',name:'Jazz Corner',icon:'🎷',r:'mythic',cost:25000,desc:'+12% ambiance, upscale'},
+  {id:'t_dj',name:'DJ Booth',icon:'🎧',r:'mythic',cost:20000,desc:'+12% nightlife customers'},
+];
+
+// ============ LEVEL REWARDS ============
+// ============ LEVEL REWARDS V8 ============
+const LEVEL_REWARDS_V8 = {
+  2: {coins:200,desc:'Unlock latte & matcha',rewardItems:['latte','matcha']},
+  3: {coins:400,desc:'Unlock equipment shop',rewardItems:['seating','decoration']},
+  4: {coins:600,desc:'Unlock bakery corner',rewardItems:['bakery']},
+  5: {coins:1000,desc:'Unlock bar counter & master',rewardItems:['bar_counter','master']},
+  6: {coins:2000,desc:'🎉 Grand Opening!',rewardItems:['special']},
+  10: {coins:3000,desc:'Croissant+waffle',rewardItems:['croissant','waffle']},
+  15: {coins:5000,desc:'Espresso Lv3 + Fridge Lv2',rewardItems:['espresso_mach_3','fridge_2']},
+  20: {coins:8000,desc:'🔓 Rare items unlock',rewardItems:['t_girl','t_mirror','t_aesthetic','t_minimalist','t_kencoffe','t_saltcoffee','t_neongirl','t_fairy']},
+  30: {coins:15000,desc:'Sky Lounge',rewardItems:['t_sky']},
+  40: {coins:25000,desc:'🔓 Epic items unlock',rewardItems:['t_piano','t_japanese','t_jazz','t_boho','t_industrial','t_karaoke','t_boardgame','t_cowork','t_date','t_yoga','t_anime','t_lofig','t_genshin','t_mlbb','t_instawall','t_tiktok','t_duriancoffee','t_coconutcoffee','t_yuzucoffee','t_rose','t_avocado']},
+  50: {coins:50000,desc:'Chef Statue',rewardItems:['t_chef']},
+  60: {coins:100000,desc:'🔓 Sports items unlock',rewardItems:['t_inter','t_real','t_barca','t_psg','t_vnm','t_ucl','t_worldcup','t_taylor','t_netflix']},
+  65: {coins:120000,desc:'🔓 Seasonal menu system active',rewardItems:[]},
+  70: {coins:150000,desc:'🔓 Legendary items',rewardItems:['t_livemusic','t_aromatherapy','t_goldespresso']},
+  75: {coins:200000,desc:'Auto Espresso + Cooling + Premium Storage',rewardItems:['auto_espresso','cooling_sys','premium_store']},
+  80: {coins:250000,desc:'🔓 Epic seasonal menu items',rewardItems:['t_rooftop','t_rooftopgarden']},
+  85: {coins:300000,desc:'Smart Order + Secret Menu',rewardItems:['t_smartorder','t_secretmenu']},
+  90: {coins:500000,desc:'🔓 Mythic items',rewardItems:['t_helipad','t_infinity','t_smarthome','t_diamondseating','t_privatevip','t_michelin','t_worldcup']},
+  100: {coins:1000000,desc:'👑☕ LEGENDARY CAFE OWNER! All items maxed!',rewardItems:['all_equipment','all_trends']}
+};
+
+// Keep LEVEL_REWARDS for backward compat (alias)
+const LEVEL_REWARDS = LEVEL_REWARDS_V8;
+
+// ============ SPORTS EVENTS SYSTEM ============
+const SPORTS_EVENTS = [
+  {id:'inter_scudetto',name:'Inter Milan Scudetto!',team:'inter',icon:'🏆',duration:30,desc:'Inter vô địch Serie A!',fanRate:0.15,tipBonus:0.10},
+  {id:'ucl_final',name:'Champions League Final!',team:'all',icon:'🏆',duration:20,desc:'UCL Final — fan tăng 20%!',fanRate:0.20,tipBonus:0.15},
+  {id:'worldcup_2026',name:'World Cup 2026!',team:'all',icon:'⚽',duration:45,desc:'World Cup — khách tăng 25%!',fanRate:0.25,tipBonus:0.20},
+  {id:'aff_cup_2026',name:'AFF Cup 2026!',team:'vnm',icon:'🏆',duration:30,desc:'AFF Cup — VN khách +25%!',fanRate:0.25,tipBonus:0.20},
+  {id:'messigoat',name:'Messi G.O.A.T.!',team:'argentina',icon:'🐐',duration:60,desc:'Messi G.O.A.T. — khách +20%!',fanRate:0.20,tipBonus:0.25},
+  {id:'ronaldogoat',name:'Ronaldo G.O.A.T.!',team:'real',icon:'🐐',duration:60,desc:'Ronaldo G.O.A.T. — khách +18%!',fanRate:0.18,tipBonus:0.20},
+  {id:'neymar_return',name:'Neymar Returns!',team:'psg',icon:'⭐',duration:30,desc:'Neymar trở lại — khách +15%!',fanRate:0.15,tipBonus:0.12},
+  {id:'euro_2028',name:'Euro 2028!',team:'europe',icon:'🏆',duration:35,desc:'Euro 2028 — khách châu Âu!',fanRate:0.18,tipBonus:0.15}
+];
+let currentSportsEvent = null;
+let sportsEventTimer = 0;
+
+function triggerRandomSportsEvent() {
+  if (currentSportsEvent) return;
+  if (Math.random() < 0.02) {
+    const event = SPORTS_EVENTS[Math.floor(Math.random() * SPORTS_EVENTS.length)];
+    currentSportsEvent = {...event, daysLeft: event.duration};
+    sportsEventTimer = event.duration;
+    notify(`⚽ ${event.desc}`, 5000);
+  }
+}
+
+function tickSportsEvent() {
+  if (!currentSportsEvent) return;
+  currentSportsEvent.daysLeft--;
+  if (currentSportsEvent.daysLeft <= 0) {
+    notify(`📅 ${currentSportsEvent.name} kết thúc!`, 3000);
+    currentSportsEvent = null;
+    sportsEventTimer = 0;
+  }
+}
+
+function getFanCustomerModifier() {
+  return currentSportsEvent ? 1.0 + currentSportsEvent.fanRate : 1.0;
+}
+function getFanTipBonus() {
+  return currentSportsEvent ? currentSportsEvent.tipBonus : 0;
+}
+
+// ============ SEASONAL MENU ROTATION ============
+const SEASONAL_MENUS = {
+  spring: {name:'Xuân',emoji:'🌸',shift:{latte:1.3,matcha:1.2,smoothie:1.5,cheesecake:1.2},desc:'Xuân về — trà & đồ nhẹ hot!'},
+  summer: {name:'Hè',emoji:'☀️',shift:{iced:1.8,bubble_tea:1.4,smoothie:1.6,mocha:1.3},desc:'Hè nắng — đồ lạnh cháy hàng!'},
+  autumn: {name:'Thu',emoji:'🍂',shift:{hot:1.5,espresso:1.4,tiramisu:1.3,black_coffee:1.3},desc:'Thu về — cà phê nóng & bánh hot!'},
+  winter: {name:'Đông',emoji:'❄️',shift:{hot:1.8,caramel_latte:1.6,cheesecake:1.4,croissant:1.3},desc:'Đông lạnh — đồ nóng & bánh hot!'}
+};
+let currentSeason = 'spring';
+function getCurrentSeason(day) {
+  const c = day % 360;
+  if (c < 90) return 'spring';
+  if (c < 180) return 'summer';
+  if (c < 270) return 'autumn';
+  return 'winter';
+}
+function getSeasonalDemand(menuId) {
+  return SEASONAL_MENUS[currentSeason]?.shift[menuId] || 1.0;
+}
+function getSeasonEmoji() { return SEASONAL_MENUS[currentSeason]?.emoji || '🌸'; }
+function getSeasonName() { return SEASONAL_MENUS[currentSeason]?.name || 'Xuân'; }
+function getSeasonDescription() { return SEASONAL_MENUS[currentSeason]?.desc || ''; }
+
+// ============ FAN CUSTOMERS SYSTEM ============
+const FAN_CUSTOMERS = {
+  coffee_fan:{icon:'☕',tipMult:1.15,revenueMult:1.05},
+  healthy_fan:{icon:'🥗',tipMult:1.1,revenueMult:1.0},
+  art_fan:{icon:'🎨',tipMult:1.05,revenueMult:1.0},
+  music_fan:{icon:'🎶',tipMult:1.08,revenueMult:1.0},
+  inter_fan:{icon:'🔵',tipMult:1.1,revenueMult:1.05},
+  real_fan:{icon:'⚪',tipMult:1.08,revenueMult:1.05},
+  barca_fan:{icon:'🔴',tipMult:1.08,revenueMult:1.05},
+  psg_fan:{icon:'🔵',tipMult:1.1,revenueMult:1.05},
+  vnm_fan:{icon:'🟡',tipMult:1.15,revenueMult:1.0},
+  ucl_fan:{icon:'🏆',tipMult:1.12,revenueMult:1.05},
+  taylor_fan:{icon:'🎵',tipMult:1.1,revenueMult:1.0},
+  netflix_fan:{icon:'📺',tipMult:1.05,revenueMult:1.0},
+  kpop_fan:{icon:'🎤',tipMult:1.08,revenueMult:1.0},
+  anime_fan:{icon:'🎌',tipMult:1.05,revenueMult:1.0},
+  genshin_fan:{icon:'🌟',tipMult:1.05,revenueMult:1.0},
+  mlbb_fan:{icon:'⚔️',tipMult:1.08,revenueMult:1.0}
+};
+function getAvailableFanTypes() {
+  const types = ['coffee_fan','healthy_fan','art_fan','music_fan'];
+  if (currentSportsEvent) types.push('inter_fan','real_fan','barca_fan','psg_fan','vnm_fan','ucl_fan');
+  if (G.trendItems.find(t=>t.id==='t_taylor')) types.push('taylor_fan');
+  if (G.trendItems.find(t=>t.id==='t_netflix')) types.push('netflix_fan');
+  if (G.trendItems.find(t=>t.id==='t_kpop')) types.push('kpop_fan');
+  if (G.trendItems.find(t=>t.id==='t_anime')) types.push('anime_fan');
+  if (G.trendItems.find(t=>t.id==='t_genshin')) types.push('genshin_fan');
+  if (G.trendItems.find(t=>t.id==='t_mlbb')) types.push('mlbb_fan');
+  return types;
+}
+
+// ============ COMBO SYSTEM ============
+let comboCount = 0;
+let comboLastServeTime = 0;
+const COMBO_WINDOW = 30000; // 30 seconds
+const COMBO_THRESHOLD = 3;  // 3+ orders in window
+const COMBO_BONUS = 0.15;   // +15% revenue bonus
+
+function trackCombo(serveTime) {
+  const now = serveTime || Date.now();
+  
+  if (comboLastServeTime > 0 && (now - comboLastServeTime) <= COMBO_WINDOW) {
+    comboCount++;
+  } else {
+    comboCount = 1;
+  }
+  comboLastServeTime = now;
+  
+  if (comboCount >= COMBO_THRESHOLD) {
+    const bonus = Math.floor((G.totalRevenue / Math.max(1, G.totalServed)) * COMBO_BONUS * comboCount);
+    G.coins += bonus;
+    notify(`🔥 COMBO x${comboCount}! +${bonus}₫ bonus!`, 3000);
+    AudioEngine.levelUp();
+    comboCount = 0;
+  }
+}
+
+// ============ RUSH HOUR SYSTEM ============
+let rushHourActive = false;
+let rushHourEndTime = 0;
+const RUSH_HOUR_DURATION = 60000; // 60 seconds
+const RUSH_HOUR_COIN_MULT = 1.5; // 1.5x coins during rush
+
+function startRushHour() {
+  if (rushHourActive) return;
+  rushHourActive = true;
+  rushHourEndTime = Date.now() + RUSH_HOUR_DURATION;
+  notify(`🌊 RUSH HOUR! 2x orders, 1.5x coins for 60s!`, 4000);
+  AudioEngine.levelUp();
+}
+
+function isRushHour() {
+  return rushHourActive && Date.now() < rushHourEndTime;
+}
+
+function triggerRandomRushHour() {
+  if (rushHourActive && Date.now() < rushHourEndTime) return;
+  if (rushHourActive && Date.now() >= rushHourEndTime) {
+    rushHourActive = false;
+  }
+  if (Math.random() < 0.005) { // 0.5% chance per auto-serve tick
+    startRushHour();
+  }
+}
+
+function getRushMultiplier() {
+  return isRushHour() ? RUSH_HOUR_COIN_MULT : 1.0;
+}
+
+// ============ GAME STATE ============
+var G = {
+  coins: 2000,
+  lv: 1,
+  xp: 0,
+  rep: 50,
+  repStars: 0,
+  tab: 'orders',
+  staff: [],
+  items: {},
+  equipment: {espresso_mach:0,seating:0,decoration:0,speaker:0,fridge:0,wifi:0,bakery:0,bar_counter:0,auto_espresso:0,cooling_sys:0,premium_store:0,outdoor_tent:0,chandelier:0,smart_pos:0},
+  orders: [],
+  totalServed: 0,
+  totalRevenue: 0,
+  totalTips: 0,
+  totalExpenses: 0,
+  ordersToday: 0,
+  bestDay: 0,
+  lastOrderTime: Date.now(),
+  trendItems: [],
+  unlockedMenu: ['coffee','milk_coffee','espresso'],
+  saveVersion: 7,
+  venueLevel: 0,  // 0=street, 1=mall, 2=garden, 3=park
+  // === FINANCIAL MANAGEMENT ===
+  bankruptcyWatchdog: null, // timeout ID
+  bankruptcyStartTime: null,
+  lastSalaryPaid: 0,
+  lastChargesPaid: 0,
+  isBankrupt: false,
+  lastProfitCheck: Date.now(),
+  dailyProfit: 0,
+  monthlyProfit: 0,
+  lastDayChange: Date.now(),
+  sportsEvent: null,  // V8: current active sports event
+  // === STAFF BUFF TRACKING ===
+  staffBuffs: { all_speed:0, tips:0, highroll:0, reputation:0, coop:0 },
+  // === DIFFICULTY TRACKING ===
+  difficultyWarningShown: [false,false,false,false],
+  // === STAFF EVENTS LOG ===
+  staffEvents: []
+};
+
+// ============ AUDIO ENGINE ============
+const AudioEngine = {
+  ctx: null,
+  init: function() {
+    try {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {}
+  },
+  play: function(freq, dur, type='sine') {
+    if (!this.ctx) this.init();
+    if (!this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + dur);
+    } catch(e) {}
+  },
+  coin: function() { this.play(880, 0.15); setTimeout(()=>this.play(1100, 0.1), 80); },
+  serve: function() { this.play(660, 0.1); setTimeout(()=>this.play(880, 0.1), 60); setTimeout(()=>this.play(1100, 0.15), 120); },
+  buy: function() { this.play(440, 0.2); setTimeout(()=>this.play(660, 0.15), 100); },
+  levelUp: function() { 
+    [523,659,784,1047].forEach((f,i) => setTimeout(()=>this.play(f,0.2,'square'), i*100)); 
+  },
+  error: function() { this.play(220, 0.3, 'sawtooth'); },
+  click: function() { this.play(500, 0.05); },
+  orderNew: function() { this.play(700, 0.1); setTimeout(()=>this.play(900, 0.1), 80); }
+};
+
+// ============ UTILITY FUNCTIONS ============
+function rand(min,max) { return Math.floor(Math.random()*(max-min+1))+min; }
+function clamp(v,min,max) { return Math.max(min,Math.min(max,v)); }
+function pick(arr) { return arr[rand(0,arr.length-1)]; }
+
+function notify(msg, duration=2000) {
+  const area = document.getElementById('notif-area');
+  const el = document.createElement('div');
+  el.className = 'notif-item animate';
+  el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); }, duration);
+}
+
+function floatText(x, y, text, color='#FFD700') {
+  const el = document.createElement('div');
+  el.className = 'float-text';
+  el.textContent = text;
+  el.style.left = x+'px';
+  el.style.top = y+'px';
+  el.style.color = color;
+  document.body.appendChild(el);
+  setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); }, 1000);
+}
+
+// ============ ORDER GENERATION ============
+function generateOrder() {
+  const availableMenu = MENU.filter(m => G.unlockedMenu.includes(m.id));
+  const menu = pick(availableMenu);
+  const price = rand(menu.price[0], menu.price[1]);
+  const customers = [
+    {name:'Tourist',icon:'👤'},
+    {name:'Student',icon:'🎒'},
+    {name:'Office Worker',icon:'👔'},
+    {name:'Girlfriend Date',icon:'💑'},
+    {name:'Regular Customer',icon:'😊'},
+    {name:'Food Blogger',icon:'📱'},
+    {name:'Business Person',icon:'💼'},
+    {name:'Artist',icon:'🎨'}
+  ];
+  // V8: Add dynamic fan customers based on active event/trends
+  const fanTypes = getAvailableFanTypes();
+  fanTypes.forEach(ft => {
+    const fc = FAN_CUSTOMERS[ft];
+    if (fc) customers.push({name:ft.replace('_fan','')+' Fan',icon:fc.icon, fanType:ft, tipMult:fc.tipMult, revenueMult:fc.revenueMult});
+  });
+  const customer = pick(customers);
+  
+  const tipChance = G.rep / CONFIG.maxRep;
+  const tipAmount = Math.random() < tipChance ? rand(5, 20) : 0;
+  
+  return {
+    id: Date.now() + Math.random(),
+    name: menu.name,
+    icon: menu.icon,
+    menuId: menu.id,
+    price: price,
+    cost: menu.cost,
+    customer: customer,
+    tip: tipAmount,
+    patience: CONFIG.baseServeTime * (1 + (G.lv - 1) * 0.05), // patience TĂNG theo level, không giảm
+    timeLeft: CONFIG.baseServeTime * (1 + (G.lv - 1) * 0.05),
+    created: Date.now()
+  };
+}
+
+function getRepCustomerModifier() {
+  // Rep thấp → khách đến ít (auto-balance: cần speed phục vụ kịp)
+  // Rep 0-30:  0.3x (rất ít khách)
+  // Rep 30-50: 0.5x
+  // Rep 50-70: 0.7x
+  // Rep 70-90: 1.0x (bình thường)
+  // Rep 90-120: 1.3x (khách đông)
+  // Rep 120-160: 1.6x
+  // Rep 160-220: 1.9x
+  // Rep 220+: 2.2x (full)
+  const r = G.rep;
+  if (r < 30) return 0.3;
+  if (r < 50) return 0.5;
+  if (r < 70) return 0.7;
+  if (r < 90) return 0.9;
+  if (r < 120) return 1.1;
+  if (r < 160) return 1.4;
+  if (r < 220) return 1.8;
+  return 2.2;
+}
+
+function autoGenerateOrder() {
+  if (G.orders.length >= calculateMaxOrders()) return;
+  
+  // Apply difficulty scaling to order interval
+  const phase = getDifficultyPhase(G.gameDay || 1);
+  const baseInterval = CONFIG.orderInterval[G.lv-1] || 5000;
+  
+  // REP-BASED CUSTOMER SCALING
+  // Nếu tốc độ phục vụ < tốc độ order → rep thấp sẽ tự động tăng khách (cân bằng)
+  // Nếu tốc độ phục vụ > tốc độ order → rep cao nhận thêm khách thưởng
+  const repMod = getRepCustomerModifier();
+  
+  // Fan customer modifier (sports events)
+  const fanMod = getFanCustomerModifier();
+  
+  // Calculate service capacity (orders per minute)
+  let totalSkill = 0;
+  G.staff.forEach(s => {
+    const sDef = STAFF.find(st => st.id === s.id);
+    if (sDef && s.mood > 5) {
+      let speedBuff = 0;
+      if (sDef.buff === 'all_speed') speedBuff += sDef.buffVal;
+      totalSkill += s.skill * (s.mood / 100) * (1 + speedBuff);
+    }
+  });
+  const serviceCapacity = totalSkill * (60 / (lastAutoServeInterval / 1000)); // orders per minute, dynamic based on difficulty
+  const orderRate = 60 / (baseInterval * phase.orderMult / 1000); // orders per minute incoming
+  
+  // Balance factor: nếu service capacity < incoming order rate → giảm repMod để khách không quá tải
+  // Nếu service capacity > incoming → tăng repMod để có nhiều khách hơn
+  let balanceMod = 1.0;
+  if (orderRate > serviceCapacity && serviceCapacity > 0) {
+    balanceMod = serviceCapacity / orderRate; // < 1, giảm khách để phù hợp
+  } else if (serviceCapacity > 0) {
+    balanceMod = Math.min(1.5, serviceCapacity / orderRate); // > 1, tối đa 1.5x
+  }
+  
+  const effectiveRepMod = repMod * balanceMod * fanMod;
+  let interval = Math.floor(baseInterval * phase.orderMult / effectiveRepMod);
+  
+  // RUSH HOUR: 2x order spawn rate
+  if (isRushHour()) {
+    interval = Math.floor(interval / 2);
+  }
+  
+  const now = Date.now();
+  
+  if (now - G.lastOrderTime > interval) {
+    const order = generateOrder();
+    G.orders.push(order);
+    G.lastOrderTime = now;
+    AudioEngine.orderNew();
+    updateUI();
+  }
+}
+
+// ============ GAME ACTIONS ============
+function serveOrder(idx) {
+  if (idx < 0 || idx >= G.orders.length) return;
+  const o = G.orders[idx];
+  const serveTime = Date.now();
+  
+  // DYNAMIC DIFFICULTY
+  const phase = getDifficultyPhase(G.gameDay || 1);
+  const profitMult = phase.profitMult;
+  const inflation = phase.inflation;
+  
+  // COST INFLATION - nguyên liệu tăng giá
+  const ingredientCost = Math.floor(o.cost * inflation);
+  
+  // PREMIUM STORAGE reduction
+  const costReduction = 1 - (G.equipment.premium_store || 0) * 0.10;
+  const finalCost = Math.floor(ingredientCost * costReduction);
+  
+  // PROFIT MULTIPLIER - profit chậm hơn
+  const rawRevenue = o.price + o.tip;
+  let revenue = Math.floor(rawRevenue * profitMult);
+  
+  // Revenue bonus from trends
+  let bonus = 1;
+  G.trendItems.forEach(t => {
+    if (t.revenueBonus) bonus += t.revenueBonus;
+  });
+  
+  // Revenue bonus from equipment
+  bonus += (G.equipment.espresso_mach || 0) * 0.05;
+  if (G.equipment.chandelier) bonus += (G.equipment.chandelier || 0) * 0.05;
+  
+  // Revenue bonus from venue
+  bonus += getVenueBonus() - 1;
+  
+  revenue = Math.floor(revenue * bonus);
+  
+  // MASTER buff: +15% profit on orders > 50₫
+  if (G.staffBuffs.highroll > 0 && o.price > 50) {
+    revenue = Math.floor(revenue * 1.15);
+  }
+  
+  // SMART POS buff: tip bonus
+  const tipMult = 1 + (G.equipment.smart_pos || 0) * 0.20;
+  const finalTip = Math.floor(o.tip * tipMult);
+
+  // FAN customer tip bonus (must come AFTER finalTip is defined — T02 fix)
+  if (o.fanType && FAN_CUSTOMERS[o.fanType]) {
+    const fan = FAN_CUSTOMERS[o.fanType];
+    revenue = Math.floor(revenue * (fan.revenueMult || 1));
+    const fanTipBonus = Math.floor(finalTip * (fan.tipMult || 1));
+    G.totalTips += (fanTipBonus - finalTip);
+  }
+
+  // NET PROFIT
+  const netProfit = revenue + finalTip - finalCost;
+
+  // RUSH HOUR COIN MULTIPLIER
+  const rushMult = getRushMultiplier();
+  const rushBonus = Math.floor(netProfit * (rushMult - 1));
+
+  G.coins += netProfit + rushBonus;
+  G.totalRevenue += revenue;
+  G.totalExpenses += finalCost;
+  G.totalServed++;
+  G.ordersToday++;
+  G.totalTips += finalTip;
+
+  // T02 fix: remove the served order so it can never be double-served
+  G.orders.splice(idx, 1);
+  
+  // TRACK COMBO
+  trackCombo(serveTime);
+  
+  // XP gain
+  const xpGain = Math.floor(o.price * 1.5) + (finalTip > 0 ? 5 : 0);
+  G.xp += xpGain;
+  
+  // Reputation gain
+  const repGain = 1 + Math.floor(G.repStars * 0.3);
+  G.rep = Math.min(CONFIG.maxRep, G.rep + repGain);
+  
+  // Clear bankruptcy watchdog if coins recovered
+  if (G.coins >= 0 && G.bankruptcyWatchdog) {
+    clearTimeout(G.bankruptcyWatchdog);
+    G.bankruptcyWatchdog = null;
+    G.bankruptcyStartTime = null;
+  }
+  
+  AudioEngine.serve();
+  notify(`✅ Served ${o.customer.icon} ${o.name}! +${revenue}₫ (-${finalCost}₫ = ${netProfit}₫ net)`);
+  
+  checkLevelUp();
+  updateUI();
+}
+
+// ============ RENDER TRENDS (V9 FIX — was MISSING!) ============
+function renderTrends() {
+  const el = document.getElementById('panel-trends');
+  if (!el) return;
+  let html = '<h3 style="color:#FFD700;margin-bottom:8px">🛒 Trend Decorations (' + G.trendItems.length + '/' + TRENDS.length + ')</h3>';
+  html += '<div style="padding:10px;background:linear-gradient(90deg,#164829,#1a1a4e);border:1px solid #FFD700;border-radius:8px;margin-bottom:10px;font-size:12px">';
+  html += getSeasonEmoji() + ' <strong>' + getSeasonName() + '</strong> season active!<br>';
+  html += '<span style="color:#a0a0b0">' + getSeasonDescription() + '</span></div>';
+  if (currentSportsEvent) {
+    html += '<div style="padding:10px;background:linear-gradient(90deg,#2c1a4a,#1a1a4e);border:1px solid #9b59b6;border-radius:8px;margin-bottom:10px;font-size:12px">';
+    html += '⚽ <strong>' + currentSportsEvent.name + '</strong><br>';
+    html += '<span style="color:#a0a0b0">' + currentSportsEvent.desc + ' — ' + currentSportsEvent.daysLeft + ' days left</span></div>';
+  }
+  let lastRarity = '';
+  TRENDS.forEach(t => {
+    const owned = G.trendItems.find(x => x.id === t.id);
+    const rarityColor = t.r==='common'?'#a0a0b0':t.r==='rare'?'#9b59b6':t.r==='epic'?'#e74c3c':t.r==='legend'?'#FFD700':'#FF6347';
+    const rarityEmoji = t.r==='common'?'⬜':t.r==='rare'?'🟪':t.r==='epic'?'🟥':t.r==='legend'?'🟨':'🟧';
+    if (t.r==='legend'&&G.lv<60&&!owned) return;
+    if (t.r==='epic'&&G.lv<40&&!owned) return;
+    if (t.r==='mythic'&&G.lv<90&&!owned) return;
+    if (t.r!==lastRarity){const catNames={common:'Common',rare:'Rare',epic:'Epic',legend:'Legendary',mythic:'Mythic'};html+='<div class="section-title">'+rarityEmoji+' '+catNames[t.r]+'</div>';lastRarity=t.r;}
+    html+='<div class="card '+(owned?'epic':'')+'"><div><strong style="color:'+rarityColor+'">'+t.icon+' '+t.name+'</strong>';
+    html+='<div style="color:#a0a0b0;font-size:10px">'+t.desc+'</div></div><div>';
+    if(owned){html+='<span style="color:#28a745">✅ OWNED</span>';}else{html+='<span class="gold">'+t.cost.toLocaleString()+'₫</span><br>';html+='<button class="btn" onclick="buyTrend(\''+t.id+'\')">BUY</button>';}
+    html+='</div></div>';
+  });
+  html+='<div style="padding:8px;background:#16213e;border-radius:6px;font-size:11px;color:#a0a0b0;margin-top:8px">';
+  html+='💡 Total trend revenue bonus: +'+((G.trendItems.reduce((a,t)=>a+(t.revenueBonus||0),0))*100).toFixed(0)+'% revenue</div>';
+  el.innerHTML=html;
+}
+
+// ============ RENDER EVENTS (V9 FIX — was MISSING!) ============
+function renderEvents() {
+  const el=document.getElementById('panel-events');if(!el)return;
+  let html='<h3 style="color:#FFD700;margin-bottom:8px">📅 Events &amp; Seasons</h3>';
+  html+='<div class="card"><div><strong>'+getSeasonEmoji()+' Current Season: '+getSeasonName()+'</strong>';
+  html+='<div style="color:#a0a0b0;font-size:10px">'+getSeasonDescription()+'</div></div></div>';
+  const sd=SEASONAL_MENUS[currentSeason];
+  if(sd&&sd.shift){html+='<div class="section-title">📈 Seasonal Demand Bonuses</div>';let hb=false;
+    Object.entries(sd.shift).forEach(([mid,mv])=>{const m=MENU.find(x=>x.id===mid);if(m&&G.unlockedMenu.includes(mid)){
+      html+='<div class="card" style="font-size:11px"><span>'+m.icon+' '+m.name+' → <strong>+'+((mv-1)*100).toFixed(0)+'%</strong></span></div>';hb=true;}});
+    if(!hb)html+='<div class="empty">No bonuses for your current menu</div>';};
+  html+='<div class="section-title">⚽ Active Events</div>';
+  if(currentSportsEvent){
+    html+='<div class="card" style="border-color:#9b59b6"><div><strong>⚽ '+currentSportsEvent.icon+' '+currentSportsEvent.name+'</strong>';
+    html+='<div style="color:#a0a0b0;font-size:10px">'+currentSportsEvent.desc+'</div></div><div style="text-align:right">';
+    html+='<span class="gold">'+currentSportsEvent.daysLeft+' days</span><br><span style="color:#9b59b6;font-size:10px">Fan rate: +'+(currentSportsEvent.fanRate*100).toFixed(0)+'%</span></div></div>';
+  }else{html+='<div class="empty">No active events. Check back later!</div>';}
+  html+='<div class="section-title">⚽ Possible Events (random trigger)</div>';
+  SPORTS_EVENTS.forEach(e=>{html+='<div class="card" style="font-size:10px;opacity:'+(e.team==='all'?'0.7':'0.5')+'">'+e.icon+' '+e.desc+'</div>';});
+  el.innerHTML=html;
+}
+
+// ============ ACHIEVEMENTS (V9 new!) ============
+const ACHIEVEMENTS=[
+  {id:'first_order',name:'First Blood',desc:'Serve your first order',icon:'☕',check:()=>G.totalServed>=1,reward:{coins:50}},
+  {id:'serve_10',name:'Coffee Starter',desc:'Serve 10 orders',icon:'☕',check:()=>G.totalServed>=10,reward:{coins:100}},
+  {id:'serve_100',name:'Barista Apprentice',desc:'Serve 100 orders',icon:'🏅',check:()=>G.totalServed>=100,reward:{coins:500}},
+  {id:'serve_500',name:'Master Barista',desc:'Serve 500 orders',icon:'🥇',check:()=>G.totalServed>=500,reward:{coins:2000}},
+  {id:'serve_1000',name:'Coffee Legend',desc:'Serve 1000 orders',icon:'👑',check:()=>G.totalServed>=1000,reward:{coins:5000}},
+  {id:'level_5',name:'Level Up!',desc:'Reach Lv5',icon:'⭐',check:()=>G.lv>=5,reward:{coins:300}},
+  {id:'level_10',name:'Cafe Owner',desc:'Reach Lv10',icon:'🏪',check:()=>G.lv>=10,reward:{coins:1000}},
+  {id:'level_20',name:'Shop Manager',desc:'Reach Lv20',icon:'🏬',check:()=>G.lv>=20,reward:{coins:3000}},
+  {id:'level_50',name:'Tycoon',desc:'Reach Lv50',icon:'💎',check:()=>G.lv>=50,reward:{coins:20000}},
+  {id:'first_staff',name:'First Hire',desc:'Hire your first staff',icon:'👥',check:()=>G.staff.length>=1,reward:{coins:100}},
+  {id:'staff_5',name:'Small Team',desc:'Have 5 staff members',icon:'👔',check:()=>G.staff.length>=5,reward:{coins:500}},
+  {id:'first_equipment',name:'Equipment Dealer',desc:'Buy first equipment',icon:'🔧',check:()=>Object.values(G.equipment).reduce((a,b)=>a+b,0)>=1,reward:{coins:200}},
+  {id:'first_trend',name:'Trendsetter',desc:'Buy first trend decoration',icon:'🎨',check:()=>G.trendItems.length>=1,reward:{coins:500}},
+  {id:'trends_10',name:'Interior Designer',desc:'Own 10 trend items',icon:'🌟',check:()=>G.trendItems.length>=10,reward:{coins:2000}},
+  {id:'venue_mall',name:'Mall Owner',desc:'Upgrade to Mall venue',icon:'🏬',check:()=>G.venueLevel>=1,reward:{coins:3000}},
+  {id:'venue_garden',name:'Garden Lover',desc:'Upgrade to Garden venue',icon:'🌳',check:()=>G.venueLevel>=2,reward:{coins:8000}},
+  {id:'venue_park',name:'Park King',desc:'Upgrade to Park venue',icon:'🏞️',check:()=>G.venueLevel>=3,reward:{coins:20000}},
+  {id:'reputation_full',name:'Most Popular',desc:'Reach max rep (300)',icon:'⭐',check:()=>G.rep>=300,reward:{coins:10000}},
+  {id:'coins_10k',name:'First Rich',desc:'Accumulate 10,000 coins',icon:'💰',check:()=>G.coins>=10000,reward:{coins:2000}},
+  {id:'coins_100k',name:'Wealthy',desc:'Accumulate 100,000 coins',icon:'💎',check:()=>G.coins>=100000,reward:{coins:10000}},
+];
+
+function checkAchievements(){
+  let unlocked=false;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!a.done&&a.check()){a.done=true;G.coins+=a.reward.coins;notify('🏆 Achievement: '+a.icon+' '+a.name+'! +'+a.reward.coins.toLocaleString()+'₫',4000);AudioEngine.levelUp();unlocked=true;}
+  });
+  if(unlocked)saveGame();
+}
+
+function renderAchievements(){
+  const el=document.getElementById('panel-achievements');if(!el)return;
+  let html='<h3 style="color:#FFD700;margin-bottom:8px">🏆 Achievements ('+ACHIEVEMENTS.filter(a=>a.done).length+'/'+ACHIEVEMENTS.length+')</h3>';
+  const cats=[
+    {label:'☕ Orders',items:ACHIEVEMENTS.filter(a=>['first_order','serve_10','serve_100','serve_500','serve_1000'].includes(a.id))},
+    {label:'⭐ Level',items:ACHIEVEMENTS.filter(a=>a.id.startsWith('level'))},
+    {label:'👥 Staff',items:ACHIEVEMENTS.filter(a=>['first_staff','staff_5'].includes(a.id))},
+    {label:'🔧 Gear',items:ACHIEVEMENTS.filter(a=>['first_equipment','first_trend','trends_10'].includes(a.id))},
+    {label:'🏪 Venue',items:ACHIEVEMENTS.filter(a=>a.id.startsWith('venue'))},
+    {label:'💰 Wealth',items:ACHIEVEMENTS.filter(a=>['reputation_full','coins_10k','coins_100k'].includes(a.id))},
+  ];
+  cats.forEach(cat=>{
+    html+='<div class="section-title">'+cat.label+'</div>';
+    cat.items.forEach(a=>{
+      const d=a.done;
+      html+='<div class="card" style="'+(d?'border-color:#28a745;background:linear-gradient(90deg,#164829,#1a1a4e)':'')+'">';
+      html+='<div><strong>'+a.icon+' '+a.name+'</strong>';
+      html+='<div style="color:#a0a0b0;font-size:10px">'+a.desc+'</div>';
+      if(!d)html+='<div style="color:#FFD700;font-size:10px">Reward: +'+a.reward.coins.toLocaleString()+'₫</div>';
+      html+='</div><div>'+(d?'<span style="color:#28a745;font-size:16px">✅</span>':'<span style="color:#555;font-size:16px">🔒</span>')+'</div></div>';
+    });
+  });
+  el.innerHTML=html;
+}
+
+// ============ DAILY BONUS (V9 new!) ============
+function checkDailyBonus(){
+  const today=new Date().toDateString();
+  const savedDate=localStorage.getItem('trendyCafeDailyBonus');
+  if(savedDate===today)return false;
+  let bonusCoins=500+Math.floor(G.lv*100);
+  G.coins+=bonusCoins;
+  localStorage.setItem('trendyCafeDailyBonus',today);
+  notify('🎁 Daily Bonus: +'+bonusCoins.toLocaleString()+'₫!',3000);
+  AudioEngine.levelUp();
+  return true;
+}
+function checkLevelUp(){
+  // DÙNG do...while để up nhiều level nếu XP dư
+  while (G.lv < 100) {
+    const nextXp = CONFIG.xpPerLevel[G.lv];
+    if (G.xp < nextXp) break;
+    
+    G.xp -= nextXp;
+    G.lv++;
+    AudioEngine.levelUp();
+    
+    const reward = LEVEL_REWARDS[G.lv];
+    if (reward) {
+      G.coins += reward.coins;
+      reward.rewardItems.forEach(id => {
+        if (id === 'all_equipment') {
+          EQUIPMENT.forEach(eq => { G.equipment[eq.id] = eq.maxLv; });
+        } else if (id === 'all_trends') {
+          TRENDS.forEach(t => {
+            if (!G.trendItems.find(x => x.id === t.id)) {
+              G.trendItems.push({...t, revenueBonus: t.id === 't_doge' ? 0.05 : t.id === 't_secretmenu' ? 0.60 : 0.10, repBonus: 5});
+            }
+          });
+        } else if (id === 'espresso_mach_3') {
+          G.equipment.espresso_mach = Math.max(G.equipment.espresso_mach, 3);
+        } else if (id === 'fridge_2') {
+          G.equipment.fridge = Math.max(G.equipment.fridge, 2);
+        } else if (id === 'auto_espresso') {
+          G.equipment.auto_espresso = Math.max(G.equipment.auto_espresso, 1);
+        } else if (id === 'cooling_sys') {
+          G.equipment.cooling_sys = Math.max(G.equipment.cooling_sys, 1);
+        } else if (id === 'premium_store') {
+          G.equipment.premium_store = Math.max(G.equipment.premium_store, 1);
+        } else if (!G.unlockedMenu.includes(id)) {
+          G.unlockedMenu.push(id);
+        }
+      });
+      notify(`🎉 LEVEL ${G.lv}! +${reward.coins.toLocaleString()}₫ coins! ${reward.desc}`, 4000);
+    } else {
+      notify(`🎉 LEVEL ${G.lv}! Great progress!`, 3000);
+    }
+    
+    // Auto-unlock menu based on equipment
+    if (G.equipment.bakery >= 1 && !G.unlockedMenu.includes('croissant')) G.unlockedMenu.push('croissant');
+    if (G.equipment.bakery >= 2 && !G.unlockedMenu.includes('waffle')) G.unlockedMenu.push('waffle');
+    if (G.equipment.bar_counter >= 1 && !G.unlockedMenu.includes('mocha')) G.unlockedMenu.push('mocha');
+    if (G.equipment.bar_counter >= 2 && !G.unlockedMenu.includes('tiramisu')) G.unlockedMenu.push('tiramisu');
+    if (G.lv >= 2 && !G.unlockedMenu.includes('latte')) G.unlockedMenu.push('latte');
+    if (G.lv >= 2 && !G.unlockedMenu.includes('matcha')) G.unlockedMenu.push('matcha');
+    if (G.lv >= 4 && !G.unlockedMenu.includes('cheesecake')) G.unlockedMenu.push('cheesecake');
+    if (G.lv >= 6 && !G.unlockedMenu.includes('special')) G.unlockedMenu.push('special');
+    // Auto-unlock menu based on level
+    if (G.lv >= 10 && !G.unlockedMenu.includes('croissant')) G.unlockedMenu.push('croissant');
+    if (G.lv >= 10 && !G.unlockedMenu.includes('waffle')) G.unlockedMenu.push('waffle');
+    if (G.lv >= 20 && !G.unlockedMenu.includes('mocha')) G.unlockedMenu.push('mocha');
+    if (G.lv >= 20 && !G.unlockedMenu.includes('tiramisu')) G.unlockedMenu.push('tiramisu');
+    if (G.lv >= 30 && !G.unlockedMenu.includes('cheesecake')) G.unlockedMenu.push('cheesecake');
+    if (G.lv >= 50 && !G.unlockedMenu.includes('special')) G.unlockedMenu.push('special');
+  }
+}
+
+function hireStaff(idx) {
+  if (G.staff.length >= CONFIG.maxStaff) { notify('❌ Staff full!'); return; }
+  const s = STAFF[idx];
+  if (G.coins < s.cost) { notify('❌ Not enough coins!'); AudioEngine.error(); return; }
+  
+  G.coins -= s.cost;
+  const skillRange = s.sk;
+  G.staff.push({
+    id: s.id,
+    name: s.name,
+    skill: (skillRange[0] + skillRange[1]) / 2 + (Math.random() * (skillRange[1]-skillRange[0]) / 2),
+    mood: 100,
+    hired: Date.now()
+  });
+  
+  // Staff event notification
+  let eventMsg = `✅ Hired ${s.name}!`;
+  if (s.buffDesc) {
+    eventMsg += ` 🔥 ${s.buffDesc}`;
+    G.staffEvents.unshift({ type: 'hire', name: s.name, buff: s.buffDesc, time: Date.now() });
+    if (G.staffEvents.length > 20) G.staffEvents.pop();
+  } else {
+    G.staffEvents.unshift({ type: 'hire', name: s.name, buff: null, time: Date.now() });
+  }
+  
+  AudioEngine.buy();
+  notify(eventMsg, 3000);
+  updateUI();
+}
+
+function buyEquipment(id, event) {
+  const eq = EQUIPMENT.find(e => e.id === id);
+  if (!eq) return;
+  
+  const currentLv = G.equipment[id] || 0;
+  if (currentLv >= eq.maxLv) { notify('❌ Max level!'); return; }
+  
+  const cost = Math.floor(eq.cost * (currentLv + 1));
+  if (G.coins < cost) { notify('❌ Not enough coins!'); AudioEngine.error(); return; }
+  
+  G.coins -= cost;
+  G.equipment[id] = currentLv + 1;
+  
+  AudioEngine.buy();
+  notify(`🔧 ${eq.name} upgraded to Lv${G.equipment[id]}!`);
+  
+  // Check menu unlocks
+  if (id === 'bakery' && G.equipment[id] >= 1 && !G.unlockedMenu.includes('croissant')) G.unlockedMenu.push('croissant');
+  if (id === 'bakery' && G.equipment[id] >= 2 && !G.unlockedMenu.includes('waffle')) G.unlockedMenu.push('waffle');
+  if (id === 'bar_counter' && G.equipment[id] >= 1 && !G.unlockedMenu.includes('mocha')) G.unlockedMenu.push('mocha');
+  if (id === 'bar_counter' && G.equipment[id] >= 2 && !G.unlockedMenu.includes('tiramisu')) G.unlockedMenu.push('tiramisu');
+  
+  updateUI();
+}
+
+function buyTrend(id, event) {
+  const t = TRENDS.find(x => x.id === id);
+  if (!t || G.trendItems.find(x => x.id === id)) return;
+  if (G.coins < t.cost) { notify('❌ Not enough coins!'); AudioEngine.error(); return; }
+  
+  G.coins -= t.cost;
+  
+  const revenueBonus = t.id === 't_doge' ? 0.05 :
+                       t.id === 't_cat' ? 0.03 :
+                       t.id === 't_girl' ? 0.10 :
+                       t.id === 't_piano' ? 0.15 :
+                       t.id === 't_sky' ? 0.20 :
+                       t.id === 't_chef' ? 0.30 :
+                       t.id === 't_neon' ? 0.12 :
+                       t.id === 't_rooftop' ? 0.25 :
+                       t.id === 't_artwall' ? 0.20 :
+                       t.id === 't_privroom' ? 0.18 :
+                       t.id === 't_petzone' ? 0.15 :
+                       t.id === 't_gaming' ? 0.22 :
+                       t.id === 't_livemusic' ? 0.35 :
+                       t.id === 't_aromatherapy' ? 0.40 :
+                       t.id === 't_rooftopgarden' ? 0.50 :
+                       t.id === 't_smartorder' ? 0.45 :
+                       t.id === 't_secretmenu' ? 0.60 :
+                       t.id === 't_book' ? 0.10 : 0;
+  
+  const repBonus = t.id === 't_plant' ? 2 :
+                   t.id === 't_art' ? 8 :
+                   t.id === 't_artwall' ? 12 :
+                   t.id === 't_privroom' ? 8 :
+                   t.id === 't_petzone' ? 15 :
+                   t.id === 't_book' ? 10 :
+                   t.id === 't_livemusic' ? 10 :
+                   t.id === 't_aromatherapy' ? 12 :
+                   t.id === 't_rooftopgarden' ? 15 :
+                   t.id === 't_smartorder' ? 20 :
+                   t.id === 't_secretmenu' ? 25 : 0;
+  
+  G.trendItems.push({...t, revenueBonus, repBonus});
+  G.rep = Math.min(CONFIG.maxRep, G.rep + repBonus);
+  
+  AudioEngine.buy();
+  notify(`🛒 Bought ${t.icon} ${t.name}! ${t.desc}`);
+  updateUI();
+}
+
+function restStaff(idx) {
+  if (idx < 0 || idx >= G.staff.length) return;
+  G.staff[idx].mood = Math.min(100, G.staff[idx].mood + 30);
+  notify(`☕ ${G.staff[idx].name} is resting! Mood restored.`);
+  AudioEngine.click();
+  updateUI();
+}
+
+function fireStaff(idx) {
+  if (idx < 0 || idx >= G.staff.length) return;
+  const s = G.staff[idx];
+  const staffDef = STAFF.find(st => st.id === s.id);
+  const refund = staffDef ? Math.floor(staffDef.cost * 0.5) : 0;
+  
+  if (confirm(`🔥 Sa thải ${s.name}? Nhận lại ${refund}₫`)) {
+    G.coins += refund;
+    G.staff.splice(idx, 1);
+    G.staffEvents.unshift({ type: 'fire', name: s.name, refund: refund, time: Date.now() });
+    if (G.staffEvents.length > 20) G.staffEvents.pop();
+    AudioEngine.error();
+    notify(`🔥 Fired ${s.name}! Refund: ${refund}₫`);
+    updateUI();
+  }
+}
+
+// ============ FINANCIAL MANAGEMENT ============
+function calculateStaffSalaries() {
+  let total = 0;
+  G.staff.forEach(s => {
+    const staffDef = STAFF.find(st => st.id === s.id);
+    if (staffDef && staffDef.salary) {
+      total += staffDef.salary;
+    }
+  });
+  return total;
+}
+
+function calculateFixedCharges() {
+  const venue = VENUE_TYPES[G.venueLevel] || VENUE_TYPES[0];
+  const base = CONFIG.fixedCharges || { rent: 80, electricity: 40, water: 20, internet: 15, insurance: 25, maintenance: 30 };
+  const baseTotal = base.rent + base.electricity + base.water + base.internet + base.insurance + base.maintenance;
+  return baseTotal + venue.bonusRent;
+}
+
+function calculateMaxOrders() {
+  const venue = VENUE_TYPES[G.venueLevel] || VENUE_TYPES[0];
+  return CONFIG.maxOrders + G.equipment.seating + venue.maxOrders - 8;
+}
+
+function getVenueBonus() {
+  const venue = VENUE_TYPES[G.venueLevel] || VENUE_TYPES[0];
+  return venue.bonusRevenue;
+}
+
+function getNextVenue() {
+  return G.venueLevel + 1 < VENUE_TYPES.length ? VENUE_TYPES[G.venueLevel + 1] : null;
+}
+
+function upgradeVenue() {
+  const next = getNextVenue();
+  if (!next) { notify('🏆 Đã nâng cấp hết!'); return; }
+  if (G.coins < next.cost) { notify('❌ Không đủ tiền!'); AudioEngine.error(); return; }
+  if (!confirm(`🏪 Nâng cấp lên ${next.icon} ${next.name}?\nChi phí: ${next.cost}₫\n+${next.maxOrders - 8} max orders\n+${next.bonusRent}₫ fixed charges`)) return;
+  
+  G.coins -= next.cost;
+  G.venueLevel++;
+  AudioEngine.levelUp();
+  notify(`🎉 Đã nâng cấp lên ${next.icon} ${next.name}!`);
+  updateUI();
+}
+
+function renderExpand() {
+  const el = document.getElementById('panel-expand');
+  if (!el) return;
+  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🏪 Mở Rộng Quán</h3>`;
+  
+  VENUE_TYPES.forEach((v, i) => {
+    const isCurrent = i === G.venueLevel;
+    const isNext = i === G.venueLevel + 1;
+    const isLocked = i > G.venueLevel + 1;
+    let cardClass = 'venue-card';
+    if (isCurrent) cardClass += ' current';
+    else if (isNext) cardClass += ' upgrade';
+    else if (isLocked) cardClass += ' locked';
+    
+    html += `<div class="${cardClass}" ${isNext ? `onclick="upgradeVenue()"` : ''}>
+      <div>
+        <strong>${v.icon} ${v.name}</strong>
+        <div style="color:#a0a0b0;font-size:10px">${v.desc}</div>
+        <div class="venue-stats">
+          <span>📦 Max Orders: <span class="gold">${v.maxOrders}</span></span>
+          <span>🏦 Fixed/90s: <span class="gold">${210 + v.bonusRent}₫</span></span>
+          <span>💰 Revenue Bonus: <span class="gold">${((v.bonusRevenue - 1) * 100).toFixed(0)}%</span></span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        ${isCurrent ? '<span style="color:#28a745">✅ HIỆN TẠI</span>' :
+          isLocked ? '<span style="color:#555">🔒 KHÓA</span>' :
+          `<span class="gold">${v.cost.toLocaleString()}₫</span><br><button class="btn green" onclick="upgradeVenue()">UPGRADE</button>`}
+      </div>
+    </div>`;
+  });
+  
+  el.innerHTML = html;
+}
+
+
+function processFinancialCycles() {
+  const now = Date.now();
+  
+  // === DIFFICULTY WARNING CHECK ===
+  const phase = getDifficultyPhase(G.gameDay || 1);
+  if (previousDifficultyPhase && phase !== previousDifficultyPhase) {
+    notify(`⚠️ ${phase.warning}`, 5000);
+  }
+  previousDifficultyPhase = phase;
+  
+  // Pay staff salaries with difficulty scaling
+  if (now - G.lastSalaryPaid >= CONFIG.staffSalaryInterval) {
+    let salaries = calculateStaffSalaries();
+    const staffMult = phase.staffSalaryMult;
+    salaries = Math.floor(salaries * staffMult);
+    
+    if (salaries > 0) {
+      G.coins -= salaries;
+      G.totalExpenses += salaries;
+      G.lastSalaryPaid = now;
+      notify(`💸 Lương nhân viên: -${salaries}₫ (G${G.staff.length} staff, difficulty x${staffMult.toFixed(2)})`, 3000);
+    }
+  }
+  
+  // Pay fixed charges with venue scaling
+  if (now - G.lastChargesPaid >= CONFIG.fixedChargesInterval) {
+    const charges = calculateFixedCharges();
+    G.coins -= charges;
+    G.totalExpenses += charges;
+    G.lastChargesPaid = now;
+    notify(`🏦 Fixed charges: -${charges}₫ (rent+utilities+insurance+tax)`, 3000);
+  }
+  
+  // Reputation buff (from Legend Chef) - passive rep gain
+  if (G.staffBuffs.reputation > 0 && now - G.lastProfitCheck >= 60000) {
+    G.rep = Math.min(CONFIG.maxRep, G.rep + G.staffBuffs.reputation);
+  }
+  
+  // Check bankruptcy
+  checkBankruptcy();
+  
+  // Update daily profit
+  if (now - G.lastProfitCheck >= 60000) {
+    G.dailyProfit = G.totalRevenue - G.totalExpenses;
+    G.lastProfitCheck = now;
+    if (G.dailyProfit > G.bestDay) G.bestDay = G.dailyProfit;
+  }
+}
+
+function checkBankruptcy() {
+  if (G.coins <= CONFIG.bankruptcyThreshold) {
+    if (!G.bankruptcyStartTime) {
+      G.bankruptcyStartTime = Date.now();
+      notify(`⚠️ WARNING! coins âm! ${Math.ceil((CONFIG.bankruptcyTime - CONFIG.bankruptcyWarningTime)/1000)}s until bankruptcy!`, 5000);
+      setTimeout(() => {
+        if (G.coins <= CONFIG.bankruptcyThreshold) {
+          notify(`💀 BANKRUPTCY WARNING! ${Math.ceil((CONFIG.bankruptcyTime - (Date.now() - G.bankruptcyStartTime))/1000)}s remaining!`, 3000);
+        }
+      }, CONFIG.bankruptcyWarningTime);
+    }
+    
+    if (Date.now() - G.bankruptcyStartTime >= CONFIG.bankruptcyTime) {
+      gameOver();
+    }
+  } else {
+    if (G.bankruptcyStartTime) {
+      G.bankruptcyStartTime = null;
+      notify(`✅ Recovered! Coins back to positive.`, 2000);
+    }
+  }
+}
+
+function gameOver() {
+  AudioEngine.error();
+  const safeRev = typeof G.totalRevenue === 'number' && !isNaN(G.totalRevenue) ? G.totalRevenue : 0;
+  const safeExp = typeof G.totalExpenses === 'number' && !isNaN(G.totalExpenses) ? G.totalExpenses : 0;
+  const safeServed = typeof G.totalServed === 'number' && !isNaN(G.totalServed) ? G.totalServed : 0;
+  setTimeout(() => {
+    alert(`💀 BANKRUPTCY! 💀\n\nYour cafe has gone bankrupt!\n\nFinal Stats:\n- Total Revenue: ${safeRev.toLocaleString()}₫\n- Total Expenses: ${safeExp.toLocaleString()}₫\n- Net Profit: ${(safeRev - safeExp).toLocaleString()}₫\n- Orders Served: ${safeServed.toLocaleString()}\n- Final Level: ${G.lv}\n- Reputation: ${G.rep}\n\n💡 Tips: Fire unnecessary staff, Monitor fixed charges, Keep coins positive!`);
+    localStorage.removeItem('trendyCafeV7');
+    location.reload();
+  }, 100);
+}
+
+// ============ RENDERING ===============
+function getRepStars(rep) {
+  let stars = 0;
+  for (let i = 0; i < 5; i++) {
+    if (rep >= CONFIG.repThresholds[i+1]) stars++;
+  }
+  return stars;
+}
+
+function getEquipCost(eq, currentLv) {
+  return Math.floor(eq.cost * (currentLv + 1));
+}
+
+function renderOrders() {
+  const el = document.getElementById('panel-orders');
+  if (!el) return;
+let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.length}/${calculateMaxOrders()})</h3>`;
+  
+  if (G.orders.length === 0) {
+    html += '<div class="empty">⏳ Waiting for customers...</div>';
+  } else {
+    for (let i = 0; i < G.orders.length; i++) {
+      const o = G.orders[i];
+      const tipClass = o.tip > 0 ? 'style="color:#28a745;font-size:10px"' : 'style="display:none"';
+      const patiencePct = Math.max(0, (o.timeLeft / o.patience) * 100);
+      const patienceColor = patiencePct > 60 ? '#28a745' : patiencePct > 30 ? '#FFD700' : '#FF6347';
+      
+      const isNew = (Date.now() - o.created) < 2000;
+      const cardClass = isNew ? 'card new-card' : 'card';
+      
+      html += `<div class="${cardClass}">
+        <div>
+          <div style="display:flex;align-items:center;margin-bottom:4px">
+            <span class="customer-avatar">${o.customer.icon}</span>
+            <strong>${o.name}</strong>
+          </div>
+          <div style="color:#a0a0b0;font-size:10px">${o.customer.name}</div>
+          <div style="margin-top:4px">
+            <div style="color:#a0a0b0;font-size:9px">Patience</div>
+            <div style="width:80px;height:6px;background:#333;border-radius:3px;overflow:hidden">
+              <div id="patience-${i}" style="width:${patiencePct}%;height:100%;background:${patienceColor};border-radius:3px;transition:width 0.3s, background 0.3s"></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div><span class="gold">${o.price}₫</span></div>
+          <div style="color:#28a745;font-size:10px" ${tipClass}>+${o.tip}₫ tip!</div>
+          <button class="btn green" onclick="serveOrder(${i})">SERVE</button>
+        </div>
+      </div>`;
+    }
+  }
+  
+  html += `<div style="margin-top:10px;padding:8px;background:#16213e;border-radius:6px;font-size:11px">
+    <span style="color:#a0a0b0">Next order:</span> <span class="gold">${Math.ceil((CONFIG.orderInterval[G.lv-1] || 5000)/1000)}s</span>
+  </div>`;
+  
+  el.innerHTML = html;
+}
+
+function renderMenu() {
+  const el = document.getElementById('panel-menu');
+  if (!el) return;
+  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🍽️ Menu (${G.unlockedMenu.length}/${MENU.length})</h3>`;
+  
+  MENU.forEach(m => {
+    const unlocked = G.unlockedMenu.includes(m.id);
+    const rarityColor = m.rarity === 5 ? '#FFD700' : m.rarity === 4 ? '#e74c3c' : m.rarity >= 3 ? '#9b59b6' : m.rarity >= 2 ? '#3498db' : '#a0a0b0';
+    
+    html += `<div class="card" style="${unlocked ? '' : 'opacity:0.4'}">
+      <div>
+        <strong>${m.icon} ${m.name}</strong>
+        <div style="color:${rarityColor};font-size:9px">★${'★'.repeat(m.rarity)}</div>
+        <div style="color:#a0a0b0;font-size:10px">Cost: ${m.cost}₫ | Price: ${m.price[0]}-${m.price[1]}₫</div>
+      </div>
+      <div>
+        ${unlocked ? '<span style="color:#28a745">✅ Unlocked</span>' : '<span style="color:#FF6347;font-size:10px">🔒 Locked</span>'}
+      </div>
+    </div>`;
+  });
+  
+  el.innerHTML = html;
+}
+
+function renderStats() {
+  const el = document.getElementById('panel-stats');
+  if (!el) return;
+  
+  const stars = getRepStars(G.rep);
+  const nextXp = CONFIG.xpPerLevel[G.lv] || 999999;
+  const xpPct = (G.xp / nextXp) * 100;
+  const lvl = G.lv;
+  const badgeClass = 'l'+lvl;
+  
+  let html = `<div class="section-title">📊 Statistics</div>`;
+  html += `<div class="stat-row"><span class="stat-label">💰 Coins</span><span class="stat-value">${typeof G.coins === 'number' && !isNaN(G.coins) ? G.coins.toLocaleString() : 0}₫</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📈 Total Revenue</span><span class="stat-value">${typeof G.totalRevenue === 'number' && !isNaN(G.totalRevenue) ? G.totalRevenue.toLocaleString() : 0}₫</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">💎 Total Tips</span><span class="stat-value">${typeof G.totalTips === 'number' && !isNaN(G.totalTips) ? G.totalTips.toLocaleString() : 0}₫</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">💸 Total Expenses</span><span class="stat-value">${typeof G.totalExpenses === 'number' && !isNaN(G.totalExpenses) ? G.totalExpenses.toLocaleString() : 0}₫</span></div>`;
+  const netP = typeof G.totalRevenue === 'number' && !isNaN(G.totalRevenue) && typeof G.totalExpenses === 'number' && !isNaN(G.totalExpenses) ? G.totalRevenue - G.totalExpenses : 0;
+  html += `<div class="stat-row"><span class="stat-label">📊 Net Profit</span><span class="stat-value">${netP.toLocaleString()}₫</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">☕ Orders Served</span><span class="stat-value">${G.totalServed}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📋 Orders Today</span><span class="stat-value">${G.ordersToday}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📊 Best Day Record</span><span class="stat-value">${G.bestDay} orders</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">⭐ Reputation</span><span class="stat-value">${G.rep} (${'★'.repeat(stars)}${'☆'.repeat(5-stars)})</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📦 Equipment Lv</span><span class="stat-value">${Object.values(G.equipment).reduce((a,b)=>a+b,0)}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">🎨 Trend Items</span><span class="stat-value">${G.trendItems.length}/${TRENDS.length}</span></div>`;
+  const venue = VENUE_TYPES[G.venueLevel] || VENUE_TYPES[0];
+  html += `<div class="stat-row"><span class="stat-label">${venue.icon} Quán</span><span class="stat-value">${venue.name}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">💰 Revenue Bonus</span><span class="stat-value">${((venue.bonusRevenue - 1) * 100).toFixed(0)}%</span></div>`;
+  
+  // === DIFFICULTY INFO ===
+  const phase = getDifficultyPhase(G.gameDay || 1);
+  html += `<div class="section-title">📈 Difficulty Phase</div>`;
+  html += `<div class="stat-row"><span class="stat-label">📅 Game Day</span><span class="stat-value">${G.gameDay || 1}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">⚔️ Phase</span><span class="stat-value">${phase.startDay}-</span></span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">💹 Profit Mult</span><span class="stat-value">x${phase.profitMult.toFixed(2)}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📈 Inflation</span><span class="stat-value">x${phase.inflation.toFixed(2)}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">💸 Salary Mult</span><span class="stat-value">x${phase.staffSalaryMult.toFixed(2)}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">📦 Order Interval</span><span class="stat-value">x${phase.orderMult.toFixed(2)}</span></div>`;
+  
+  html += `<div class="section-title">🎯 Level Progress</div>`;
+  html += `<div class="stat-row"><span class="stat-label">Current Level</span><span class="stat-value level-badge ${badgeClass}">Lv${G.lv}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">XP Progress</span><span class="stat-value">${G.xp}/${nextXp}</span></div>`;
+  html += `<div style="width:100%;height:10px;background:#333;border-radius:5px;overflow:hidden;margin:8px 0">
+    <div style="width:${xpPct}%;height:100%;background:linear-gradient(90deg,#FFD700,#FF6347);transition:width 0.5s;border-radius:5px"></div>
+  </div>`;
+  
+  if (LEVEL_REWARDS[G.lv+1]) {
+    const next = LEVEL_REWARDS[G.lv+1];
+    html += `<div class="section-title">🎁 Next Level Reward</div>`;
+    html += `<div style="padding:8px;background:#16213e;border-radius:6px;font-size:11px;color:#28a745">`;
+    html += `Lv${G.lv+1}: +${next.coins}₫ coins<br>${next.desc}</div>`;
+  }
+  
+  // === RESTART BUTTON ===
+  html += `<div class="section-title">🔧 Game Control</div>`;
+  html += `<div style="text-align:center;padding:10px 0">
+    <button class="btn" style="background:#e74c3c;padding:12px 24px;font-size:14px;font-weight:bold">🔄 Game Over - Chơi Lại</button>
+  </div>`;
+  
+  el.innerHTML = html;
+}
+
+function restartGame() {
+  if (confirm('🔥 Chơi lại từ đầu? Mọi tiến độ sẽ bị mất!')) {
+    localStorage.removeItem('trendyCafeV7');
+    location.reload();
+  }
+}
+
+function renderStaff() {
+  const el = document.getElementById('panel-staff');
+  if (!el) return;
+  
+  let html = `<h3 style="color:#FFD700;margin-bottom:8px">👥 Hire Staff (${G.staff.length}/${CONFIG.maxStaff})</h3>`;
+  
+  // === BUFF STATUS DISPLAY ===
+  let activeBuffs = [];
+  G.staff.forEach(s => {
+    const sDef = STAFF.find(st => st.id === s.id);
+    if (sDef && sDef.buffDesc) {
+      activeBuffs.push(`${sDef.icon || '🌟'} ${sDef.buffDesc}`);
+    }
+  });
+  if (activeBuffs.length > 0) {
+    html += `<div style="padding:8px;background:#16213e;border:1px solid #FFD700;border-radius:6px;margin-bottom:10px;font-size:11px">`;
+    html += `<div style="color:#FFD700;margin-bottom:4px">🔥 ACTIVE BUFFS:</div>`;
+    activeBuffs.forEach(b => { html += `<div style="color:#28a745;margin:2px 0">✅ ${b}</div>`; });
+    html += `</div>`;
+  }
+  
+  // === REPUTATION BUFF (from Legend Chef) ===
+  if (G.staffBuffs.reputation > 0) {
+    html += `<div style="padding:6px;background:linear-gradient(90deg,#164829,#1a1a4e);border:1px solid #9b59b6;border-radius:6px;margin-bottom:8px;font-size:11px;color:#9b59b6">`;
+    html += `⭐ Reputation passive: +${G.staffBuffs.reputation}/ngày (Legend Chef active)</div>`;
+  }
+  
+  html += `<div class="section-title">📋 Available Staff</div>`;
+  STAFF.forEach((s, idx) => {
+    const canHire = G.coins >= s.cost && G.staff.length < CONFIG.maxStaff;
+    let buffInfo = '';
+    if (s.buffDesc) buffInfo = `<div style="color:#FFD700;font-size:9px">🔥 ${s.buffDesc}</div>`;
+    html += `<div class="card">
+      <div>
+        <strong>${s.name}</strong>
+        <div style="color:#a0a0b0;font-size:10px">${s.desc}</div>
+        <div style="color:#3498db;font-size:10px">Skill: ${Math.floor(s.sk[0]*100)}-${Math.floor(s.sk[1]*100)}%</div>
+        ${buffInfo}
+      </div>
+      <div>
+        <span class="gold">${s.cost}₫</span><br>
+        <button class="btn green" ${canHire ? '' : 'disabled'} onclick="hireStaff(${idx})">HIRE</button>
+      </div>
+    </div>`;
+  });
+  
+  if (G.staff.length > 0) {
+    html += `<div class="section-title">👨‍💼 Your Staff</div>`;
+    G.staff.forEach((s, idx) => {
+      const moodClass = s.mood > 60 ? 'mood-high' : s.mood > 30 ? 'mood-med' : 'mood-low';
+      const sDef = STAFF.find(st => st.id === s.id);
+      let buffTag = '';
+      if (sDef && sDef.buffDesc) {
+        buffTag = `<div style="color:#FFD700;font-size:9px;margin-top:2px">🔥 ${sDef.buffDesc}</div>`;
+      }
+      html += `<div class="card">
+        <div>
+          <strong>${s.name}</strong>
+          <div style="color:#a0a0b0;font-size:10px">Skill: ${Math.floor(s.skill*100)}%</div>
+          <div style="font-size:11px">Mood: 
+            <span class="mood-bar ${moodClass}">
+              <span class="mood-fill" style="width:${s.mood}%"></span>
+            </span>
+            <span style="font-size:10px">${Math.floor(s.mood)}%</span>
+          </div>
+          ${buffTag}
+        </div>
+        <div style="text-align:right">
+          <button class="btn blue" onclick="restStaff(${idx})">REST</button>
+          <button class="btn" style="background:#e74c3c" onclick="fireStaff(${idx})">FIRE</button>
+        </div>
+      </div>`;
+    });
+  }
+  
+  el.innerHTML = html;
+}
+
+function renderEquip() {
+  const el = document.getElementById('panel-equip');
+  if (!el) return;
+  
+  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🔧 Equipment Shop</h3>`;
+  let hiddenCount = 0;
+  
+  EQUIPMENT.forEach(eq => {
+    const currentLv = G.equipment[eq.id] || 0;
+    const maxed = currentLv >= eq.maxLv;
+    const cost = getEquipCost(eq, currentLv);
+    const canBuy = G.coins >= cost && !maxed;
+    
+    // Hide new equipment until level 10
+    const isNewEquip = !['espresso_mach','seating','decoration','speaker','fridge','wifi','bakery','bar_counter'].includes(eq.id);
+    if (isNewEquip && G.lv < 10) {
+      hiddenCount++;
+      return;
+    }
+    
+    html += `<div class="card" style="${currentLv > 0 ? '' : ''}">
+      <div>
+        <strong>${eq.icon} ${eq.name} Lv${currentLv}/${eq.maxLv}</strong>
+        <div style="color:#a0a0b0;font-size:10px">${eq.desc}</div>
+        ${!maxed ? `<div style="color:#FFD700;font-size:10px">Upgrade: ${cost}₫</div>` : '<div style="color:#28a745;font-size:10px">MAX LEVEL</div>'}
+      </div>
+      <div>
+        <button class="btn purple" ${canBuy ? '' : 'disabled'} onclick="buyEquipment('${eq.id}')">${maxed ? 'MAX' : 'UPGRADE'}</button>
+      </div>
+    </div>`;
+  });
+  
+  if (G.lv < 10) {
+    html += `<div style="padding:8px;background:#16213e;border-radius:6px;font-size:11px;color:#a0a0b0;margin-top:8px">`;
+    html += `🔒 Cần Lv10 để mở khóa thiết bị mới!`;
+    html += `</div>`;
+  }
+  
+  html += `<div class="section-title">📦 Current Equipment</div>`;
+  let eqHtml = '<div style="padding:8px;background:#16213e;border-radius:6px;font-size:11px;line-height:1.8">';
+  EQUIPMENT.forEach(eq => {
+    const lv = G.equipment[eq.id] || 0;
+    if (lv > 0 || !['auto_espresso','cooling_sys','premium_store','outdoor_tent','chandelier','smart_pos'].includes(eq.id) || G.lv >= 10) {
+      eqHtml += `${eq.icon} ${eq.name}: <span class="gold">Lv${lv}</span> ${'█'.repeat(lv)}${'░'.repeat(eq.maxLv-lv)}<br>`;
+    }
+  });
+  eqHtml += '</div>';
+  el.innerHTML = html + eqHtml;
+}
+
+function renderShop() {
+  const el = document.getElementById('panel-shop');
+  if (!el) return;
+  
+  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🛒 Trend Decorations (${G.trendItems.length}/${TRENDS.length})</h3>`;
+  
+  // V8: Show categories
+  const categories = [
+    {label:'⚽ Sports Fans',r:'legend'},
+    {label:'🌟 Aesthetic',r:'rare'},
+    {label:'🎵 Music/Lifestyle',r:'epic'},
+    {label:'🎮 Pop Culture',r:'epic'},
+    {label:'👑 Mythic',r:'mythic'}
+  ];
+  
+  TRENDS.forEach(t => {
+    const owned = G.trendItems.find(x => x.id === t.id);
+    const rarityColor = t.r === 'common' ? '#a0a0b0' : t.r === 'rare' ? '#9b59b6' : t.r === 'epic' ? '#e74c3c' : t.r === 'legend' ? '#FFD700' : '#FF6347';
+    const rarityEmoji = t.r === 'common' ? '⬜' : t.r === 'rare' ? '🟪' : t.r === 'epic' ? '🟥' : t.r === 'legend' ? '🟨' : '🟧';
+    
+    // Hide legendary items until level 60
+    if (t.r === 'legend' && G.lv < 60 && !owned) return;
+    // Hide epic items until level 40
+    if (t.r === 'epic' && G.lv < 40 && !owned) return;
+    // Hide mythic items until level 90
+    if (t.r === 'mythic' && G.lv < 90 && !owned) return;
+    
+    html += `<div class="card ${owned ? 'epic' : ''}">
+      <div>
+        <strong style="color:${rarityColor}">${rarityEmoji} ${t.icon} ${t.name}</strong>
+        <div style="color:#a0a0b0;font-size:10px">${t.desc}</div>
+      </div>
+      <div>
+        ${owned ? '<span style="color:#28a745">✅ OWNED</span>' : `<span class="gold">${t.cost.toLocaleString()}₫</span><br><button class="btn" onclick="buyTrend('${t.id}')">BUY</button>`}
+      </div>
+    </div>`;
+  });
+  
+  el.innerHTML = html;
+}
+
+// ============ UPDATE UI ============
+function updateUI() {
+  const coins = document.getElementById('coins');
+  if (coins) coins.textContent = G.coins;
+  
+  const lvBadge = document.getElementById('lv-badge');
+  if (lvBadge) {
+    lvBadge.textContent = G.lv;
+    lvBadge.className = 'gold level-badge l'+G.lv;
+  }
+  
+  const lvText = document.getElementById('lv-text');
+  if (lvText) lvText.textContent = 'Lv'+G.lv;
+  
+  const xpFill = document.getElementById('xp-fill');
+  if (xpFill) {
+    const nextXp = CONFIG.xpPerLevel[G.lv] || 999999;
+    const pct = Math.min(100, (G.xp / nextXp) * 100);
+    xpFill.style.width = pct + '%';
+  }
+  
+  const stars = getRepStars(G.rep);
+  const repStars = document.getElementById('rep-stars');
+  if (repStars) repStars.textContent = '★'.repeat(stars) + '☆'.repeat(5-stars);
+  
+  const tabs = document.querySelectorAll('.tab');
+  for (let i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === G.tab);
+  }
+  
+  const panels = document.querySelectorAll('[id^="panel-"]');
+  panels.forEach(p => p.style.display = 'none');
+  const panel = document.getElementById('panel-' + G.tab);
+  if (panel) panel.style.display = 'block';
+  
+  switch(G.tab) {
+    case 'orders': renderOrders(); break;
+    case 'menu': renderMenu(); break;
+    case 'stats': renderStats(); break;
+    case 'staff': renderStaff(); break;
+    case 'equip': renderEquip(); break;
+    case 'shop': renderShop(); break;
+    case 'expand': renderExpand(); break;
+    case 'trends': renderTrends(); break;
+    case 'events': renderEvents(); break;
+    case 'achievements': renderAchievements(); break;
+  }
+}
+
+// ============ TAB SWITCHING ============
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    G.tab = this.getAttribute('data-tab');
+    AudioEngine.click();
+    updateUI();
+  });
+});
+
+// ============ PATIENCE TIMER ============
+let lastOrderCount = 0;
+let lastGameDay = G.gameDay || 1;
+setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes all game timers
+  processFinancialCycles(); // Process salaries + charges
+  
+  // RUSH HOUR: random trigger check every tick
+  triggerRandomRushHour();
+  
+  // === GAME DAY TRACKING (1 day = 60 seconds real time) ===
+  if (!G.gameDay) G.gameDay = 1;
+  if (Date.now() - G.lastDayChange >= 60000) {
+    G.gameDay++;
+    G.lastDayChange = Date.now();
+    
+    // V8: Season tracking
+    currentSeason = getCurrentSeason(G.gameDay);
+    
+    // V8: Sports events
+    tickSportsEvent();
+    triggerRandomSportsEvent();
+    
+    // Legend Chef reputation buff trigger
+    if (G.staffBuffs.reputation > 0) {
+      G.rep = Math.min(CONFIG.maxRep, G.rep + G.staffBuffs.reputation);
+      notify(`⭐ Legend Chef buff: +${G.staffBuffs.reputation} rep (daily)`);
+    }
+    
+    // Staff mood decay (daily)
+    G.staff.forEach(s => {
+      s.mood = Math.max(0, s.mood - 1);
+    });
+    
+    notify(`📅 Ngày ${G.gameDay}! (Difficulty phase: ${getDifficultyPhase(G.gameDay).startDay}+)`, 3000);
+  }
+  
+  let changed = false;
+  
+  // Decrease patience for all orders
+  for (let i = G.orders.length - 1; i >= 0; i--) {
+    G.orders[i].timeLeft -= 1000;
+    if (G.orders[i].timeLeft <= 0) {
+      const lost = G.orders[i];
+      G.orders.splice(i, 1);
+      G.rep = Math.max(0, G.rep - 3);
+      notify(`😡 ${lost.customer.icon} ${lost.customer.name} left! Rep -3`, 3000);
+      changed = true;
+    } else {
+      // Chỉ cập nhật thanh patience, KHÔNG rebuild DOM
+      const el = document.getElementById('patience-' + i);
+      if (el) {
+        const pct = Math.max(0, (G.orders[i].timeLeft / G.orders[i].patience) * 100);
+        const color = pct > 60 ? '#28a745' : pct > 30 ? '#FFD700' : '#FF6347';
+        el.style.width = pct + '%';
+        el.style.background = color;
+      }
+    }
+  }
+  // Chỉ rebuild khi có đơn mới đến hoặc đơn bị mất (số đơn thay đổi)
+  if (G.orders.length !== lastOrderCount) {
+    lastOrderCount = G.orders.length;
+    if (G.tab === 'orders') renderOrders();
+  }
+}, 1000);
+
+// ============ AUTO ORDER GENERATION ============
+setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes order generation
+  autoGenerateOrder();
+}, 1000);
+
+// ============ AUTO SERVE (staff) ============
+let lastAutoServe = 0;
+let lastAutoServeInterval = 3500;
+setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes staff auto-serve
+  const now = Date.now();
+  if (now - lastAutoServe < lastAutoServeInterval) return; // dynamic throttle
+  
+  if (G.staff.length === 0 || G.orders.length === 0) return;
+  
+  let servedAny = false;
+  
+  // === DYNAMIC DIFFICULTY ===
+  const phase = getDifficultyPhase(G.gameDay || 1);
+  
+  // === FIX: Update serve interval based on difficulty phase ===
+  // When difficulty increases (orderMult decreases), staff serve faster to keep up
+  lastAutoServeInterval = Math.max(1500, Math.floor(3500 * phase.orderMult));
+  
+  // CALCULATE ACTIVE BUFFS
+  let allSpeedBuff = 0;
+  let tipsBuff = 0;
+  let highrollBuff = 0;
+  let coopBuff = 0;
+  let repBuff = 0;
+  let autoServeBuff = 0;
+  let moodRecoverBuff = 0;
+  
+  G.staff.forEach(s => {
+    const sDef = STAFF.find(st => st.id === s.id);
+    if (sDef && sDef.buff) {
+      switch(sDef.buff) {
+        case 'all_speed': allSpeedBuff += sDef.buffVal; break;
+        case 'tips': tipsBuff += sDef.buffVal; break;
+        case 'highroll': highrollBuff += sDef.buffVal; break;
+        case 'coop': coopBuff += sDef.buffVal; break;
+        case 'reputation': repBuff += sDef.buffVal; break;
+      }
+    }
+  });
+  if (G.equipment.auto_espresso) autoServeBuff = G.equipment.auto_espresso * 0.10;
+  if (G.equipment.cooling_sys) moodRecoverBuff = G.equipment.cooling_sys * 0.15;
+  
+  G.staffBuffs = { all_speed: allSpeedBuff, tips: tipsBuff, highroll: highrollBuff, reputation: repBuff, coop: coopBuff };
+  
+  let tickServed = 0;
+  
+  // Pre-scan: check if any staff can serve and ensure first order has enough patience
+  let minPatienceNeeded = 2500; // Default ~1 tick at base speed
+  for (let si = 0; si < G.staff.length; si++) {
+    if (G.orders.length === 0) break;
+    const s = G.staff[si];
+    if (s.mood < 5) continue;
+    // Each staff can serve in ~1 tick, so need at least 3500ms patience
+    minPatienceNeeded = Math.max(minPatienceNeeded, lastAutoServeInterval * 1.2);
+  }
+  
+  for (let si = 0; si < G.staff.length; si++) {
+    if (G.orders.length === 0) break;
+    
+    const s = G.staff[si];
+    if (s.mood < 5) continue;
+    
+    // CO-OP SERVE: Master/Epic Coach reduce time by 50%
+    let serveMod = 1;
+    if (coopBuff > 0 && si < G.staff.length - 1) {
+      const nextStaff = G.staff[si + 1];
+      if (nextStaff && nextStaff.mood > 20) serveMod = 0.5;
+    }
+    
+    // AUTO SERVE speed bonus
+    let autoServeRate = lastAutoServeInterval * (1 - autoServeBuff);
+    if (autoServeRate < 1000) autoServeRate = 1000;
+    
+    // === Reduce serve interval as difficulty increases so staff can keep up ===
+    const difficultyServeReduction = phase.orderMult; // 1.0 -> 0.9 -> 0.8 -> 0.7
+    const difficultyServeInterval = Math.floor(autoServeRate * difficultyServeReduction);
+    
+    // All speed buff from Manager
+    const speedMult = 1 + allSpeedBuff;
+    
+    // Mood recovery bonus from Cooling System
+    const moodRecoveryRate = 2 + moodRecoverBuff * 2;
+    
+    // Tính skill thực tế → bao nhiêu đơn mỗi staff có thể serve mỗi tick
+    // Tăng scale: skill cao = serve nhiều hơn
+    const skillValue = s.skill * (s.mood / 100) * speedMult;
+    // Dynamic served count: base on skill, no penalty for difficulty
+    // In hard/extreme phases, orders come faster so more staff capacity needed
+    const baseServedCount = Math.max(1, Math.ceil(skillValue * 3));
+    const servedCount = baseServedCount;
+    
+    for (let srv = 0; srv < servedCount && G.orders.length > 0; srv++) {
+      const o = G.orders[0];
+      
+      // Ensure order has enough patience to be served by auto-serve
+      // Patience decreases every second in the game loop, so ensure it's not too low
+      if (o.timeLeft < minPatienceNeeded) {
+        o.timeLeft = minPatienceNeeded;
+        o.patience = Math.max(o.patience, minPatienceNeeded);
+      }
+      let bonus = 1;
+      G.trendItems.forEach(t => { if(t.revenueBonus) bonus += t.revenueBonus; });
+      bonus += (G.equipment.espresso_mach || 0) * 0.05;
+      if (G.equipment.chandelier) bonus += (G.equipment.chandelier || 0) * 0.05;
+      
+      // HIGH ROLLER buff
+      let revenue = Math.floor((o.price + o.tip) * phase.profitMult * bonus);
+      if (highrollBuff > 0 && o.price > 50) {
+        revenue = Math.floor(revenue * 1.15);
+      }
+      
+      // PREMIUM STORAGE
+      const costReduction = 1 - (G.equipment.premium_store || 0) * 0.10;
+      const menuDef = MENU.find(m => m.id === o.menuId);
+      const finalCost = menuDef ? Math.floor(menuDef.cost * phase.inflation * costReduction) : 0;
+      
+      const netProfit = revenue - finalCost;
+      G.coins += netProfit;
+      G.totalRevenue += revenue;
+      G.totalExpenses += finalCost;
+      G.totalServed++;
+      G.ordersToday++;
+      
+      // SMART POS + Senior tips buff
+      const tipMult = 1 + (G.equipment.smart_pos || 0) * 0.20;
+      const finalTip = Math.floor(o.tip * tipMult);
+      const finalTipWithBuff = tipsBuff > 0 ? Math.floor(finalTip * (1 + tipsBuff)) : finalTip;
+      G.totalTips += finalTipWithBuff;
+      
+      // XP gain
+      const xpGain = Math.floor(o.price * 1.5) + (finalTipWithBuff > 0 ? 5 : 0);
+      G.xp += xpGain;
+      G.rep = Math.min(CONFIG.maxRep, G.rep + 1);
+      
+      // Mood decay with cooling system
+      const decay = CONFIG.moodDecayRate[G.lv-1] || 2;
+      s.mood = Math.max(0, Math.min(100, s.mood - decay + moodRecoverBuff * 2));
+      
+      G.orders.splice(0, 1);
+      tickServed++;
+    }
+  }
+  
+  if (tickServed > 0) {
+    servedAny = true;
+    lastAutoServe = Date.now();
+    // Hiển thị danh sách staff đã serve
+    const servingStaffNames = G.staff
+      .filter(s => s.mood > 5)
+      .slice(0, Math.min(tickServed, G.staff.length))
+      .map(s => s.name.split(' ')[0])
+      .join(', ');
+    if (tickServed > 1) {
+      notify(`🤖 ${tickServed} đơn: ${servingStaffNames} — phục vụ xong!`);
+    } else {
+      notify(`🤖 ${servingStaffNames} — phục vụ 1 đơn!`);
+    }
+    checkLevelUp();
+    updateUI();
+  }
+}, 3500); // Every 3.5s
+
+// ============ MOOD RECOVERY ============
+setInterval(function() {
+  if (gamePaused) return; // T02: pause freezes mood recovery
+  let moodRecoverBuff = 0;
+  G.staff.forEach(s => {
+    const sDef = STAFF.find(st => st.id === s.id);
+    if (sDef && sDef.buff === 'reputation') moodRecoverBuff += 2;
+  });
+  const baseRecovery = 2 + (G.equipment.cooling_sys || 0) * 0.3 + moodRecoverBuff;
+  G.staff.forEach(s => {
+    if (s.mood < 100) {
+      s.mood = Math.min(100, s.mood + baseRecovery);
+    }
+  });
+}, 10000); // Every 10s
+
+// ============ SAVE / LOAD ============
+function saveGame() {
+  try {
+    // Sync sports event to game state
+    if (currentSportsEvent) G.sportsEvent = {...currentSportsEvent};
+    const saveData = JSON.stringify(G);
+    localStorage.setItem('trendyCafeV7', saveData);
+  } catch(e) {}
+}
+
+function loadGame() {
+  try {
+    const data = localStorage.getItem('trendyCafeV7');
+    if (data) {
+      const saved = JSON.parse(data);
+      // Merge with defaults
+      Object.keys(saved).forEach(key => {
+        if (G.hasOwnProperty(key)) {
+          G[key] = saved[key];
+        }
+      });
+      
+      // Ensure new fields exist
+      if (!G.staffBuffs) G.staffBuffs = { all_speed:0, tips:0, highroll:0, reputation:0, coop:0 };
+      if (!G.lastDayChange) G.lastDayChange = Date.now();
+      
+      // Ensure trend items have bonus fields
+      G.trendItems.forEach(t => {
+        const trendDef = TRENDS.find(x => x.id === t.id);
+        if (trendDef) {
+          t.revenueBonus = trendDef.id === 't_doge' ? 0.05 :
+                           trendDef.id === 't_cat' ? 0.03 :
+                           trendDef.id === 't_girl' ? 0.10 :
+                           trendDef.id === 't_piano' ? 0.15 :
+                           trendDef.id === 't_sky' ? 0.20 :
+                           trendDef.id === 't_chef' ? 0.30 :
+                           trendDef.id === 't_neon' ? 0.12 :
+                           trendDef.id === 't_rooftop' ? 0.25 :
+                           trendDef.id === 't_artwall' ? 0.20 :
+                           trendDef.id === 't_privroom' ? 0.18 :
+                           trendDef.id === 't_petzone' ? 0.15 :
+                           trendDef.id === 't_gaming' ? 0.22 :
+                           trendDef.id === 't_livemusic' ? 0.35 :
+                           trendDef.id === 't_aromatherapy' ? 0.40 :
+                           trendDef.id === 't_rooftopgarden' ? 0.50 :
+                           trendDef.id === 't_smartorder' ? 0.45 :
+                           trendDef.id === 't_secretmenu' ? 0.60 :
+                           trendDef.id === 't_book' ? 0.10 : 0;
+          t.repBonus = trendDef.id === 't_plant' ? 2 :
+                       trendDef.id === 't_art' ? 8 :
+                       trendDef.id === 't_artwall' ? 12 :
+                       trendDef.id === 't_privroom' ? 8 :
+                       trendDef.id === 't_petzone' ? 15 :
+                       trendDef.id === 't_book' ? 10 :
+                       trendDef.id === 't_livemusic' ? 10 :
+                       trendDef.id === 't_aromatherapy' ? 12 :
+                       trendDef.id === 't_rooftopgarden' ? 15 :
+                       trendDef.id === 't_smartorder' ? 20 :
+                       trendDef.id === 't_secretmenu' ? 25 : 0;
+        }
+      });
+      
+      // Ensure new equipment fields exist
+      ['auto_espresso','cooling_sys','premium_store','outdoor_tent','chandelier','smart_pos'].forEach(eq => {
+        if (!G.equipment[eq]) G.equipment[eq] = 0;
+      });
+      
+      // Sync currentSportsEvent
+      currentSportsEvent = G.sportsEvent || null;
+      
+      // V8: Season tracking
+      if (G.gameDay) currentSeason = getCurrentSeason(G.gameDay);
+      
+      notify('💾 Game loaded! V9 Ultimate', 1500);
+      checkDailyBonus();
+    }
+  } catch(e) {}
+}
+
+setInterval(saveGame, 30000); // Auto-save every 30s
+
+// ============ START GAME ============
+loadGame();
+G.lastOrderTime = Date.now();
+G.lastDayChange = Date.now();
+if (!G.gameDay) G.gameDay = 1;
+if (!G.staffBuffs) G.staffBuffs = { all_speed:0, tips:0, highroll:0, reputation:0, coop:0 };
+
+// Initialize audio on first user interaction
+document.addEventListener('click', function initAudio() {
+  AudioEngine.init();
+  document.removeEventListener('click', initAudio);
+}, {once: true});
+
+console.log('✅ Trendy Cafe V9 Ultimate started!');
+console.log('✅ Unlocked menu:', G.unlockedMenu);
+console.log('✅ Staff:', G.staff.length);
+console.log('✅ Equipment:', G.equipment);
+console.log('✅ Trends:', G.trendItems.length);
+updateUI();
+
+</script>
+</body>
+</html>
