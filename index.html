@@ -264,24 +264,31 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 }
 #notif-area{
   position:fixed;
-  bottom:20px;
+  top:56px;
   left:50%;
   transform:translateX(-50%);
   z-index:998;
   display:flex;
   flex-direction:column;
-  gap:5px;
+  gap:4px;
   align-items:center;
+  max-width:360px;
+  pointer-events:none;
 }
 .notif-item{
   background:linear-gradient(135deg,#3d2817,#2a1810);
   color:#FFD700;
-  padding:8px 16px;
+  padding:6px 14px;
   border:2px solid #8B6F47;
   border-radius:0;
   font-size:11px;
   animation:none;
   box-shadow:0 2px 8px rgba(0,0,0,0.4);
+  pointer-events:auto;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .notif-item.animate{animation:none}
 
@@ -467,19 +474,29 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 /* Phase 4: Audio control panel */
 .audio-controls{
   position:fixed;
-  top:60px;
+  top:40px;
   right:10px;
   background:linear-gradient(135deg,#3d2817,#2a1810);
   border:3px solid #8B6F47;
   padding:10px;
-  z-index:1000;
+  z-index:999;
   display:flex;
   flex-direction:column;
   gap:8px;
   box-shadow:0 4px 15px rgba(0,0,0,0.6);
+  transition:all 0.3s;
 }
 .audio-controls.collapsed{
-  padding:5px;
+  padding:4px;
+  gap:0;
+}
+.audio-controls.collapsed .audio-slider-row{
+  display:none;
+}
+.audio-slider-row{
+  display:flex;
+  align-items:center;
+  gap:5px;
 }
 .audio-btn{
   background:linear-gradient(180deg,#A05A6B,#8B475D);
@@ -680,22 +697,25 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 <div id="notif"></div>
 <div id="notif-area"></div>
 
-<!-- Phase 4: Audio control panel -->
-<div class="audio-controls" id="audio-panel" role="region" aria-label="Audio controls">
+<!-- T11: Audio control panel - collapsible to speaker button -->
+<div class="audio-controls collapsed" id="audio-panel" role="region" aria-label="Audio controls">
   <button class="audio-btn" id="btn-mute" onclick="toggleAudioMute()" aria-label="Toggle mute">
-    🔊 Sound
+    🔇
   </button>
-  <div style="display:flex;align-items:center;gap:5px">
+  <button class="audio-btn" onclick="toggleAudioPanel()" aria-label="Expand audio controls" style="font-size:9px;padding:2px 6px">
+    ▼
+  </button>
+  <div class="audio-slider-row">
     <span style="font-size:9px;color:#a09090">Vol</span>
     <input type="range" class="volume-slider" id="volume-master" min="0" max="100" value="70" 
            onchange="setAudioVolume('master', this.value)" aria-label="Master volume">
   </div>
-  <div style="display:flex;align-items:center;gap:5px">
+  <div class="audio-slider-row">
     <span style="font-size:9px;color:#a09090">Mus</span>
     <input type="range" class="volume-slider" id="volume-music" min="0" max="100" value="50"
            onchange="setAudioVolume('music', this.value)" aria-label="Music volume">
   </div>
-  <div style="display:flex;align-items:center;gap:5px">
+  <div class="audio-slider-row">
     <span style="font-size:9px;color:#a09090">SFX</span>
     <input type="range" class="volume-slider" id="volume-sfx" min="0" max="100" value="60"
            onchange="setAudioVolume('sfx', this.value)" aria-label="Sound effects volume">
@@ -724,7 +744,6 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <span>💰 <span class="gold" id="coins">2000</span></span>
   <span style="flex:1;text-align:center">
     Lv<span class="gold level-badge" id="lv-badge">1</span> 
-    <span class="gold" id="lv-text">Lv1</span>
     <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
   </span>
   <span>⭐ Rep: <span class="reputation-stars" id="rep-stars">☆☆☆☆☆</span></span>
@@ -876,13 +895,22 @@ function showTouchHint(text) {
   }
 }
 
-// Phase 4: Audio control functions
+// T11: Audio control functions
+function toggleAudioPanel() {
+  const panel = document.getElementById('audio-panel');
+  if (panel) {
+    panel.classList.toggle('collapsed');
+    const btn = panel.querySelector('button:nth-child(2)');
+    if (btn) btn.textContent = panel.classList.contains('collapsed') ? '▼' : '▲';
+  }
+}
+
 function toggleAudioMute() {
   if (window.audioSystem) {
     const muted = window.audioSystem.toggleMute();
     const btn = document.getElementById('btn-mute');
     if (btn) {
-      btn.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+      btn.textContent = muted ? '🔇' : '🔊';
       btn.classList.toggle('muted', muted);
     }
     announceToScreenReader(muted ? 'Audio muted' : 'Audio unmuted');
@@ -1533,6 +1561,10 @@ function pick(arr) { return arr[rand(0,arr.length-1)]; }
 
 function notify(msg, duration=2000) {
   const area = document.getElementById('notif-area');
+  // T11: Max 2 notifications at a time
+  while (area.children.length >= 2) {
+    area.removeChild(area.firstChild);
+  }
   const el = document.createElement('div');
   el.className = 'notif-item animate';
   el.textContent = msg;
@@ -2584,8 +2616,7 @@ function updateUI() {
     lvBadge.className = 'gold level-badge l'+G.lv;
   }
   
-  const lvText = document.getElementById('lv-text');
-  if (lvText) lvText.textContent = 'Lv'+G.lv;
+  // T11: Removed duplicate lv-text element; badge shows level
   
   const xpFill = document.getElementById('xp-fill');
   if (xpFill) {

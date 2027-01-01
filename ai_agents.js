@@ -368,11 +368,11 @@ const AI = {
     const btn = document.createElement('button');
     btn.id = 'ai-toggle-btn';
     btn.style.cssText = `
-      position:fixed;top:80px;right:15px;z-index:998;
-      background:#00d4ff;color:#000;border:none;border-radius:8px;
-      padding:6px 12px;font-family:'Courier New',monospace;
-      font-size:11px;font-weight:bold;cursor:pointer;
-      box-shadow:0 0 10px rgba(0,212,255,0.5);
+      position:fixed;top:8px;right:10px;z-index:999;
+      background:#00d4ff;color:#000;border:none;border-radius:4px;
+      padding:4px 8px;font-family:'Courier New',monospace;
+      font-size:10px;font-weight:bold;cursor:pointer;
+      box-shadow:0 0 8px rgba(0,212,255,0.4);
     `;
     btn.textContent = '🤖 AI ON';
     btn.onclick = () => {
