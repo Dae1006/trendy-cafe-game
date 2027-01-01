@@ -129,6 +129,24 @@
   let tapHandlers = [];  // { id, x, y, state } — screen-space hit targets for customers
   let pointerHandler = null;
 
+  // T08: Visual effects system
+  let effects = [];       // active visual effects (fly animations, confetti, etc.)
+  let reducedMotion = false;
+  let comboDisplay = { active: false, text: '', timer: 0 };
+  let rushHourVisual = { active: false, timer: 0 };
+  let levelUpConfetti = [];
+  let angryEffects = [];  // { x, y, timer, type }
+  let serveAnimations = []; // { type: 'cup'|'coin', x, y, tx, ty, progress, color }
+
+  // Check prefers-reduced-motion
+  try {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion = mql.matches;
+    if (mql.addEventListener) {
+      mql.addEventListener('change', function(e) { reducedMotion = e.matches; });
+    }
+  } catch(e) { /* fallback: reducedMotion stays false */ }
+
   // ── Helpers ────────────────────────────────────────────────
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -285,6 +303,231 @@
       });
       canvas.dispatchEvent(evt);
     }
+  }
+
+  // ── T08: Visual Effects System ──────────────────────────────
+
+  // Spawn a serve animation (cup flies from customer to counter, coins fly to money box)
+  function spawnServeEffect(customerIdx) {
+    if (!canvas || !mounted) return;
+    const c = customers[customerIdx];
+    if (!c) return;
+    const p = iso(c.x, c.y);
+    const scale = canvas.width / 480;
+    
+    // Cup fly: 500ms
+    serveAnimations.push({
+      type: 'cup',
+      x: p.x / scale,
+      y: p.y / scale,
+      tx: 240, // centre of canvas (money box area)
+      ty: 172,
+      progress: 0,
+      duration: 500,
+      startTime: Date.now(),
+      color: '#8B4513'
+    });
+    
+    // Coins fly: 700ms
+    for (let i = 0; i < 3; i++) {
+      serveAnimations.push({
+        type: 'coin',
+        x: p.x / scale + (Math.random() - 0.5) * 20,
+        y: p.y / scale - 10,
+        tx: 240 + (Math.random() - 0.5) * 30,
+        ty: 172,
+        progress: 0,
+        duration: 700,
+        startTime: Date.now(),
+        color: '#FFD700'
+      });
+    }
+    
+    // Mark customer as served (remove from tap targets)
+    c.state = 'served';
+    
+    // Auto-clean after max duration
+    setTimeout(function() {
+      serveAnimations = serveAnimations.filter(function(a) { return Date.now() - a.startTime < a.duration; });
+    }, 800);
+  }
+
+  // Combo display: bounce text when combo >= 3
+  function showComboEffect(count) {
+    if (reducedMotion) return; // respect prefers-reduced-motion
+    comboDisplay = { active: true, text: 'COMBO ×' + count, timer: 600, startTime: Date.now() };
+    setTimeout(function() {
+      if (comboDisplay.text === 'COMBO ×' + count) comboDisplay.active = false;
+    }, 600);
+  }
+
+  // Rush hour visual: sky turns orange, scrolling banner
+  function startRushHourVisual() {
+    rushHourVisual = { active: true, timer: 0, startTime: Date.now() };
+  }
+
+  function endRushHourVisual() {
+    rushHourVisual.active = false;
+  }
+
+  // Level up confetti: 1.2s burst
+  function spawnLevelUpConfetti() {
+    if (reducedMotion) return;
+    levelUpConfetti = [];
+    const colors = ['#FFD700', '#FF6347', '#4FC3F7', '#2E7D32', '#FF69B4', '#9B59B6'];
+    for (let i = 0; i < 30; i++) {
+      levelUpConfetti.push({
+        x: 240 + (Math.random() - 0.5) * 200,
+        y: -10,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 1 + Math.random() * 3,
+        size: 3 + Math.random() * 4,
+        color: colors[i % colors.length],
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.3
+      });
+    }
+    setTimeout(function() { levelUpConfetti = []; }, 1200);
+  }
+
+  // Angry customer effect: gray smoke + star shake
+  function spawnAngryEffect(customerIdx) {
+    if (!canvas || !mounted) return;
+    const c = customers[customerIdx];
+    if (!c) return;
+    const p = iso(c.x, c.y);
+    const scale = canvas.width / 480;
+    
+    angryEffects.push({
+      x: p.x / scale,
+      y: p.y / scale - 15,
+      timer: 500,
+      startTime: Date.now(),
+      type: 'angry'
+    });
+    
+    // Mark customer as gone
+    c.state = 'gone';
+  }
+
+  // Update all effects (call each frame)
+  function updateEffects(dt) {
+    // Serve animations
+    const now = Date.now();
+    serveAnimations = serveAnimations.filter(function(a) {
+      a.progress = Math.min(1, (now - a.startTime) / a.duration);
+      return a.progress < 1;
+    });
+    
+    // Angry effects
+    angryEffects = angryEffects.filter(function(e) {
+      e.timer = 500 - (now - e.startTime);
+      return e.timer > 0;
+    });
+    
+    // Level up confetti
+    levelUpConfetti.forEach(function(p) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.1; // gravity
+      p.rotation += p.rotSpeed;
+    });
+    levelUpConfetti = levelUpConfetti.filter(function(p) { return p.y < 400; });
+    
+    // Combo display
+    if (comboDisplay.active && now - comboDisplay.startTime > 600) {
+      comboDisplay.active = false;
+    }
+    
+    // Rush hour visual
+    if (rushHourVisual.active) {
+      rushHourVisual.timer = now - rushHourVisual.startTime;
+    }
+  }
+
+  // Draw all effects
+  function drawEffects(t) {
+    if (!ctx || !canvas) return;
+    const W = canvas.width, H = canvas.height;
+    
+    // Rush hour: orange sky tint + scrolling banner
+    if (rushHourVisual.active) {
+      const alpha = 0.15 + Math.sin(t * 3) * 0.05;
+      ctx.fillStyle = 'rgba(255, 140, 0, ' + alpha + ')';
+      ctx.fillRect(0, 0, W, H);
+      
+      // Scrolling banner text at top
+      if (!reducedMotion) {
+        const bannerText = '🔥 RUSH HOUR — 2x ORDERS! 🔥';
+        ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'left';
+        const textW = ctx.measureText(bannerText).width;
+        const scrollX = W - ((t * 80) % (W + textW));
+        ctx.fillStyle = 'rgba(255, 215, 0, 0.9)';
+        ctx.fillText(bannerText, scrollX, 16);
+      }
+    }
+    
+    // Serve animations (cup + coins)
+    serveAnimations.forEach(function(a) {
+      const px = a.x + (a.tx - a.x) * a.progress;
+      const py = a.y + (a.ty - a.y) * a.progress - Math.sin(a.progress * Math.PI) * 20;
+      ctx.fillStyle = a.color;
+      if (a.type === 'cup') {
+        ctx.fillRect(px - 3, py - 4, 6, 8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    
+    // Combo display
+    if (comboDisplay.active) {
+      const elapsed = Date.now() - comboDisplay.startTime;
+      const bounce = reducedMotion ? 0 : Math.abs(Math.sin(elapsed * 0.01)) * 8;
+      ctx.font = 'bold 18px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFD700';
+      ctx.fillText(comboDisplay.text, W / 2, H / 2 - 40 - bounce);
+      
+      // Orange glow border
+      if (!reducedMotion) {
+        ctx.strokeStyle = 'rgba(255, 140, 0, ' + (0.5 + Math.sin(elapsed * 0.005) * 0.3) + ')';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(2, 2, W - 4, H - 4);
+      }
+    }
+    
+    // Level up confetti
+    levelUpConfetti.forEach(function(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    });
+    
+    // Angry effects (gray smoke puffs)
+    angryEffects.forEach(function(e) {
+      const elapsed = Date.now() - e.startTime;
+      const alpha = Math.max(0, 1 - elapsed / 500);
+      ctx.fillStyle = 'rgba(128, 128, 128, ' + (alpha * 0.6) + ')';
+      for (let i = 0; i < 3; i++) {
+        const ox = Math.sin(elapsed * 0.01 + i * 2) * 5;
+        const oy = -elapsed * 0.02 - i * 4;
+        ctx.beginPath();
+        ctx.arc(e.x + ox, e.y + oy, 4 + i, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Angry face emoji
+      if (alpha > 0.3) {
+        ctx.font = '16px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('😠', e.x, e.y - 10);
+      }
+    });
   }
 
   // ── Drawing ────────────────────────────────────────────────
@@ -1093,6 +1336,9 @@
     ctx.font = "10px monospace";
     ctx.textAlign = "left";
     ctx.fillText("☕ " + v.name + " (v13)", 10, H - 9);
+    
+    // T08: Draw visual effects on top
+    drawEffects(t);
   }
 
   // ── Main loop ──────────────────────────────────────────────
@@ -1133,6 +1379,9 @@
     
     // T07: Sync tap hit targets from customers
     syncTapTargets();
+
+    // T08: Update visual effects
+    updateEffects(dt);
 
     drawFrame(animTime);
   }
@@ -1217,7 +1466,14 @@
     play: play,
     setVenue: setVenue,
     getVenue: getVenue,
-    destroy: destroy
+    destroy: destroy,
+    // T08: Visual effect triggers (called from index.html)
+    triggerServeEffect: spawnServeEffect,
+    triggerComboEffect: showComboEffect,
+    startRushHourVisual: startRushHourVisual,
+    endRushHourVisual: endRushHourVisual,
+    triggerLevelUpConfetti: spawnLevelUpConfetti,
+    triggerAngryEffect: spawnAngryEffect
   };
 
   // Backward compatibility: old code may reference window.cafeSceneV11

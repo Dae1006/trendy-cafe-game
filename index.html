@@ -1351,6 +1351,12 @@ function trackCombo(serveTime) {
     G.coins += bonus;
     notify(`🔥 COMBO x${comboCount}! +${bonus}₫ bonus!`, 3000);
     AudioEngine.levelUp();
+    // T08: Trigger combo visual effect
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.triggerComboEffect) {
+        window.cafeSceneV13.triggerComboEffect(comboCount);
+      }
+    } catch(e) {}
     comboCount = 0;
   }
 }
@@ -1367,6 +1373,12 @@ function startRushHour() {
   rushHourEndTime = Date.now() + RUSH_HOUR_DURATION;
   notify(`🌊 RUSH HOUR! 2x orders, 1.5x coins for 60s!`, 4000);
   AudioEngine.levelUp();
+  // T08: Trigger rush hour visual effects
+  try {
+    if (window.cafeSceneV13 && window.cafeSceneV13.startRushHourVisual) {
+      window.cafeSceneV13.startRushHourVisual();
+    }
+  } catch(e) {}
 }
 
 function isRushHour() {
@@ -1377,6 +1389,12 @@ function triggerRandomRushHour() {
   if (rushHourActive && Date.now() < rushHourEndTime) return;
   if (rushHourActive && Date.now() >= rushHourEndTime) {
     rushHourActive = false;
+    // T08: End rush hour visuals
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.endRushHourVisual) {
+        window.cafeSceneV13.endRushHourVisual();
+      }
+    } catch(e) {}
   }
   if (Math.random() < 0.005) { // 0.5% chance per auto-serve tick
     startRushHour();
@@ -1699,6 +1717,13 @@ function serveOrder(idx) {
   AudioEngine.serve();
   notify(`✅ Served ${o.customer.icon} ${o.name}! +${revenue}₫ (-${finalCost}₫ = ${netProfit}₫ net)`);
   
+  // T08: Trigger serve visual effects
+  try {
+    if (window.cafeSceneV13 && window.cafeSceneV13.triggerServeEffect) {
+      window.cafeSceneV13.triggerServeEffect(idx);
+    }
+  } catch(e) {}
+  
   checkLevelUp();
   updateUI();
 }
@@ -1835,6 +1860,12 @@ function checkLevelUp(){
     G.xp -= nextXp;
     G.lv++;
     AudioEngine.levelUp();
+    // T08: Trigger level up confetti
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.triggerLevelUpConfetti) {
+        window.cafeSceneV13.triggerLevelUpConfetti();
+      }
+    } catch(e) {}
     
     const reward = LEVEL_REWARDS[G.lv];
     if (reward) {
@@ -2603,6 +2634,12 @@ setInterval(function() {
       G.orders.splice(i, 1);
       G.rep = Math.max(0, G.rep - 3);
       notify(`😡 ${lost.customer.icon} ${lost.customer.name} left! Rep -3`, 3000);
+      // T08: Trigger angry customer effect
+      try {
+        if (window.cafeSceneV13 && window.cafeSceneV13.triggerAngryEffect) {
+          window.cafeSceneV13.triggerAngryEffect(i);
+        }
+      } catch(e) {}
       changed = true;
     } else {
       // Chỉ cập nhật thanh patience, KHÔNG rebuild DOM
