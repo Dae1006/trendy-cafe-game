@@ -384,6 +384,298 @@
     });
   }
 
+  // ── Trend Item Custom Drawings (T05) ────────────────────────
+  // TREND_ART: maps trend id -> { slot, at: [x, y], draw: drawingFnName }
+  // ART: drawing functions for custom trend items
+  const TREND_ART = {
+    // Epic items (first 20 by rarity order)
+    t_piano: { slot: 'floor', at: [2.5, 4.5], draw: 'piano' },
+    t_sky: { slot: 'wall', at: [11, 1], draw: 'skyLounge' },
+    t_rooftop: { slot: 'floor', at: [8.5, 8.5], draw: 'rooftopBar' },
+    t_artwall: { slot: 'wall', at: [0.5, 7], draw: 'artWall' },
+    t_privroom: { slot: 'floor', at: [10.5, 10.5], draw: 'privateRoom' },
+    t_petzone: { slot: 'floor', at: [4.5, 10.5], draw: 'petZone' },
+    t_gaming: { slot: 'floor', at: [8.4, 8.2], draw: 'arcade' },
+    t_japanese: { slot: 'floor', at: [1.5, 8.5], draw: 'zenCorner' },
+    t_industrial: { slot: 'wall', at: [11.5, 5], draw: 'industrial' },
+    t_karaoke: { slot: 'floor', at: [6.5, 11], draw: 'karaoke' },
+    t_boardgame: { slot: 'floor', at: [3.5, 11], draw: 'boardGame' },
+    t_cowork: { slot: 'floor', at: [5.5, 11], draw: 'cowork' },
+    t_date: { slot: 'floor', at: [9.5, 4.5], draw: 'dateCorner' },
+    t_yoga: { slot: 'floor', at: [2.5, 11], draw: 'yoga' },
+    t_anime: { slot: 'wall', at: [0.5, 3], draw: 'anime' },
+    t_lofig: { slot: 'floor', at: [7.5, 11], draw: 'lofi' },
+    t_genshin: { slot: 'floor', at: [4.5, 11], draw: 'genshin' },
+    t_mlbb: { slot: 'floor', at: [6.5, 11], draw: 'mlbb' },
+    t_instawall: { slot: 'wall', at: [11.5, 3], draw: 'instaWall' },
+    t_tiktok: { slot: 'floor', at: [5.5, 11], draw: 'tiktok' }
+  };
+
+  // ART drawing functions
+  const ART = {
+    piano(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.4, y - 0.2, 0, 0.8, 0.4, 20, '#1a1a1a');
+      onFaceY(x - 0.4, y + 0.2, 20, () => {
+        // Piano keys
+        for (let i = 0; i < 8; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#FFF' : '#000';
+          ctx.fillRect(x - 0.35 + i * 0.08, y - 0.15, 0.06, 0.08);
+        }
+      });
+    },
+    skyLounge(x, y, T) {
+      // Wall art - city skyline
+      shadow(x, y, 0.3);
+      box(x - 0.5, y - 0.1, 0, 1.0, 0.2, 30, '#4FC3F7');
+      onFaceY(x - 0.5, y + 0.1, 30, () => {
+        // Buildings
+        const colors = ['#FFD700', '#FF6347', '#4169E1', '#32CD32'];
+        for (let i = 0; i < 5; i++) {
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.fillRect(x - 0.4 + i * 0.15, y - 0.05, 0.1, 0.05 + Math.random() * 0.03);
+        }
+      });
+    },
+    rooftopBar(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.3, y - 0.3, 0, 0.6, 0.6, 15, '#8B4513');
+      onFaceY(x - 0.3, y + 0.3, 15, () => {
+        // Bar surface with bottles
+        ctx.fillStyle = '#654321';
+        ctx.fillRect(x - 0.25, y - 0.25, 0.5, 0.05);
+        for (let i = 0; i < 3; i++) {
+          ctx.fillStyle = ['#FF6B6B', '#4ECDC4', '#45B7D1'][i];
+          ctx.fillRect(x - 0.2 + i * 0.15, y - 0.2, 0.04, 0.08);
+        }
+      });
+    },
+    artWall(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.4, y - 0.05, 0, 0.8, 0.1, 35, '#FFF');
+      onFaceY(x - 0.4, y + 0.05, 35, () => {
+        // Abstract art frames
+        const frameColors = ['#FF6347', '#4169E1', '#32CD32', '#FFD700'];
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = frameColors[i];
+          ctx.fillRect(x - 0.35 + i * 0.18, y - 0.02, 0.12, 0.08);
+        }
+      });
+    },
+    privateRoom(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.25, y - 0.25, 0, 0.5, 0.5, 25, '#8B0000');
+      onFaceY(x - 0.25, y + 0.25, 25, () => {
+        // Door
+        ctx.fillStyle = '#654321';
+        ctx.fillRect(x - 0.1, y - 0.2, 0.2, 0.15);
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x + 0.05, y - 0.15, 0.03, 0.03);
+      });
+    },
+    petZone(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.3, 0, 0.6, 0.6, 10, '#90EE90');
+      onFaceY(x - 0.3, y + 0.3, 10, () => {
+        // Pet beds
+        ctx.fillStyle = '#FFB6C1';
+        ctx.fillRect(x - 0.2, y - 0.2, 0.15, 0.1);
+        ctx.fillStyle = '#87CEEB';
+        ctx.fillRect(x + 0.05, y - 0.2, 0.15, 0.1);
+      });
+    },
+    arcade(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.3, y - 0.3, 0, 0.6, 0.6, 40, '#5b57c9');
+      onFaceY(x - 0.3, y + 0.3, 40, () => {
+        rr(3, 5, 9, 9, 1, '#8fe0ff');
+      });
+    },
+    zenCorner(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.35, y - 0.2, 0, 0.7, 0.4, 12, '#D2B48C');
+      onFaceY(x - 0.35, y + 0.2, 12, () => {
+        // Zen garden sand pattern
+        ctx.strokeStyle = '#C0C0C0';
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.arc(x, y - 0.1 + i * 0.05, 0.15 - i * 0.03, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+    },
+    industrial(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.1, 0, 0.6, 0.2, 30, '#696969');
+      onFaceY(x - 0.3, y + 0.1, 30, () => {
+        // Pipes
+        ctx.strokeStyle = '#A9A9A9';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x - 0.2, y - 0.05);
+        ctx.lineTo(x + 0.2, y - 0.05);
+        ctx.stroke();
+      });
+    },
+    karaoke(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.25, y - 0.25, 0, 0.5, 0.5, 35, '#4B0082');
+      onFaceY(x - 0.25, y + 0.25, 35, () => {
+        // Microphone
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x - 0.05, y - 0.2, 0.1, 0.05);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x - 0.03, y - 0.18, 0.06, 0.02);
+      });
+    },
+    boardGame(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.3, 0, 0.6, 0.6, 8, '#DEB887');
+      onFaceY(x - 0.3, y + 0.3, 8, () => {
+        // Game board
+        ctx.fillStyle = '#228B22';
+        ctx.fillRect(x - 0.2, y - 0.2, 0.4, 0.4);
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(x - 0.15, y - 0.15, 0.3, 0.3);
+      });
+    },
+    cowork(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.3, y - 0.2, 0, 0.6, 0.4, 20, '#4682B4');
+      onFaceY(x - 0.3, y + 0.2, 20, () => {
+        // Laptop screens
+        ctx.fillStyle = '#1C1C1C';
+        ctx.fillRect(x - 0.2, y - 0.15, 0.15, 0.1);
+        ctx.fillStyle = '#4169E1';
+        ctx.fillRect(x - 0.18, y - 0.14, 0.11, 0.08);
+      });
+    },
+    dateCorner(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.25, y - 0.25, 0, 0.5, 0.5, 15, '#FFB6C1');
+      onFaceY(x - 0.25, y + 0.25, 15, () => {
+        // Heart
+        ctx.fillStyle = '#FF0000';
+        ctx.beginPath();
+        ctx.moveTo(x, y - 0.2);
+        ctx.bezierCurveTo(x - 0.1, y - 0.25, x - 0.1, y - 0.15, x, y - 0.1);
+        ctx.bezierCurveTo(x + 0.1, y - 0.15, x + 0.1, y - 0.25, x, y - 0.2);
+        ctx.fill();
+      });
+    },
+    yoga(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.2, 0, 0.6, 0.4, 10, '#98FB98');
+      onFaceY(x - 0.3, y + 0.2, 10, () => {
+        // Yoga mat
+        ctx.fillStyle = '#DDA0DD';
+        ctx.fillRect(x - 0.25, y - 0.15, 0.5, 0.05);
+      });
+    },
+    anime(x, y, T) {
+      shadow(x, y, 0.3);
+      box(x - 0.4, y - 0.05, 0, 0.8, 0.1, 30, '#FF69B4');
+      onFaceY(x - 0.4, y + 0.05, 30, () => {
+        // Anime poster
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(x - 0.3, y - 0.02, 0.6, 0.06);
+        ctx.fillStyle = '#FF1493';
+        ctx.fillRect(x - 0.25, y, 0.5, 0.04);
+      });
+    },
+    lofi(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.25, y - 0.25, 0, 0.5, 0.5, 18, '#2F4F4F');
+      onFaceY(x - 0.25, y + 0.25, 18, () => {
+        // Headphones
+        ctx.strokeStyle = '#FFD700';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(x, y - 0.2, 0.08, Math.PI, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x - 0.08, y - 0.2, 0.04, 0.04);
+        ctx.fillRect(x + 0.04, y - 0.2, 0.04, 0.04);
+      });
+    },
+    genshin(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.2, 0, 0.6, 0.4, 25, '#4169E1');
+      onFaceY(x - 0.3, y + 0.2, 25, () => {
+        // Genshin star
+        ctx.fillStyle = '#FFD700';
+        for (let i = 0; i < 5; i++) {
+          const angle = (i / 5) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillRect(x + Math.cos(angle) * 0.1 - 0.02, y - 0.15 + Math.sin(angle) * 0.08, 0.04, 0.04);
+        }
+      });
+    },
+    mlbb(x, y, T) {
+      shadow(x, y, 0.4);
+      box(x - 0.3, y - 0.2, 0, 0.6, 0.4, 25, '#8B0000');
+      onFaceY(x - 0.3, y + 0.2, 25, () => {
+        // MLBB sword
+        ctx.fillStyle = '#C0C0C0';
+        ctx.fillRect(x - 0.02, y - 0.18, 0.04, 0.12);
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x - 0.04, y - 0.06, 0.08, 0.03);
+      });
+    },
+    instaWall(x, y, T) {
+      shadow(x, y, 0.3);
+      box(x - 0.4, y - 0.05, 0, 0.8, 0.1, 35, '#FF1493');
+      onFaceY(x - 0.4, y + 0.05, 35, () => {
+        // Instagram photo grid
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(x - 0.3, y - 0.02, 0.6, 0.06);
+        const colors = ['#FF6347', '#4169E1', '#32CD32', '#FFD700', '#FF69B4', '#9370DB'];
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = colors[i];
+          ctx.fillRect(x - 0.28 + (i % 3) * 0.18, y - 0.01 + Math.floor(i / 3) * 0.03, 0.14, 0.025);
+        }
+      });
+    },
+    tiktok(x, y, T) {
+      shadow(x, y, 0.5);
+      box(x - 0.25, y - 0.25, 0, 0.5, 0.5, 30, '#000000');
+      onFaceY(x - 0.25, y + 0.25, 30, () => {
+        // TikTok logo
+        ctx.fillStyle = '#FF0050';
+        ctx.fillRect(x - 0.15, y - 0.2, 0.08, 0.08);
+        ctx.fillStyle = '#00F2EA';
+        ctx.fillRect(x + 0.07, y - 0.2, 0.08, 0.08);
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(x - 0.05, y - 0.18, 0.1, 0.04);
+      });
+    }
+  };
+
+  // Helper functions for ART drawings
+  function shadow(x, y, size) {
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.8, size * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function box(x, y, z, w, d, h, color) {
+    drawIsoBox(x, y, w, d, h, color, shade(color, -20));
+  }
+
+  function onFaceY(x, y, h, drawFn) {
+    ctx.save();
+    const p = iso(x, y);
+    ctx.translate(p.x, p.y - h);
+    drawFn();
+    ctx.restore();
+  }
+
+  function rr(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+
   // ── Equipment Drawing (T04) ──────────────────────────────
   function drawEquipment() {
     if (typeof G === 'undefined' || !G.equipment) return;
@@ -592,6 +884,22 @@
     }
   }
 
+  // ── Trend Item Drawing (T05) ────────────────────────────────
+  function drawTrendItems() {
+    if (typeof G === 'undefined' || !G.trendItems) return;
+    
+    G.trendItems.forEach(item => {
+      const art = TREND_ART[item.id];
+      if (!art) return;
+      
+      const drawFn = ART[art.draw];
+      if (!drawFn) return;
+      
+      const [x, y] = art.at;
+      drawFn(x, y, animTime);
+    });
+  }
+
   function drawFrame(t) {
     if (!ctx || !canvas) return;
     const v = VENUES[venueLevel];
@@ -648,6 +956,9 @@
 
     // Equipment (T04)
     drawEquipment();
+
+    // Trend items (T05)
+    drawTrendItems();
 
     // Customers
     customers.forEach(function (c) { drawCustomer(c, t); });
