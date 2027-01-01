@@ -125,6 +125,10 @@
   let customers = [];
   let barista = { x: 0, y: 0, bob: 0 };
 
+  // T07: Tap-to-serve support
+  let tapHandlers = [];  // { id, x, y, state } — screen-space hit targets for customers
+  let pointerHandler = null;
+
   // ── Helpers ────────────────────────────────────────────────
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -165,6 +169,7 @@
 
   function spawnCustomers() {
     customers = [];
+    tapHandlers = [];
     const v = VENUES[venueLevel];
     
     // T06: Calculate customer count based on venue max orders
@@ -190,14 +195,18 @@
     // Seated customers at tables
     for (let i = 0; i < seatedCount; i++) {
       const t = v.tables[i % v.tables.length];
+      const cx = t.x + t.w / 2;
+      const cy = t.y + t.d / 2;
       customers.push({
-        tx: t.x + t.w / 2,
-        ty: t.y + t.d / 2,
-        x: t.x + t.w / 2,
-        y: t.y + t.d / 2,
+        tx: cx,
+        ty: cy,
+        x: cx,
+        y: cy,
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
-        seated: true
+        seated: true,
+        state: 'wait',  // T07: tap-to-serve state
+        orderIdx: null  // will be linked from G.orders
       });
     }
     
@@ -205,15 +214,76 @@
     for (let i = 0; i < Math.min(standingCount, 8); i++) { // Cap visual standing at 8
       const doorX = 0.5;
       const doorY = v.grid.d - 1;
+      const sx = doorX + (i % 3) * 0.8;
+      const sy = doorY + Math.floor(i / 3) * 0.6;
       customers.push({
-        tx: doorX + (i % 3) * 0.8,
-        ty: doorY + Math.floor(i / 3) * 0.6,
-        x: doorX + (i % 3) * 0.8,
-        y: doorY + Math.floor(i / 3) * 0.6,
+        tx: sx,
+        ty: sy,
+        x: sx,
+        y: sy,
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
-        seated: false
+        seated: false,
+        state: 'wait',  // T07: tap-to-serve state
+        orderIdx: null
       });
+    }
+  }
+
+  // T07: Sync tap hit-targets from customers each frame.
+  // Each waiting customer gets a 44×44px logical-space hit zone centred on their
+  // screen position. The scene converts these to screen coords in the pointerdown handler.
+  function syncTapTargets() {
+    tapHandlers = [];
+    if (!canvas) return;
+    const scale = canvas.width / 480;  // logical width is 480
+    for (let i = 0; i < customers.length; i++) {
+      const c = customers[i];
+      if (c.state !== 'wait') continue;
+      const p = iso(c.x, c.y);
+      tapHandlers.push({
+        id: i,
+        x: p.x / scale,   // store in logical 480-space
+        y: p.y / scale
+      });
+    }
+  }
+
+  // T07: Pointer-down handler — converts screen coords to 480×344 logical space,
+  // finds nearest waiting customer within 26px, dispatches cafe:serve event.
+  function onPointerDown(e) {
+    if (!canvas || !mounted || destroyed) return;
+    // Prevent double-fire on touch devices (pointerdown fires for both mouse and touch)
+    if (e.pointerType === 'touch' && e.isPrimary === false) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = 480 / rect.width;
+    const scaleY = 344 / rect.height;
+    const lx = (e.clientX - rect.left) * scaleX;
+    const ly = (e.clientY - rect.top) * scaleY;
+    
+    // Find nearest waiting customer within 26px logical space
+    let bestDist = 26;
+    let bestIdx = -1;
+    for (let i = 0; i < tapHandlers.length; i++) {
+      const th = tapHandlers[i];
+      const dx = lx - th.x;
+      const dy = ly - th.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = th.id;
+      }
+    }
+    
+    if (bestIdx >= 0) {
+      // Dispatch cafe:serve event with the customer's order index
+      // The event carries the customer index; index.html maps it to G.orders
+      const evt = new CustomEvent('cafe:serve', {
+        detail: { customerIdx: bestIdx, source: 'tap' },
+        bubbles: true
+      });
+      canvas.dispatchEvent(evt);
     }
   }
 
@@ -1060,6 +1130,9 @@
     // Customer idle bob handled in draw via time
     updateParticles(dt);
     if (Math.random() < 0.3) emitParticle();
+    
+    // T07: Sync tap hit targets from customers
+    syncTapTargets();
 
     drawFrame(animTime);
   }
@@ -1072,14 +1145,20 @@
     const el = document.getElementById("cafe-canvas");
     if (!el) return;
     canvas = el;
-    canvas.width = 320;
-    canvas.height = 200;
+    canvas.width = 480;
+    canvas.height = 344;
     ctx = canvas.getContext("2d");
     mounted = true;
     destroyed = false;
     animTime = 0;
     lastTs = 0;
     particles = [];
+
+    // T07: Attach pointerdown for tap-to-serve
+    if (!pointerHandler) {
+      pointerHandler = onPointerDown.bind(null);
+      canvas.addEventListener('pointerdown', pointerHandler, { passive: false });
+    }
 
     // Read initial venue from game state if available
     if (typeof G !== "undefined" && G && typeof G.venueLevel === "number") {
@@ -1103,10 +1182,16 @@
     mounted = false;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
+    // T07: Remove pointer handler
+    if (pointerHandler && canvas) {
+      canvas.removeEventListener('pointerdown', pointerHandler);
+      pointerHandler = null;
+    }
     canvas = null;
     ctx = null;
     particles = [];
     customers = [];
+    tapHandlers = [];
   }
 
   // ── Auto-mount ─────────────────────────────────────────────

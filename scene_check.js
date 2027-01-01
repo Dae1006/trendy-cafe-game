@@ -40,7 +40,9 @@ function makeCanvas() {
     width: 0, height: 0, style: {},
     getContext() { return ctx2d; },
     addEventListener() {},
-    getBoundingClientRect() { return { left: 0, top: 0 }; }
+    removeEventListener() {},
+    dispatchEvent() {},
+    getBoundingClientRect() { return { left: 0, top: 0, width: 480, height: 344 }; }
   };
 }
 const ctx2d = new Proxy({}, {
@@ -93,7 +95,7 @@ console.log("=== scene_check.js (cafe_scene_v13) ===");
 // 1. Scene mounted
 check("window.cafeSceneV13 exists", typeof global.cafeSceneV13 === "object");
 check("window.cafeSceneV11 compat exists", typeof global.cafeSceneV11 === "object");
-check("canvas mounted", canvasEl.width === 320 && canvasEl.height === 200);
+check("canvas mounted", canvasEl.width === 480 && canvasEl.height === 344);
 
 // 2. Pump frames without errors
 pumpFrames(5);

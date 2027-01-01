@@ -722,7 +722,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 <script src="audio.js"></script>
 
 <!-- ☕ CAFE SCENE CANVAS -->
-<canvas id="cafe-canvas" width="320" height="200" style="display:block;margin:0 auto;max-width:100%"></canvas>
+<canvas id="cafe-canvas" width="480" height="344" style="display:block;margin:0 auto;max-width:100%;cursor:pointer"></canvas>
 <script>
 // Remove loading screen after all scripts load
 window.addEventListener('load', function() {
@@ -2900,6 +2900,17 @@ document.addEventListener('click', function initAudio() {
   AudioEngine.init();
   document.removeEventListener('click', initAudio);
 }, {once: true});
+
+// T07: Listen for cafe:serve events from canvas tap-to-serve
+// The scene dispatches cafe:serve with detail.customerIdx — we map that to G.orders index.
+// Customer indices in the scene correspond 1:1 to G.orders (same spawn order).
+document.addEventListener('cafe:serve', function(e) {
+  if (!e.detail || typeof e.detail.customerIdx !== 'number') return;
+  var idx = e.detail.customerIdx;
+  if (idx >= 0 && idx < G.orders.length) {
+    serveOrder(idx);
+  }
+});
 
 console.log('✅ Trendy Cafe V9 Ultimate started!');
 console.log('✅ Unlocked menu:', G.unlockedMenu);
