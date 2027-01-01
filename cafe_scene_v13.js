@@ -1612,6 +1612,30 @@
     boot();
   }
 
+  // ── T12: Draw item thumbnail on external canvas ────────
+  function drawItemThumb(extCtx, itemId, w, h) {
+    if (!extCtx) return;
+    const art = TREND_ART[itemId];
+    if (art && ART[art.draw]) {
+      // Use scene ART system: set up temporary ctx, scale, and draw
+      const prevCtx = ctx;
+      const prevCanvas = canvas;
+      ctx = extCtx;
+      canvas = { width: w, height: h };
+      try {
+        extCtx.save();
+        const scale = Math.min(w, h) / 32;
+        extCtx.translate(w/2, h/2);
+        extCtx.scale(scale, scale);
+        extCtx.translate(-0.5, -0.5);
+        ART[art.draw](0.5, 0.5, 0);
+        extCtx.restore();
+      } catch(e) { /* fallback to emoji */ }
+      ctx = prevCtx;
+      canvas = prevCanvas;
+    }
+  }
+
   // ── Public API ─────────────────────────────────────────────
   window.cafeSceneV13 = {
     mount: mount,
@@ -1628,7 +1652,9 @@
     triggerLevelUpConfetti: spawnLevelUpConfetti,
     triggerAngryEffect: spawnAngryEffect,
     // T09: Season overlay
-    setSeason: setSeason
+    setSeason: setSeason,
+    // T12: Item thumbnail drawing
+    drawItemThumb: drawItemThumb
   };
 
   // Backward compatibility: old code may reference window.cafeSceneV11

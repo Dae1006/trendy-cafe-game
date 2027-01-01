@@ -8,19 +8,23 @@
 /* Week 4: Pixel-art consistent UI with warm cozy theme */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+/* T12: Baloo 2 font - full Vietnamese diacritics */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 *{margin:0;padding:0;box-sizing:border-box;overflow-x:hidden}
 html{overflow-x:hidden;position:relative}
 body{
-  font-family:'Courier New',monospace;
-  background:linear-gradient(180deg,#1a0f0a 0%,#2a1810 50%,#1a0f0a 100%);
-  color:#f5e6d3;
+  font-family:'Baloo 2','Courier New',monospace;
+  background:#1f5a52;
+  color:#3a2430;
   max-width:480px;
   margin:0 auto;
   min-height:100vh;
-  font-size:12px;
+  font-size:13px;
   overflow-x:hidden;
   position:relative;
-  image-rendering:pixelated;
+  image-rendering:auto;
   padding-bottom:60px;
 }
 
@@ -40,17 +44,18 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 @keyframes cozyGlow{0%,100%{background:rgba(139,111,71,0.2)}50%{background:rgba(139,111,71,0.4)}}
 @keyframes pixelBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
-/* Week 4: Warm cozy header */
+/* T12: Warm cozy header with scene palette */
 #hdr{
   padding:12px 15px;
-  background:linear-gradient(135deg,#3d2817 0%,#5c4033 50%,#3d2817 100%);
-  border-bottom:4px solid #8B6F47;
+  background:linear-gradient(135deg,#3a2430 0%,#5c3a4a 50%,#3a2430 100%);
+  border-bottom:4px solid #d8452f;
   display:flex;
   justify-content:space-between;
   flex-wrap:wrap;
   gap:5px;
   box-shadow:0 4px 12px rgba(0,0,0,0.5);
   position:relative;
+  color:#f7ead0;
 }
 #hdr::before{
   content:'';
@@ -60,7 +65,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   background:linear-gradient(90deg,transparent,#FFD700,transparent);
 }
 
-.gold{color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,0.5)}
+.gold{color:#f0b94e;text-shadow:0 0 8px rgba(240,185,78,0.5)}
 .gold:hover{animation:glow 1s ease-in-out}
 
 /* Week 4: Enhanced XP bar with warm gradient */
@@ -81,7 +86,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.3);
 }
 
-/* T10: Bottom navigation bar - 5 items with SVG icons */
+/* T12: Bottom navigation bar - 5 items with SVG icons */
 #bottom-nav{
   position:fixed;
   bottom:0;
@@ -93,8 +98,8 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   display:flex;
   justify-content:space-around;
   align-items:center;
-  background:linear-gradient(180deg,#2a1810,#1a0f0a);
-  border-top:3px solid #8B6F47;
+  background:#3a2430;
+  border-top:3px solid #d8452f;
   z-index:900;
   box-shadow:0 -4px 12px rgba(0,0,0,0.5);
 }
@@ -108,7 +113,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   border:none;
   color:#a09090;
   cursor:pointer;
-  font-family:inherit;
+  font-family:'Baloo 2',inherit;
   font-size:10px;
   padding:4px 8px;
   min-width:56px;
@@ -122,10 +127,10 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   transition:all 0.2s;
 }
 .nav-item.active{
-  color:#FFD700;
+  color:#f0b94e;
 }
 .nav-item.active svg{
-  filter:drop-shadow(0 0 4px rgba(255,215,0,0.5));
+  filter:drop-shadow(0 0 4px rgba(240,185,78,0.5));
 }
 .nav-item:hover{
   color:#f5e6d3;
@@ -137,12 +142,13 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   font-weight:bold;
 }
 
-/* Week 4: Cozy content area */
+/* T12: Cozy content area with scene palette */
 #content{
   min-height:400px;
   padding:15px;
-  background:linear-gradient(180deg,#1a0f0a,#2a1810);
+  background:#1f5a52;
   position:relative;
+  color:#f7ead0;
 }
 #content::before{
   content:'';
@@ -152,33 +158,33 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   background:linear-gradient(90deg,transparent,rgba(139,111,71,0.5),transparent);
 }
 
-/* Week 4: Pixel-art cards with warm borders */
+/* T12: Pixel-art cards with scene palette */
 .card{
   padding:12px;
   margin:8px 0;
-  background:linear-gradient(145deg,#3d2817,#2a1810);
-  border:3px solid #5c4033;
+  background:#f7ead0;
+  border:3px solid #d4c4a8;
   border-radius:0;
   display:flex;
   justify-content:space-between;
   align-items:center;
   transition:all 0.2s;
   position:relative;
-  image-rendering:pixelated;
+  color:#3a2430;
 }
 .card::before{
   content:'';
   position:absolute;
   top:0;left:0;
   width:4px;height:4px;
-  background:#FFD700;
+  background:#d8452f;
 }
 .card::after{
   content:'';
   position:absolute;
   bottom:0;right:0;
   width:4px;height:4px;
-  background:#FFD700;
+  background:#d8452f;
 }
 .card.new-card{animation:none}
 .card:hover{
@@ -189,51 +195,61 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 .card.rare{border-color:#9b59b6;background:linear-gradient(145deg,#2c1a4a,#1a1a4e)}
 .card.epic{border-color:#e74c3c;background:linear-gradient(145deg,#4a1a1a,#1a1a4e)}
 
-/* Week 4: Pixel-art buttons */
+/* T12: Pixel-art buttons with scene palette */
 .btn{
   padding:8px 16px;
-  border:3px solid #2a1810;
-  background:linear-gradient(180deg,#A05A6B,#8B475D);
-  color:#f5e6d3;
+  border:3px solid #3a2430;
+  background:#d8452f;
+  color:#f7ead0;
   cursor:pointer;
-  font-family:inherit;
-  font-size:11px;
+  font-family:'Baloo 2',inherit;
+  font-size:13px;
   margin:4px;
   border-radius:0;
   transition:all 0.15s;
   position:relative;
   text-shadow:1px 1px 0 rgba(0,0,0,0.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 2px 0 #2a1810;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 2px 0 #3a2430;
 }
 .btn:hover{
   transform:translateY(-1px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(160,90,107,0.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #3a2430,0 0 15px rgba(216,69,47,0.4);
 }
 .btn:active{
   transform:translateY(1px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 0 #2a1810;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 1px 0 #3a2430;
 }
 .btn:disabled{
-  background:#4a4a4a;
+  background:#6a6a6a;
   cursor:not-allowed;
   transform:none;
   box-shadow:none;
   opacity:0.6;
 }
 .btn.green{
-  background:linear-gradient(180deg,#5a8a5a,#4a7a4a);
+  background:#4a8a4a;
 }
-.btn.green:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,138,90,0.4)}
+.btn.green:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #3a2430,0 0 15px rgba(74,138,74,0.4)}
 .btn.blue{
-  background:linear-gradient(180deg,#5a7a9a,#4a6a8a);
+  background:#4a6a9a;
 }
-.btn.blue:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(90,122,154,0.4)}
+.btn.blue:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #3a2430,0 0 15px rgba(74,106,154,0.4)}
 .btn.purple{
-  background:linear-gradient(180deg,#7a5a9a,#6a4a8a);
+  background:#7a5a9a;
 }
-.btn.purple:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #2a1810,0 0 15px rgba(122,90,154,0.4)}
+.btn.purple:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 3px 0 #3a2430,0 0 15px rgba(122,90,154,0.4)}
 
 .empty{padding:20px;text-align:center;color:#a09090}
+
+/* T12: Art thumbnail for item cards */
+.item-thumb{
+  width:48px;
+  height:48px;
+  image-rendering:pixelated;
+  border:2px solid #d4c4a8;
+  background:#1f5a52;
+  flex-shrink:0;
+}
 
 /* Week 4: Notification styling */
 #notif{
@@ -276,12 +292,13 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   pointer-events:none;
 }
 .notif-item{
-  background:linear-gradient(135deg,#3d2817,#2a1810);
-  color:#FFD700;
+  background:#3a2430;
+  color:#f0b94e;
   padding:6px 14px;
-  border:2px solid #8B6F47;
+  border:2px solid #d8452f;
   border-radius:0;
-  font-size:11px;
+  font-size:13px;
+  font-family:'Baloo 2',inherit;
   animation:none;
   box-shadow:0 2px 8px rgba(0,0,0,0.4);
   pointer-events:auto;
@@ -1559,6 +1576,33 @@ function rand(min,max) { return Math.floor(Math.random()*(max-min+1))+min; }
 function clamp(v,min,max) { return Math.max(min,Math.min(max,v)); }
 function pick(arr) { return arr[rand(0,arr.length-1)]; }
 
+// T12: Art thumbnail system — draws item art on small canvas
+const _thumbCache = {};
+function getThumbDataURL(itemId) {
+  if (_thumbCache[itemId]) return _thumbCache[itemId];
+  const c = document.createElement('canvas');
+  c.width = 48; c.height = 48;
+  const ctx = c.getContext('2d');
+  if (!ctx) return '';
+  ctx.fillStyle = '#1f5a52';
+  ctx.fillRect(0, 0, 48, 48);
+  // Try to draw from scene ART system
+  if (window.cafeSceneV13 && window.cafeSceneV13.drawItemThumb) {
+    try { window.cafeSceneV13.drawItemThumb(ctx, itemId, 48, 48); } catch(e) {}
+  }
+  // Fallback: draw emoji centered
+  const item = MENU.find(m=>m.id===itemId) || TRENDS.find(t=>t.id===itemId) || EQUIPMENT.find(e=>e.id===itemId);
+  if (item && item.icon) {
+    ctx.font = '28px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.icon, 24, 26);
+  }
+  const url = c.toDataURL();
+  _thumbCache[itemId] = url;
+  return url;
+}
+
 function notify(msg, duration=2000) {
   const area = document.getElementById('notif-area');
   // T11: Max 2 notifications at a time
@@ -1808,30 +1852,33 @@ function serveOrder(idx) {
 function renderTrends() {
   const el = document.getElementById('panel-trends');
   if (!el) return;
-  let html = '<h3 style="color:#FFD700;margin-bottom:8px">🛒 Trend Decorations (' + G.trendItems.length + '/' + TRENDS.length + ')</h3>';
-  html += '<div style="padding:10px;background:linear-gradient(90deg,#164829,#1a1a4e);border:1px solid #FFD700;border-radius:8px;margin-bottom:10px;font-size:12px">';
+  let html = '<h3 style="color:#f0b94e;margin-bottom:8px">🛒 Trend Decorations (' + G.trendItems.length + '/' + TRENDS.length + ')</h3>';
+  html += '<div style="padding:10px;background:#3a2430;border:1px solid #f0b94e;border-radius:4px;margin-bottom:10px;font-size:13px;color:#f7ead0">';
   html += getSeasonEmoji() + ' <strong>' + getSeasonName() + '</strong> season active!<br>';
-  html += '<span style="color:#a0a0b0">' + getSeasonDescription() + '</span></div>';
+  html += '<span style="color:#a09090">' + getSeasonDescription() + '</span></div>';
   if (currentSportsEvent) {
-    html += '<div style="padding:10px;background:linear-gradient(90deg,#2c1a4a,#1a1a4e);border:1px solid #9b59b6;border-radius:8px;margin-bottom:10px;font-size:12px">';
+    html += '<div style="padding:10px;background:#3a2430;border:1px solid #9b59b6;border-radius:4px;margin-bottom:10px;font-size:13px;color:#f7ead0">';
     html += '⚽ <strong>' + currentSportsEvent.name + '</strong><br>';
-    html += '<span style="color:#a0a0b0">' + currentSportsEvent.desc + ' — ' + currentSportsEvent.daysLeft + ' days left</span></div>';
+    html += '<span style="color:#a09090">' + currentSportsEvent.desc + ' — ' + currentSportsEvent.daysLeft + ' days left</span></div>';
   }
   let lastRarity = '';
   TRENDS.forEach(t => {
     const owned = G.trendItems.find(x => x.id === t.id);
-    const rarityColor = t.r==='common'?'#a0a0b0':t.r==='rare'?'#9b59b6':t.r==='epic'?'#e74c3c':t.r==='legend'?'#FFD700':'#FF6347';
+    const rarityColor = t.r==='common'?'#a09090':t.r==='rare'?'#9b59b6':t.r==='epic'?'#e74c3c':t.r==='legend'?'#f0b94e':'#FF6347';
     const rarityEmoji = t.r==='common'?'⬜':t.r==='rare'?'🟪':t.r==='epic'?'🟥':t.r==='legend'?'🟨':'🟧';
     if (t.r==='legend'&&G.lv<60&&!owned) return;
     if (t.r==='epic'&&G.lv<40&&!owned) return;
     if (t.r==='mythic'&&G.lv<90&&!owned) return;
     if (t.r!==lastRarity){const catNames={common:'Common',rare:'Rare',epic:'Epic',legend:'Legendary',mythic:'Mythic'};html+='<div class="section-title">'+rarityEmoji+' '+catNames[t.r]+'</div>';lastRarity=t.r;}
-    html+='<div class="card '+(owned?'epic':'')+'"><div><strong style="color:'+rarityColor+'">'+t.icon+' '+t.name+'</strong>';
-    html+='<div style="color:#a0a0b0;font-size:10px">'+t.desc+'</div></div><div>';
+    const thumbUrl = getThumbDataURL(t.id);
+    html+='<div class="card '+(owned?'epic':'')+'"><div style="display:flex;align-items:center;gap:8px">';
+    html+='<img class="item-thumb" src="'+thumbUrl+'" alt="'+t.name+'" loading="lazy">';
+    html+='<div><strong style="color:'+rarityColor+'">'+t.icon+' '+t.name+'</strong>';
+    html+='<div style="color:#6a5a5a;font-size:11px">'+t.desc+'</div></div></div><div>';
     if(owned){html+='<span style="color:#28a745">✅ OWNED</span>';}else{html+='<span class="gold">'+t.cost.toLocaleString()+'₫</span><br>';html+='<button class="btn" onclick="buyTrend(\''+t.id+'\')">BUY</button>';}
     html+='</div></div>';
   });
-  html+='<div style="padding:8px;background:#16213e;border-radius:6px;font-size:11px;color:#a0a0b0;margin-top:8px">';
+  html+='<div style="padding:8px;background:#3a2430;border-radius:4px;font-size:11px;color:#a09090;margin-top:8px">';
   html+='💡 Total trend revenue bonus: +'+((G.trendItems.reduce((a,t)=>a+(t.revenueBonus||0),0))*100).toFixed(0)+'% revenue</div>';
   el.innerHTML=html;
 }
@@ -2348,20 +2395,24 @@ let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.
 function renderMenu() {
   const el = document.getElementById('panel-menu');
   if (!el) return;
-  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🍽️ Menu (${G.unlockedMenu.length}/${MENU.length})</h3>`;
+  let html = `<h3 style="color:#f0b94e;margin-bottom:8px">🍽️ Menu (${G.unlockedMenu.length}/${MENU.length})</h3>`;
   
   MENU.forEach(m => {
     const unlocked = G.unlockedMenu.includes(m.id);
-    const rarityColor = m.rarity === 5 ? '#FFD700' : m.rarity === 4 ? '#e74c3c' : m.rarity >= 3 ? '#9b59b6' : m.rarity >= 2 ? '#3498db' : '#a0a0b0';
+    const rarityColor = m.rarity === 5 ? '#f0b94e' : m.rarity === 4 ? '#e74c3c' : m.rarity >= 3 ? '#9b59b6' : m.rarity >= 2 ? '#3498db' : '#a0a0b0';
+    const thumbUrl = getThumbDataURL(m.id);
     
     html += `<div class="card" style="${unlocked ? '' : 'opacity:0.4'}">
-      <div>
-        <strong>${m.icon} ${m.name}</strong>
-        <div style="color:${rarityColor};font-size:9px">★${'★'.repeat(m.rarity)}</div>
-        <div style="color:#a0a0b0;font-size:10px">Cost: ${m.cost}₫ | Price: ${m.price[0]}-${m.price[1]}₫</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <img class="item-thumb" src="${thumbUrl}" alt="${m.name}" loading="lazy">
+        <div>
+          <strong>${m.icon} ${m.name}</strong>
+          <div style="color:${rarityColor};font-size:10px">★${'★'.repeat(m.rarity)}</div>
+          <div style="color:#6a5a5a;font-size:11px">Cost: ${m.cost}₫ | Price: ${m.price[0]}-${m.price[1]}₫</div>
+        </div>
       </div>
       <div>
-        ${unlocked ? '<span style="color:#28a745">✅ Unlocked</span>' : '<span style="color:#FF6347;font-size:10px">🔒 Locked</span>'}
+        ${unlocked ? '<span style="color:#28a745">✅ Unlocked</span>' : '<span style="color:#d8452f;font-size:11px">🔒 Locked</span>'}
       </div>
     </div>`;
   });
@@ -2568,7 +2619,7 @@ function renderShop() {
   const el = document.getElementById('panel-shop');
   if (!el) return;
   
-  let html = `<h3 style="color:#FFD700;margin-bottom:8px">🛒 Trend Decorations (${G.trendItems.length}/${TRENDS.length})</h3>`;
+  let html = `<h3 style="color:#f0b94e;margin-bottom:8px">🛒 Trend Decorations (${G.trendItems.length}/${TRENDS.length})</h3>`;
   
   // V8: Show categories
   const categories = [
@@ -2581,7 +2632,7 @@ function renderShop() {
   
   TRENDS.forEach(t => {
     const owned = G.trendItems.find(x => x.id === t.id);
-    const rarityColor = t.r === 'common' ? '#a0a0b0' : t.r === 'rare' ? '#9b59b6' : t.r === 'epic' ? '#e74c3c' : t.r === 'legend' ? '#FFD700' : '#FF6347';
+    const rarityColor = t.r === 'common' ? '#a09090' : t.r === 'rare' ? '#9b59b6' : t.r === 'epic' ? '#e74c3c' : t.r === 'legend' ? '#f0b94e' : '#FF6347';
     const rarityEmoji = t.r === 'common' ? '⬜' : t.r === 'rare' ? '🟪' : t.r === 'epic' ? '🟥' : t.r === 'legend' ? '🟨' : '🟧';
     
     // Hide legendary items until level 60
@@ -2591,10 +2642,14 @@ function renderShop() {
     // Hide mythic items until level 90
     if (t.r === 'mythic' && G.lv < 90 && !owned) return;
     
+    const thumbUrl = getThumbDataURL(t.id);
     html += `<div class="card ${owned ? 'epic' : ''}">
-      <div>
-        <strong style="color:${rarityColor}">${rarityEmoji} ${t.icon} ${t.name}</strong>
-        <div style="color:#a0a0b0;font-size:10px">${t.desc}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <img class="item-thumb" src="${thumbUrl}" alt="${t.name}" loading="lazy">
+        <div>
+          <strong style="color:${rarityColor}">${rarityEmoji} ${t.icon} ${t.name}</strong>
+          <div style="color:#6a5a5a;font-size:11px">${t.desc}</div>
+        </div>
       </div>
       <div>
         ${owned ? '<span style="color:#28a745">✅ OWNED</span>' : `<span class="gold">${t.cost.toLocaleString()}₫</span><br><button class="btn" onclick="buyTrend('${t.id}')">BUY</button>`}
