@@ -166,9 +166,29 @@
   function spawnCustomers() {
     customers = [];
     const v = VENUES[venueLevel];
-    const count = clamp(2 + venueLevel, 2, 6);
+    
+    // T06: Calculate customer count based on venue max orders
+    let maxOrders = 8; // default street venue
+    if (typeof G !== 'undefined' && G && typeof G.venueLevel === 'number') {
+      // Use venue type max orders from game config
+      const venueTypes = [
+        { maxOrders: 8 },   // street
+        { maxOrders: 14 },  // mall
+        { maxOrders: 20 },  // garden
+        { maxOrders: 28 }   // park
+      ];
+      maxOrders = venueTypes[G.venueLevel]?.maxOrders || 8;
+    }
+    
+    // Seated customers: ~40% of max orders (tables capacity)
+    const seatedCount = Math.min(v.tables.length * 2, Math.ceil(maxOrders * 0.4));
+    // Standing customers: remaining orders (show at door as "+N")
+    const standingCount = Math.max(0, maxOrders - seatedCount);
+    
     const palette = ["#E8C87A", "#FFD700", "#FDDCB5", "#D32F2F", "#1565C0", "#2E7D32"];
-    for (let i = 0; i < count; i++) {
+    
+    // Seated customers at tables
+    for (let i = 0; i < seatedCount; i++) {
       const t = v.tables[i % v.tables.length];
       customers.push({
         tx: t.x + t.w / 2,
@@ -178,6 +198,21 @@
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
         seated: true
+      });
+    }
+    
+    // Standing customers near door (shown as queue)
+    for (let i = 0; i < Math.min(standingCount, 8); i++) { // Cap visual standing at 8
+      const doorX = 0.5;
+      const doorY = v.grid.d - 1;
+      customers.push({
+        tx: doorX + (i % 3) * 0.8,
+        ty: doorY + Math.floor(i / 3) * 0.6,
+        x: doorX + (i % 3) * 0.8,
+        y: doorY + Math.floor(i / 3) * 0.6,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[i % palette.length],
+        seated: false
       });
     }
   }
@@ -962,6 +997,18 @@
 
     // Customers
     customers.forEach(function (c) { drawCustomer(c, t); });
+
+    // Standing customer queue indicator (T06)
+    const standingCount = customers.filter(c => !c.seated).length;
+    if (standingCount > 0) {
+      const doorP = iso(0.5, VENUES[venueLevel].grid.d - 1);
+      ctx.fillStyle = 'rgba(0,0,0,0.7)';
+      ctx.fillRect(doorP.x - 12, doorP.y - 30, 24, 14);
+      ctx.fillStyle = '#FFD700';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('+' + standingCount, doorP.x, doorP.y - 20);
+    }
 
     // Barista
     drawBarista(t);
