@@ -384,6 +384,214 @@
     });
   }
 
+  // ── Equipment Drawing (T04) ──────────────────────────────
+  function drawEquipment() {
+    if (typeof G === 'undefined' || !G.equipment) return;
+    const eq = G.equipment;
+    const t = animTime;
+    
+    // WiFi router (wall right, on shelf)
+    if (eq.wifi > 0) {
+      const p = iso(10, 1);
+      // Router box
+      ctx.fillStyle = '#2C2C2C';
+      ctx.fillRect(p.x - 6, p.y - 12, 12, 6);
+      // Blinking signal rings
+      for (let i = 0; i < 3; i++) {
+        const phase = (t * 2 + i * 0.3) % 1;
+        const alpha = Math.sin(phase * Math.PI) * 0.7;
+        ctx.strokeStyle = `rgba(76, 175, 80, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y - 14, 4 + i * 3 + Math.sin(t * 3 + i) * 2, -Math.PI * 0.8, Math.PI * 0.8);
+        ctx.stroke();
+      }
+    }
+    
+    // Bar counter (extends counter end, x≈8)
+    if (eq.bar_counter > 0) {
+      const baseX = 8, baseY = 2;
+      // Extended counter surface
+      drawIsoBox(baseX, baseY, 2, 1, 18, shade(VENUES[venueLevel].accent, 30), VENUES[venueLevel].woodDark);
+      // 2 stools
+      for (let i = 0; i < 2; i++) {
+        const sp = iso(baseX + 0.5 + i * 1.2, baseY + 1.5);
+        ctx.fillStyle = '#8B4513';
+        ctx.fillRect(sp.x - 3, sp.y - 8, 6, 2);
+        ctx.fillStyle = '#654321';
+        ctx.fillRect(sp.x - 1, sp.y - 6, 2, 6);
+      }
+      // Colored bottles
+      const bottleColors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A'];
+      for (let i = 0; i < 4; i++) {
+        const bp = iso(baseX + 0.3 + i * 0.4, baseY + 0.5);
+        ctx.fillStyle = bottleColors[i % bottleColors.length];
+        ctx.fillRect(bp.x - 1.5, bp.y - 16, 3, 8);
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(bp.x - 1, bp.y - 18, 2, 2);
+      }
+    }
+    
+    // Auto espresso robot (on counter, x≈7.4)
+    if (eq.auto_espresso > 0) {
+      const p = iso(7.4, 2);
+      // Robot body
+      ctx.fillStyle = '#708090';
+      ctx.fillRect(p.x - 5, p.y - 20, 10, 12);
+      // Head
+      ctx.fillStyle = '#A9A9A9';
+      ctx.fillRect(p.x - 4, p.y - 24, 8, 6);
+      // Moving arm
+      const armAngle = Math.sin(t * 4) * 0.3;
+      ctx.strokeStyle = '#2F4F4F';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(p.x + 5, p.y - 16);
+      ctx.lineTo(p.x + 8 + Math.sin(armAngle) * 3, p.y - 12 + Math.cos(armAngle) * 2);
+      ctx.stroke();
+      // Eye LED
+      ctx.fillStyle = Math.sin(t * 5) > 0 ? '#FF0000' : '#8B0000';
+      ctx.fillRect(p.x - 1, p.y - 22, 2, 2);
+    }
+    
+    // Cooling system (AC unit, left wall, on window)
+    if (eq.cooling_sys > 0) {
+      const p = iso(0.5, 5);
+      // AC unit box
+      ctx.fillStyle = '#F5F5F5';
+      ctx.fillRect(p.x - 8, p.y - 28, 16, 8);
+      // Vent lines
+      ctx.strokeStyle = '#B0B0B0';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(p.x - 6 + i * 4, p.y - 26);
+        ctx.lineTo(p.x - 6 + i * 4, p.y - 22);
+        ctx.stroke();
+      }
+      // Wind lines (animated)
+      ctx.strokeStyle = 'rgba(173, 216, 230, 0.6)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const offset = Math.sin(t * 2 + i * 0.5) * 2;
+        ctx.beginPath();
+        ctx.moveTo(p.x + 8, p.y - 24 + i * 2);
+        ctx.quadraticCurveTo(p.x + 12 + offset, p.y - 24 + i * 2, p.x + 16, p.y - 22 + i * 2);
+        ctx.stroke();
+      }
+    }
+    
+    // Premium store (shelf with boxes and coffee bags, right back corner)
+    if (eq.premium_store > 0) {
+      const p = iso(11, 10);
+      // Shelf structure
+      ctx.fillStyle = '#8B7355';
+      ctx.fillRect(p.x - 10, p.y - 24, 20, 2);
+      ctx.fillRect(p.x - 10, p.y - 16, 20, 2);
+      // Boxes
+      const boxColors = ['#D2691E', '#CD853F', '#DEB887'];
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = boxColors[i % boxColors.length];
+        ctx.fillRect(p.x - 8 + i * 6, p.y - 22, 5, 6);
+      }
+      // Coffee bags
+      ctx.fillStyle = '#3C1414';
+      ctx.fillRect(p.x - 6, p.y - 14, 4, 8);
+      ctx.fillStyle = '#F5DEB3';
+      ctx.fillRect(p.x - 5, p.y - 13, 2, 2);
+      ctx.fillStyle = '#2F1B14';
+      ctx.fillRect(p.x + 2, p.y - 14, 4, 8);
+      ctx.fillStyle = '#FFF8DC';
+      ctx.fillRect(p.x + 3, p.y - 13, 2, 2);
+    }
+    
+    // Outdoor tent (striped awning, outside left door)
+    if (eq.outdoor_tent > 0) {
+      const p = iso(-1, 6);
+      // Tent poles
+      ctx.strokeStyle = '#654321';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(p.x - 8, p.y);
+      ctx.lineTo(p.x - 8, p.y - 20);
+      ctx.moveTo(p.x + 8, p.y);
+      ctx.lineTo(p.x + 8, p.y - 20);
+      ctx.stroke();
+      // Striped awning
+      const stripeWidth = 4;
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#FF6347' : '#FFFACD';
+        ctx.fillRect(p.x - 8 + i * stripeWidth, p.y - 20, stripeWidth, 6);
+      }
+      // Scalloped edge
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#FF6347' : '#FFFACD';
+        ctx.beginPath();
+        ctx.arc(p.x - 6 + i * stripeWidth, p.y - 14, 2, 0, Math.PI);
+        ctx.fill();
+      }
+    }
+    
+    // Chandelier (hanging light, center room, z≈90)
+    if (eq.chandelier > 0) {
+      const p = iso(6, 6);
+      // Chain
+      ctx.strokeStyle = '#B8860B';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y - 40);
+      ctx.lineTo(p.x, p.y - 30);
+      ctx.stroke();
+      // Main body
+      ctx.fillStyle = '#FFD700';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 28, 6, 0, Math.PI * 2);
+      ctx.fill();
+      // Crystal drops
+      const dropCount = 6;
+      for (let i = 0; i < dropCount; i++) {
+        const angle = (i / dropCount) * Math.PI * 2;
+        const dx = Math.cos(angle) * 8;
+        const dy = Math.sin(angle) * 4;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.beginPath();
+        ctx.moveTo(p.x + dx, p.y - 26 + dy);
+        ctx.lineTo(p.x + dx - 1, p.y - 22 + dy);
+        ctx.lineTo(p.x + dx + 1, p.y - 22 + dy);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // Glow effect (night mode)
+      const glow = 0.3 + Math.sin(t * 2) * 0.1;
+      ctx.fillStyle = `rgba(255, 215, 0, ${glow})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 28, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Smart POS (large screen, replace current cash register)
+    if (eq.smart_pos > 0) {
+      const c = VENUES[venueLevel].counter;
+      const p = iso(c.x + c.w / 2, c.y);
+      // Screen frame
+      ctx.fillStyle = '#1C1C1C';
+      ctx.fillRect(p.x - 8, p.y - 22, 16, 10);
+      // Screen display
+      ctx.fillStyle = '#4169E1';
+      ctx.fillRect(p.x - 7, p.y - 21, 14, 8);
+      // Chart bars (animated)
+      const barCount = 4;
+      for (let i = 0; i < barCount; i++) {
+        const height = 2 + Math.sin(t * 3 + i) * 2;
+        ctx.fillStyle = '#00FF7F';
+        ctx.fillRect(p.x - 5 + i * 3, p.y - 15 - height, 2, height);
+      }
+      // Status indicator
+      ctx.fillStyle = Math.sin(t * 4) > 0 ? '#00FF00' : '#008000';
+      ctx.fillRect(p.x + 4, p.y - 20, 2, 2);
+    }
+  }
+
   function drawFrame(t) {
     if (!ctx || !canvas) return;
     const v = VENUES[venueLevel];
@@ -437,6 +645,9 @@
 
     // Plants
     v.plants.forEach(drawPlant);
+
+    // Equipment (T04)
+    drawEquipment();
 
     // Customers
     customers.forEach(function (c) { drawCustomer(c, t); });
