@@ -1,0 +1,111 @@
+/* theme_v14.css: giao diện "Sài Gòn ấm", nạp SAU khối <style> trong index.html.
+   Chỉ đổi hình thức. Muốn chỉnh màu thì sửa các biến ở :root. */
+:root{--green:#1f5a52;--deep:#17463f;--cream:#f7ead0;--sand:#ead7b0;--ink:#3a2430;--soft:#7a5f62;--red:#d8452f;--red2:#9b2c1c;--gold:#f0b94e;--ok:#23734f}
+html,body{background:var(--green)}
+body{font:600 15px/1.4 "Baloo 2",system-ui,sans-serif;cursor:auto;padding-bottom:84px}
+body button,.card,.notif-item{font-family:"Baloo 2",system-ui,sans-serif!important}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Thanh trên */
+#hdr{background:var(--green);border:0;box-shadow:none;padding:8px 14px;color:#fff6e2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 14px;font-size:16px;flex-wrap:nowrap}
+#hdr::before{display:none}
+#hdr .gold{color:#ffd98a;text-shadow:none;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+#hdr>span:nth-child(1){white-space:nowrap}
+#hdr>span:nth-child(2){display:flex;align-items:center;gap:8px;text-align:left!important;font-size:14px}
+#hdr>span:nth-child(3){grid-column:1/3;font-size:13px;display:flex;gap:6px;align-items:center}
+#hdr .level-badge{background:var(--gold);color:var(--ink);border:0;border-radius:99px;font-size:14px;padding:0 9px;line-height:22px}
+.xp-bar{height:10px;border:0;border-radius:99px;background:var(--deep);margin:0;flex:1}
+.xp-fill{background:var(--red);border-radius:99px;box-shadow:none}
+.reputation-stars{color:#ffd98a;text-shadow:none;letter-spacing:1px;font-size:15px}
+#hdr-tools{grid-column:3;grid-row:1/3;display:flex;gap:6px}
+#hdr-tools button{min-width:44px;height:44px;border:0;border-radius:12px;background:var(--deep)!important;color:#fff6e2!important;border-radius:12px!important;font-size:13px!important;font-weight:700;padding:0 8px;position:static!important;box-shadow:none!important;cursor:pointer;line-height:1.05}
+#hdr-tools svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Bảng âm lượng: ẩn cho tới khi bấm nút loa */
+.audio-controls,.audio-controls.collapsed{display:none;top:64px;right:12px;background:var(--cream);border:0;border-radius:14px;padding:12px;gap:10px;box-shadow:0 10px 28px rgba(20,10,20,.35)}
+.audio-controls.open{display:flex}
+.audio-controls .audio-slider-row,.audio-controls.collapsed .audio-slider-row{display:flex}
+.audio-slider-row span{color:var(--ink)!important;font-size:13px!important;width:34px}
+.volume-slider{width:150px;height:28px;background:none;border:0;accent-color:var(--red)}
+.audio-controls .audio-btn:nth-of-type(2){display:none}
+.audio-btn{background:var(--sand);color:var(--ink);border:0;border-radius:10px;min-height:40px;font-size:16px}
+
+/* Cảnh quán */
+#cafe-canvas{display:block;width:100%;touch-action:manipulation;border-radius:0}
+
+/* Thông báo: nổi ngay trên thanh dưới, không đè lên cảnh */
+#notif-area{top:auto;bottom:76px;width:calc(100% - 24px);max-width:456px}
+.notif-item{background:var(--ink);color:#fff6e2;border:0;border-radius:12px;font-size:14px;padding:8px 14px;box-shadow:0 6px 18px rgba(20,10,20,.35);white-space:normal;text-align:center}
+
+/* Tab con */
+#subnav{display:flex;gap:6px;padding:12px 14px 0;background:var(--green)}
+#subnav:empty{display:none}
+#subnav button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--deep);color:#fff6e2;font-size:15px;font-weight:700;cursor:pointer}
+#subnav button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+
+/* Trợ lý AI: nằm trong trang, không nổi che nút */
+#ai-dock{display:grid;gap:8px;padding:0 14px 8px}
+#ai-dock:empty{display:none}
+#ai-dock>div{position:static!important;z-index:0!important;max-width:none!important;background:var(--deep)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;padding:10px 14px!important;font:600 14px/1.4 "Baloo 2",system-ui,sans-serif!important;color:#fff6e2!important;animation:none!important}
+#ai-dock div div,#ai-dock span{font-size:14px!important;color:#fff6e2!important;border-color:rgba(255,246,226,.16)!important}
+#ai-dock>div>div:first-child,#ai-dock>div>div:first-child span:first-child{color:#ffd98a!important}
+
+/* Nội dung */
+#content{min-height:0;background:var(--green);padding:12px 14px 20px}
+#content::before{display:none}
+#content h3,.section-title{color:#fff6e2!important;font-size:20px!important;font-weight:700;text-shadow:none;border:0;padding:0;margin:6px 0 10px!important;line-height:1.2}
+.section-title{font-size:17px!important;margin-top:18px!important}
+.card,.venue-card,.equip-slot,.venue-card.current,.venue-card.upgrade,.card.epic,.card.rare{background:var(--cream);border:0;border-radius:16px;padding:12px 14px;margin:0 0 10px;color:var(--ink);box-shadow:0 3px 0 rgba(20,40,36,.35);gap:12px;transform:none!important;transition:none}
+.card::before,.card::after{display:none}
+.card strong,.venue-card strong{font-size:16px;font-weight:700;line-height:1.25;color:var(--ink)!important}
+.card>div:first-child,.venue-card>div:first-child{min-width:0;flex:1}
+.card>div:last-child:not(:first-child),.venue-card>div:last-child:not(:first-child){text-align:right;flex:none}
+.card.epic{background:#dfeadb}
+.venue-card.current{background:#dfeadb}
+.venue-card.upgrade{outline:3px solid var(--gold)}
+.venue-card.locked,.equip-slot.locked{background:#b9cbb9;opacity:1}
+.venue-card .venue-stats{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--soft)}
+.venue-stats span{display:inline;margin:0}
+/* Chữ viết màu thẳng trong HTML: kéo về màu đọc được trên nền kem */
+.card [style*="color"],.venue-card [style*="color"]{color:var(--soft)!important;font-size:13px!important;line-height:1.35}
+.card strong[style*="color"]{color:var(--ink)!important;font-size:16px!important}
+.card [style*="#28a745"],.venue-card [style*="#28a745"]{color:var(--ok)!important;font-weight:700}
+.card [style*="#FFD700"],.venue-card [style*="#FFD700"],.card .gold,.venue-card .gold{color:#8a4b00!important;text-shadow:none;font-weight:700}
+.card .gold,.venue-card .gold{font-size:16px}
+.venue-stats .gold{font-size:14px!important}
+.card [style*="#e74c3c"],.card [style*="#d8452f"]{color:var(--red2)!important}
+.item-thumb{width:64px;height:64px;border:0;border-radius:14px;background:#cfe3da;image-rendering:auto}
+.customer-avatar{font-size:26px}
+[id^=patience-]{border-radius:99px!important}
+.card div:has(>[id^=patience-]){width:130px!important;height:9px!important;background:#dcc79d!important;border-radius:99px!important}
+#content [style*="background:#16213e"],#content [style*="background:#3a2430"]{background:var(--deep)!important;border:0!important;border-radius:14px!important;padding:10px 14px!important;color:#fff6e2!important;font-size:14px!important}
+#content [style*="background:#16213e"] span{color:#ffd98a!important}
+.stat-row{border-bottom:1px solid rgba(255,246,226,.16);padding:9px 0;font-size:15px}
+.stat-label{color:#fff6e2}.stat-value,.stat-row .gold{color:#ffd98a!important;text-shadow:none;font-variant-numeric:tabular-nums}
+.mood-bar{border:0;border-radius:99px;background:#dcc79d}
+.mood-fill{background:var(--ok)!important}.mood-med .mood-fill{background:var(--gold)!important}.mood-low .mood-fill{background:var(--red)!important}
+.empty{color:#fff6e2;padding:22px;font-size:16px}
+
+/* Nút */
+.btn,.btn.green,.btn.purple,.btn.blue{border:0;border-radius:12px;min-height:44px;min-width:88px;padding:6px 14px;margin:4px 0 4px 4px;background:var(--red);color:#fff;font-size:15px;font-weight:700;text-shadow:none;box-shadow:0 3px 0 var(--red2);transition:none}
+.btn.purple,.btn.blue{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #b07f22}
+.btn:hover,.btn.green:hover{transform:none;box-shadow:0 3px 0 var(--red2)}
+.btn.purple:hover,.btn.blue:hover{box-shadow:0 3px 0 #b07f22}
+.btn:active,.btn.green:active,.btn.purple:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(58,36,48,.5)}
+.btn:disabled,.btn.purple:disabled{background:#d9c8a5;color:#6b5a50;box-shadow:none;opacity:1}
+
+/* Thanh dưới */
+#bottom-nav{height:64px;background:var(--cream);border:0;box-shadow:0 -3px 14px rgba(20,10,20,.25)}
+.nav-item{color:var(--soft);min-width:60px;min-height:52px;border-radius:14px;padding:4px 8px;transition:none}
+.nav-item .nav-label{font-size:13px;font-weight:700;line-height:1.1}
+.nav-item.active{color:#fff;background:var(--red)}.nav-item.active svg{filter:none}
+.nav-item:hover{background:var(--sand);color:var(--ink)}.nav-item.active:hover{background:var(--red);color:#fff}
+
+/* Màn hình chờ, hộp thoại */
+#loading-screen{background:var(--green)}
+.loading-title{color:#fff6e2;text-shadow:none;animation:none;font-size:34px;font-weight:700}
+.loading-bar-container{border:0;border-radius:99px;background:var(--deep);height:12px}.loading-bar-fill{background:var(--gold);border-radius:99px}
+.loading-text{color:#fff6e2;font-size:15px}
+.tip-content,.shortcuts-help{background:var(--cream);border:0;border-radius:20px;color:var(--ink);box-shadow:0 14px 40px rgba(20,10,20,.45)}
+.tip-content h3,.shortcuts-help h3{color:var(--ink);text-shadow:none;font-size:22px}.tip-content p{color:var(--ink)}
+.shortcut-key{background:var(--sand);border:0;border-radius:8px;color:var(--ink)}

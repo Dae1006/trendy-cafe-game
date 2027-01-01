@@ -700,6 +700,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   border:0;
 }
 </style>
+<link rel="stylesheet" href="theme_v14.css">`n<link rel="stylesheet" href="theme_v14.css">
 </head>
 <body>
 <!-- Week 4: Loading screen with progress bar -->
@@ -772,7 +773,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
   <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
   <script src="weather.js"></script>
-  <script src="cafe_scene_v13.js"></script>
+  <script src="cafe_scene_v14.js"></script>
   <script src="ai_agents.js"></script>
 
 <!-- Phase 4: Audio system -->
@@ -1792,8 +1793,8 @@ function serveOrder(idx) {
   const finalTip = Math.floor(o.tip * tipMult);
 
   // FAN customer tip bonus (must come AFTER finalTip is defined — T02 fix)
-  if (o.fanType && FAN_CUSTOMERS[o.fanType]) {
-    const fan = FAN_CUSTOMERS[o.fanType];
+  if (o.customer.fanType && FAN_CUSTOMERS[o.customer.fanType]) {
+    const fan = FAN_CUSTOMERS[o.customer.fanType];
     revenue = Math.floor(revenue * (fan.revenueMult || 1));
     const fanTipBonus = Math.floor(finalTip * (fan.tipMult || 1));
     G.totalTips += (fanTipBonus - finalTip);
@@ -3153,5 +3154,6 @@ console.log('✅ Trends:', G.trendItems.length);
 updateUI();
 
 </script>
+<script src="ui_v14.js"></script>
 </body>
 </html>
