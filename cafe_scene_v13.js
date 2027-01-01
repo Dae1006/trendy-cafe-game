@@ -138,6 +138,9 @@
   let angryEffects = [];  // { x, y, timer, type }
   let serveAnimations = []; // { type: 'cup'|'coin', x, y, tx, ty, progress, color }
 
+  // T09: Season overlay state
+  let currentSeason = 'spring';  // synced from G via window.cafeSceneV13.setSeason()
+
   // Check prefers-reduced-motion
   try {
     const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -302,6 +305,153 @@
         bubbles: true
       });
       canvas.dispatchEvent(evt);
+    }
+  }
+
+  // ── T09: Season Overlay System ──────────────────────────────
+
+  function setSeason(season) {
+    if (['spring','summer','autumn','winter'].indexOf(season) >= 0) {
+      currentSeason = season;
+    }
+  }
+
+  // Draw season-specific overlay on top of the scene
+  function drawSeasonOverlay(t) {
+    if (!ctx || !canvas) return;
+    const W = canvas.width, H = canvas.height;
+    
+    switch (currentSeason) {
+      case 'spring':
+        drawSpringOverlay(t, W, H);
+        break;
+      case 'summer':
+        drawSummerOverlay(t, W, H);
+        break;
+      case 'autumn':
+        drawAutumnOverlay(t, W, H);
+        break;
+      case 'winter':
+        drawWinterOverlay(t, W, H);
+        break;
+    }
+  }
+
+  // Spring: apricot blossom branches + red envelopes
+  function drawSpringOverlay(t, W, H) {
+    // Pink blossom particles floating
+    const blossomCount = 8;
+    for (let i = 0; i < blossomCount; i++) {
+      const phase = t * 0.5 + i * 1.3;
+      const bx = (W * 0.1 + i * W / blossomCount + Math.sin(phase) * 20) % W;
+      const by = (H * 0.1 + (t * 15 + i * 40) % H);
+      const size = 2 + Math.sin(phase * 2) * 1;
+      ctx.fillStyle = 'rgba(255, 183, 197, ' + (0.4 + Math.sin(phase) * 0.2) + ')';
+      ctx.beginPath();
+      ctx.arc(bx, by, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Red envelope decorations in corners
+    ctx.fillStyle = 'rgba(220, 20, 60, 0.6)';
+    ctx.fillRect(4, H - 30, 12, 16);
+    ctx.fillStyle = '#FFD700';
+    ctx.fillRect(6, H - 28, 8, 4);
+    ctx.fillRect(W - 16, H - 30, 12, 16);
+    ctx.fillRect(W - 14, H - 28, 8, 4);
+  }
+
+  // Summer: fan blades + harsh sunlight rays
+  function drawSummerOverlay(t, W, H) {
+    // Sunlight rays from top-right
+    const rayCount = 5;
+    ctx.save();
+    ctx.globalAlpha = 0.08 + Math.sin(t * 2) * 0.03;
+    ctx.fillStyle = '#FFD700';
+    for (let i = 0; i < rayCount; i++) {
+      const angle = -0.8 + i * 0.3;
+      ctx.beginPath();
+      ctx.moveTo(W, 0);
+      ctx.lineTo(W - 60 - i * 30, H);
+      ctx.lineTo(W - 40 - i * 30, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+    
+    // Fan blade indicator (bottom-left)
+    const fanAngle = t * 3;
+    ctx.save();
+    ctx.translate(20, H - 20);
+    ctx.rotate(fanAngle);
+    ctx.strokeStyle = 'rgba(100, 149, 237, 0.5)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(i * Math.PI / 2) * 8, Math.sin(i * Math.PI / 2) * 8);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Autumn: yellow/brown leaves falling
+  function drawAutumnOverlay(t, W, H) {
+    const leafCount = 6;
+    const leafColors = ['#DAA520', '#CD853F', '#B8860B', '#8B4513'];
+    for (let i = 0; i < leafCount; i++) {
+      const phase = t * 0.7 + i * 2.1;
+      const lx = (W * 0.05 + i * W / leafCount + Math.sin(phase) * 30) % W;
+      const ly = (t * 20 + i * 50) % H;
+      const rot = phase * 0.5;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(rot);
+      ctx.fillStyle = leafColors[i % leafColors.length];
+      // Simple leaf shape
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 4, 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    
+    // Warm tint overlay
+    ctx.fillStyle = 'rgba(218, 165, 32, 0.04)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Winter: colored lights + snowflake accents
+  function drawWinterOverlay(t, W, H) {
+    // Colored string lights across top
+    const lightColors = ['#FF0000', '#00FF00', '#0080FF', '#FFD700', '#FF69B4'];
+    const lightCount = 8;
+    for (let i = 0; i < lightCount; i++) {
+      const lx = 20 + i * (W - 40) / (lightCount - 1);
+      const ly = 8 + Math.sin(t * 2 + i * 0.8) * 3;
+      const glow = 0.5 + Math.sin(t * 3 + i * 1.2) * 0.3;
+      ctx.fillStyle = lightColors[i % lightColors.length];
+      ctx.globalAlpha = glow;
+      ctx.beginPath();
+      ctx.arc(lx, ly, 3, 0, Math.PI * 2);
+      ctx.fill();
+      // Glow halo
+      ctx.globalAlpha = glow * 0.3;
+      ctx.beginPath();
+      ctx.arc(lx, ly, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    
+    // Subtle snowflake particles
+    const snowCount = 5;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    for (let i = 0; i < snowCount; i++) {
+      const phase = t * 0.4 + i * 1.7;
+      const sx = (W * 0.1 + i * W / snowCount + Math.sin(phase) * 15) % W;
+      const sy = (t * 10 + i * 60) % H;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
@@ -1339,6 +1489,9 @@
     
     // T08: Draw visual effects on top
     drawEffects(t);
+    
+    // T09: Draw season overlay
+    drawSeasonOverlay(t);
   }
 
   // ── Main loop ──────────────────────────────────────────────
@@ -1473,7 +1626,9 @@
     startRushHourVisual: startRushHourVisual,
     endRushHourVisual: endRushHourVisual,
     triggerLevelUpConfetti: spawnLevelUpConfetti,
-    triggerAngryEffect: spawnAngryEffect
+    triggerAngryEffect: spawnAngryEffect,
+    // T09: Season overlay
+    setSeason: setSeason
   };
 
   // Backward compatibility: old code may reference window.cafeSceneV11

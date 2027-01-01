@@ -2605,6 +2605,12 @@ setInterval(function() {
     
     // V8: Season tracking
     currentSeason = getCurrentSeason(G.gameDay);
+    // T09: Sync season to canvas overlay
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.setSeason) {
+        window.cafeSceneV13.setSeason(currentSeason);
+      }
+    } catch(e) {}
     
     // V8: Sports events
     tickSportsEvent();
@@ -2916,6 +2922,12 @@ function loadGame() {
       
       // V8: Season tracking
       if (G.gameDay) currentSeason = getCurrentSeason(G.gameDay);
+      // T09: Sync season to canvas overlay on load
+      try {
+        if (window.cafeSceneV13 && window.cafeSceneV13.setSeason) {
+          window.cafeSceneV13.setSeason(currentSeason);
+        }
+      } catch(e) {}
       
       notify('💾 Game loaded! V9 Ultimate', 1500);
       checkDailyBonus();
