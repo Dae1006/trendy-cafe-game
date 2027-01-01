@@ -1837,7 +1837,7 @@ function serveOrder(idx) {
   AudioEngine.serve();
   notify(`✅ Served ${o.customer.icon} ${o.name}! +${revenue}₫ (-${finalCost}₫ = ${netProfit}₫ net)`);
   
-  // T08: Trigger serve visual effects
+  // T13: Trigger serve visual effects
   try {
     if (window.cafeSceneV13 && window.cafeSceneV13.triggerServeEffect) {
       window.cafeSceneV13.triggerServeEffect(idx);
@@ -1845,6 +1845,8 @@ function serveOrder(idx) {
   } catch(e) {}
   
   checkLevelUp();
+  markDirty('orders');
+  markDirty('stats');
   updateUI();
 }
 
@@ -2067,6 +2069,8 @@ function hireStaff(idx) {
   
   AudioEngine.buy();
   notify(eventMsg, 3000);
+  markDirty('staff');
+  markDirty('stats');
   updateUI();
 }
 
@@ -2092,6 +2096,8 @@ function buyEquipment(id, event) {
   if (id === 'bar_counter' && G.equipment[id] >= 1 && !G.unlockedMenu.includes('mocha')) G.unlockedMenu.push('mocha');
   if (id === 'bar_counter' && G.equipment[id] >= 2 && !G.unlockedMenu.includes('tiramisu')) G.unlockedMenu.push('tiramisu');
   
+  markDirty('equip');
+  markDirty('stats');
   updateUI();
 }
 
@@ -2138,6 +2144,9 @@ function buyTrend(id, event) {
   
   AudioEngine.buy();
   notify(`🛒 Bought ${t.icon} ${t.name}! ${t.desc}`);
+  markDirty('shop');
+  markDirty('trends');
+  markDirty('stats');
   updateUI();
 }
 
@@ -2146,6 +2155,7 @@ function restStaff(idx) {
   G.staff[idx].mood = Math.min(100, G.staff[idx].mood + 30);
   notify(`☕ ${G.staff[idx].name} is resting! Mood restored.`);
   AudioEngine.click();
+  markDirty('staff');
   updateUI();
 }
 
@@ -2162,6 +2172,8 @@ function fireStaff(idx) {
     if (G.staffEvents.length > 20) G.staffEvents.pop();
     AudioEngine.error();
     notify(`🔥 Fired ${s.name}! Refund: ${refund}₫`);
+    markDirty('staff');
+    markDirty('stats');
     updateUI();
   }
 }
@@ -2209,6 +2221,8 @@ function upgradeVenue() {
   G.venueLevel++;
   AudioEngine.levelUp();
   notify(`🎉 Đã nâng cấp lên ${next.icon} ${next.name}!`);
+  markDirty('expand');
+  markDirty('stats');
   updateUI();
 }
 
@@ -2661,6 +2675,16 @@ function renderShop() {
 }
 
 // ============ UPDATE UI ============
+// T13: Dirty tracking — only re-render panel when its data actually changed
+const _panelDirty = {
+  orders: true, menu: true, stats: true, staff: true,
+  equip: true, shop: true, expand: true, trends: true,
+  events: true, achievements: true
+};
+let _activeTab = null;
+
+function markDirty(tab) { _panelDirty[tab] = true; }
+
 function updateUI() {
   const coins = document.getElementById('coins');
   if (coins) coins.textContent = G.coins;
@@ -2691,22 +2715,32 @@ function updateUI() {
     item.classList.toggle('active', item.getAttribute('data-tab') === targetGroup);
   });
   
-  const panels = document.querySelectorAll('[id^="panel-"]');
-  panels.forEach(p => p.style.display = 'none');
-  const panel = document.getElementById('panel-' + G.tab);
-  if (panel) panel.style.display = 'block';
+  // T13: Only switch panels and re-render when tab changed or data dirty
+  if (_activeTab !== G.tab) {
+    // Tab changed: hide all, show target
+    const panels = document.querySelectorAll('[id^="panel-"]');
+    panels.forEach(p => p.style.display = 'none');
+    const panel = document.getElementById('panel-' + G.tab);
+    if (panel) panel.style.display = 'block';
+    _activeTab = G.tab;
+    _panelDirty[G.tab] = true; // force render on tab switch
+  }
   
-  switch(G.tab) {
-    case 'orders': renderOrders(); break;
-    case 'menu': renderMenu(); break;
-    case 'stats': renderStats(); break;
-    case 'staff': renderStaff(); break;
-    case 'equip': renderEquip(); break;
-    case 'shop': renderShop(); break;
-    case 'expand': renderExpand(); break;
-    case 'trends': renderTrends(); break;
-    case 'events': renderEvents(); break;
-    case 'achievements': renderAchievements(); break;
+  // T13: Only re-render active panel if its data is dirty
+  if (_panelDirty[G.tab]) {
+    _panelDirty[G.tab] = false;
+    switch(G.tab) {
+      case 'orders': renderOrders(); break;
+      case 'menu': renderMenu(); break;
+      case 'stats': renderStats(); break;
+      case 'staff': renderStaff(); break;
+      case 'equip': renderEquip(); break;
+      case 'shop': renderShop(); break;
+      case 'expand': renderExpand(); break;
+      case 'trends': renderTrends(); break;
+      case 'events': renderEvents(); break;
+      case 'achievements': renderAchievements(); break;
+    }
   }
 }
 
