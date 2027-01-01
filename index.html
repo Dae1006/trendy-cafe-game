@@ -2734,7 +2734,7 @@ function updateUI() {
       case 'menu': renderMenu(); break;
       case 'stats': renderStats(); break;
       case 'staff': renderStaff(); break;
-      case 'equip': renderEquip(); break;
+      case 'equip': renderEquip(); renderExpand(); break;  // FIX: Also render expand panel
       case 'shop': renderShop(); break;
       case 'expand': renderExpand(); break;
       case 'trends': renderTrends(); break;
