@@ -1182,6 +1182,31 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   let customers = [];
   let barista = { x: 0, y: 0, bob: 0 };
 
+  // T07: Tap-to-serve support
+  let tapHandlers = [];  // { id, x, y, state } — screen-space hit targets for customers
+  let pointerHandler = null;
+
+  // T08: Visual effects system
+  let effects = [];       // active visual effects (fly animations, confetti, etc.)
+  let reducedMotion = false;
+  let comboDisplay = { active: false, text: '', timer: 0 };
+  let rushHourVisual = { active: false, timer: 0 };
+  let levelUpConfetti = [];
+  let angryEffects = [];  // { x, y, timer, type }
+  let serveAnimations = []; // { type: 'cup'|'coin', x, y, tx, ty, progress, color }
+
+  // T09: Season overlay state
+  let currentSeason = 'spring';  // synced from G via window.cafeSceneV13.setSeason()
+
+  // Check prefers-reduced-motion
+  try {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion = mql.matches;
+    if (mql.addEventListener) {
+      mql.addEventListener('change', function(e) { reducedMotion = e.matches; });
+    }
+  } catch(e) { /* fallback: reducedMotion stays false */ }
+
   // ── Helpers ────────────────────────────────────────────────
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -1222,6 +1247,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 
   function spawnCustomers() {
     customers = [];
+    tapHandlers = [];
     const v = VENUES[venueLevel];
     
     // T06: Calculate customer count based on venue max orders
@@ -1247,14 +1273,18 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     // Seated customers at tables
     for (let i = 0; i < seatedCount; i++) {
       const t = v.tables[i % v.tables.length];
+      const cx = t.x + t.w / 2;
+      const cy = t.y + t.d / 2;
       customers.push({
-        tx: t.x + t.w / 2,
-        ty: t.y + t.d / 2,
-        x: t.x + t.w / 2,
-        y: t.y + t.d / 2,
+        tx: cx,
+        ty: cy,
+        x: cx,
+        y: cy,
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
-        seated: true
+        seated: true,
+        state: 'wait',  // T07: tap-to-serve state
+        orderIdx: null  // will be linked from G.orders
       });
     }
     
@@ -1262,16 +1292,449 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     for (let i = 0; i < Math.min(standingCount, 8); i++) { // Cap visual standing at 8
       const doorX = 0.5;
       const doorY = v.grid.d - 1;
+      const sx = doorX + (i % 3) * 0.8;
+      const sy = doorY + Math.floor(i / 3) * 0.6;
       customers.push({
-        tx: doorX + (i % 3) * 0.8,
-        ty: doorY + Math.floor(i / 3) * 0.6,
-        x: doorX + (i % 3) * 0.8,
-        y: doorY + Math.floor(i / 3) * 0.6,
+        tx: sx,
+        ty: sy,
+        x: sx,
+        y: sy,
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
-        seated: false
+        seated: false,
+        state: 'wait',  // T07: tap-to-serve state
+        orderIdx: null
       });
     }
+  }
+
+  // T07: Sync tap hit-targets from customers each frame.
+  // Each waiting customer gets a 44×44px logical-space hit zone centred on their
+  // screen position. The scene converts these to screen coords in the pointerdown handler.
+  function syncTapTargets() {
+    tapHandlers = [];
+    if (!canvas) return;
+    const scale = canvas.width / 480;  // logical width is 480
+    for (let i = 0; i < customers.length; i++) {
+      const c = customers[i];
+      if (c.state !== 'wait') continue;
+      const p = iso(c.x, c.y);
+      tapHandlers.push({
+        id: i,
+        x: p.x / scale,   // store in logical 480-space
+        y: p.y / scale
+      });
+    }
+  }
+
+  // T07: Pointer-down handler — converts screen coords to 480×344 logical space,
+  // finds nearest waiting customer within 26px, dispatches cafe:serve event.
+  function onPointerDown(e) {
+    if (!canvas || !mounted || destroyed) return;
+    // Prevent double-fire on touch devices (pointerdown fires for both mouse and touch)
+    if (e.pointerType === 'touch' && e.isPrimary === false) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = 480 / rect.width;
+    const scaleY = 344 / rect.height;
+    const lx = (e.clientX - rect.left) * scaleX;
+    const ly = (e.clientY - rect.top) * scaleY;
+    
+    // Find nearest waiting customer within 26px logical space
+    let bestDist = 26;
+    let bestIdx = -1;
+    for (let i = 0; i < tapHandlers.length; i++) {
+      const th = tapHandlers[i];
+      const dx = lx - th.x;
+      const dy = ly - th.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = th.id;
+      }
+    }
+    
+    if (bestIdx >= 0) {
+      // Dispatch cafe:serve event with the customer's order index
+      // The event carries the customer index; index.html maps it to G.orders
+      const evt = new CustomEvent('cafe:serve', {
+        detail: { customerIdx: bestIdx, source: 'tap' },
+        bubbles: true
+      });
+      canvas.dispatchEvent(evt);
+    }
+  }
+
+  // ── T09: Season Overlay System ──────────────────────────────
+
+  function setSeason(season) {
+    if (['spring','summer','autumn','winter'].indexOf(season) >= 0) {
+      currentSeason = season;
+    }
+  }
+
+  // Draw season-specific overlay on top of the scene
+  function drawSeasonOverlay(t) {
+    if (!ctx || !canvas) return;
+    const W = canvas.width, H = canvas.height;
+    
+    switch (currentSeason) {
+      case 'spring':
+        drawSpringOverlay(t, W, H);
+        break;
+      case 'summer':
+        drawSummerOverlay(t, W, H);
+        break;
+      case 'autumn':
+        drawAutumnOverlay(t, W, H);
+        break;
+      case 'winter':
+        drawWinterOverlay(t, W, H);
+        break;
+    }
+  }
+
+  // Spring: apricot blossom branches + red envelopes
+  function drawSpringOverlay(t, W, H) {
+    // Pink blossom particles floating
+    const blossomCount = 8;
+    for (let i = 0; i < blossomCount; i++) {
+      const phase = t * 0.5 + i * 1.3;
+      const bx = (W * 0.1 + i * W / blossomCount + Math.sin(phase) * 20) % W;
+      const by = (H * 0.1 + (t * 15 + i * 40) % H);
+      const size = 2 + Math.sin(phase * 2) * 1;
+      ctx.fillStyle = 'rgba(255, 183, 197, ' + (0.4 + Math.sin(phase) * 0.2) + ')';
+      ctx.beginPath();
+      ctx.arc(bx, by, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Red envelope decorations in corners
+    ctx.fillStyle = 'rgba(220, 20, 60, 0.6)';
+    ctx.fillRect(4, H - 30, 12, 16);
+    ctx.fillStyle = '#FFD700';
+    ctx.fillRect(6, H - 28, 8, 4);
+    ctx.fillRect(W - 16, H - 30, 12, 16);
+    ctx.fillRect(W - 14, H - 28, 8, 4);
+  }
+
+  // Summer: fan blades + harsh sunlight rays
+  function drawSummerOverlay(t, W, H) {
+    // Sunlight rays from top-right
+    const rayCount = 5;
+    ctx.save();
+    ctx.globalAlpha = 0.08 + Math.sin(t * 2) * 0.03;
+    ctx.fillStyle = '#FFD700';
+    for (let i = 0; i < rayCount; i++) {
+      const angle = -0.8 + i * 0.3;
+      ctx.beginPath();
+      ctx.moveTo(W, 0);
+      ctx.lineTo(W - 60 - i * 30, H);
+      ctx.lineTo(W - 40 - i * 30, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+    
+    // Fan blade indicator (bottom-left)
+    const fanAngle = t * 3;
+    ctx.save();
+    ctx.translate(20, H - 20);
+    ctx.rotate(fanAngle);
+    ctx.strokeStyle = 'rgba(100, 149, 237, 0.5)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(i * Math.PI / 2) * 8, Math.sin(i * Math.PI / 2) * 8);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Autumn: yellow/brown leaves falling
+  function drawAutumnOverlay(t, W, H) {
+    const leafCount = 6;
+    const leafColors = ['#DAA520', '#CD853F', '#B8860B', '#8B4513'];
+    for (let i = 0; i < leafCount; i++) {
+      const phase = t * 0.7 + i * 2.1;
+      const lx = (W * 0.05 + i * W / leafCount + Math.sin(phase) * 30) % W;
+      const ly = (t * 20 + i * 50) % H;
+      const rot = phase * 0.5;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(rot);
+      ctx.fillStyle = leafColors[i % leafColors.length];
+      // Simple leaf shape
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 4, 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    
+    // Warm tint overlay
+    ctx.fillStyle = 'rgba(218, 165, 32, 0.04)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Winter: colored lights + snowflake accents
+  function drawWinterOverlay(t, W, H) {
+    // Colored string lights across top
+    const lightColors = ['#FF0000', '#00FF00', '#0080FF', '#FFD700', '#FF69B4'];
+    const lightCount = 8;
+    for (let i = 0; i < lightCount; i++) {
+      const lx = 20 + i * (W - 40) / (lightCount - 1);
+      const ly = 8 + Math.sin(t * 2 + i * 0.8) * 3;
+      const glow = 0.5 + Math.sin(t * 3 + i * 1.2) * 0.3;
+      ctx.fillStyle = lightColors[i % lightColors.length];
+      ctx.globalAlpha = glow;
+      ctx.beginPath();
+      ctx.arc(lx, ly, 3, 0, Math.PI * 2);
+      ctx.fill();
+      // Glow halo
+      ctx.globalAlpha = glow * 0.3;
+      ctx.beginPath();
+      ctx.arc(lx, ly, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    
+    // Subtle snowflake particles
+    const snowCount = 5;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    for (let i = 0; i < snowCount; i++) {
+      const phase = t * 0.4 + i * 1.7;
+      const sx = (W * 0.1 + i * W / snowCount + Math.sin(phase) * 15) % W;
+      const sy = (t * 10 + i * 60) % H;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ── T08: Visual Effects System ──────────────────────────────
+
+  // Spawn a serve animation (cup flies from customer to counter, coins fly to money box)
+  function spawnServeEffect(customerIdx) {
+    if (!canvas || !mounted) return;
+    const c = customers[customerIdx];
+    if (!c) return;
+    const p = iso(c.x, c.y);
+    const scale = canvas.width / 480;
+    
+    // Cup fly: 500ms
+    serveAnimations.push({
+      type: 'cup',
+      x: p.x / scale,
+      y: p.y / scale,
+      tx: 240, // centre of canvas (money box area)
+      ty: 172,
+      progress: 0,
+      duration: 500,
+      startTime: Date.now(),
+      color: '#8B4513'
+    });
+    
+    // Coins fly: 700ms
+    for (let i = 0; i < 3; i++) {
+      serveAnimations.push({
+        type: 'coin',
+        x: p.x / scale + (Math.random() - 0.5) * 20,
+        y: p.y / scale - 10,
+        tx: 240 + (Math.random() - 0.5) * 30,
+        ty: 172,
+        progress: 0,
+        duration: 700,
+        startTime: Date.now(),
+        color: '#FFD700'
+      });
+    }
+    
+    // Mark customer as served (remove from tap targets)
+    c.state = 'served';
+    
+    // Auto-clean after max duration
+    setTimeout(function() {
+      serveAnimations = serveAnimations.filter(function(a) { return Date.now() - a.startTime < a.duration; });
+    }, 800);
+  }
+
+  // Combo display: bounce text when combo >= 3
+  function showComboEffect(count) {
+    if (reducedMotion) return; // respect prefers-reduced-motion
+    comboDisplay = { active: true, text: 'COMBO ×' + count, timer: 600, startTime: Date.now() };
+    setTimeout(function() {
+      if (comboDisplay.text === 'COMBO ×' + count) comboDisplay.active = false;
+    }, 600);
+  }
+
+  // Rush hour visual: sky turns orange, scrolling banner
+  function startRushHourVisual() {
+    rushHourVisual = { active: true, timer: 0, startTime: Date.now() };
+  }
+
+  function endRushHourVisual() {
+    rushHourVisual.active = false;
+  }
+
+  // Level up confetti: 1.2s burst
+  function spawnLevelUpConfetti() {
+    if (reducedMotion) return;
+    levelUpConfetti = [];
+    const colors = ['#FFD700', '#FF6347', '#4FC3F7', '#2E7D32', '#FF69B4', '#9B59B6'];
+    for (let i = 0; i < 30; i++) {
+      levelUpConfetti.push({
+        x: 240 + (Math.random() - 0.5) * 200,
+        y: -10,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 1 + Math.random() * 3,
+        size: 3 + Math.random() * 4,
+        color: colors[i % colors.length],
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.3
+      });
+    }
+    setTimeout(function() { levelUpConfetti = []; }, 1200);
+  }
+
+  // Angry customer effect: gray smoke + star shake
+  function spawnAngryEffect(customerIdx) {
+    if (!canvas || !mounted) return;
+    const c = customers[customerIdx];
+    if (!c) return;
+    const p = iso(c.x, c.y);
+    const scale = canvas.width / 480;
+    
+    angryEffects.push({
+      x: p.x / scale,
+      y: p.y / scale - 15,
+      timer: 500,
+      startTime: Date.now(),
+      type: 'angry'
+    });
+    
+    // Mark customer as gone
+    c.state = 'gone';
+  }
+
+  // Update all effects (call each frame)
+  function updateEffects(dt) {
+    // Serve animations
+    const now = Date.now();
+    serveAnimations = serveAnimations.filter(function(a) {
+      a.progress = Math.min(1, (now - a.startTime) / a.duration);
+      return a.progress < 1;
+    });
+    
+    // Angry effects
+    angryEffects = angryEffects.filter(function(e) {
+      e.timer = 500 - (now - e.startTime);
+      return e.timer > 0;
+    });
+    
+    // Level up confetti
+    levelUpConfetti.forEach(function(p) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.1; // gravity
+      p.rotation += p.rotSpeed;
+    });
+    levelUpConfetti = levelUpConfetti.filter(function(p) { return p.y < 400; });
+    
+    // Combo display
+    if (comboDisplay.active && now - comboDisplay.startTime > 600) {
+      comboDisplay.active = false;
+    }
+    
+    // Rush hour visual
+    if (rushHourVisual.active) {
+      rushHourVisual.timer = now - rushHourVisual.startTime;
+    }
+  }
+
+  // Draw all effects
+  function drawEffects(t) {
+    if (!ctx || !canvas) return;
+    const W = canvas.width, H = canvas.height;
+    
+    // Rush hour: orange sky tint + scrolling banner
+    if (rushHourVisual.active) {
+      const alpha = 0.15 + Math.sin(t * 3) * 0.05;
+      ctx.fillStyle = 'rgba(255, 140, 0, ' + alpha + ')';
+      ctx.fillRect(0, 0, W, H);
+      
+      // Scrolling banner text at top
+      if (!reducedMotion) {
+        const bannerText = '🔥 RUSH HOUR — 2x ORDERS! 🔥';
+        ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'left';
+        const textW = ctx.measureText(bannerText).width;
+        const scrollX = W - ((t * 80) % (W + textW));
+        ctx.fillStyle = 'rgba(255, 215, 0, 0.9)';
+        ctx.fillText(bannerText, scrollX, 16);
+      }
+    }
+    
+    // Serve animations (cup + coins)
+    serveAnimations.forEach(function(a) {
+      const px = a.x + (a.tx - a.x) * a.progress;
+      const py = a.y + (a.ty - a.y) * a.progress - Math.sin(a.progress * Math.PI) * 20;
+      ctx.fillStyle = a.color;
+      if (a.type === 'cup') {
+        ctx.fillRect(px - 3, py - 4, 6, 8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    
+    // Combo display
+    if (comboDisplay.active) {
+      const elapsed = Date.now() - comboDisplay.startTime;
+      const bounce = reducedMotion ? 0 : Math.abs(Math.sin(elapsed * 0.01)) * 8;
+      ctx.font = 'bold 18px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFD700';
+      ctx.fillText(comboDisplay.text, W / 2, H / 2 - 40 - bounce);
+      
+      // Orange glow border
+      if (!reducedMotion) {
+        ctx.strokeStyle = 'rgba(255, 140, 0, ' + (0.5 + Math.sin(elapsed * 0.005) * 0.3) + ')';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(2, 2, W - 4, H - 4);
+      }
+    }
+    
+    // Level up confetti
+    levelUpConfetti.forEach(function(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    });
+    
+    // Angry effects (gray smoke puffs)
+    angryEffects.forEach(function(e) {
+      const elapsed = Date.now() - e.startTime;
+      const alpha = Math.max(0, 1 - elapsed / 500);
+      ctx.fillStyle = 'rgba(128, 128, 128, ' + (alpha * 0.6) + ')';
+      for (let i = 0; i < 3; i++) {
+        const ox = Math.sin(elapsed * 0.01 + i * 2) * 5;
+        const oy = -elapsed * 0.02 - i * 4;
+        ctx.beginPath();
+        ctx.arc(e.x + ox, e.y + oy, 4 + i, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Angry face emoji
+      if (alpha > 0.3) {
+        ctx.font = '16px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('😠', e.x, e.y - 10);
+      }
+    });
   }
 
   // ── Drawing ────────────────────────────────────────────────
@@ -2080,6 +2543,12 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     ctx.font = "10px monospace";
     ctx.textAlign = "left";
     ctx.fillText("☕ " + v.name + " (v13)", 10, H - 9);
+    
+    // T08: Draw visual effects on top
+    drawEffects(t);
+    
+    // T09: Draw season overlay
+    drawSeasonOverlay(t);
   }
 
   // ── Main loop ──────────────────────────────────────────────
@@ -2117,6 +2586,12 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     // Customer idle bob handled in draw via time
     updateParticles(dt);
     if (Math.random() < 0.3) emitParticle();
+    
+    // T07: Sync tap hit targets from customers
+    syncTapTargets();
+
+    // T08: Update visual effects
+    updateEffects(dt);
 
     drawFrame(animTime);
   }
@@ -2129,14 +2604,20 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     const el = document.getElementById("cafe-canvas");
     if (!el) return;
     canvas = el;
-    canvas.width = 320;
-    canvas.height = 200;
+    canvas.width = 480;
+    canvas.height = 344;
     ctx = canvas.getContext("2d");
     mounted = true;
     destroyed = false;
     animTime = 0;
     lastTs = 0;
     particles = [];
+
+    // T07: Attach pointerdown for tap-to-serve
+    if (!pointerHandler) {
+      pointerHandler = onPointerDown.bind(null);
+      canvas.addEventListener('pointerdown', pointerHandler, { passive: false });
+    }
 
     // Read initial venue from game state if available
     if (typeof G !== "undefined" && G && typeof G.venueLevel === "number") {
@@ -2160,10 +2641,16 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     mounted = false;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
+    // T07: Remove pointer handler
+    if (pointerHandler && canvas) {
+      canvas.removeEventListener('pointerdown', pointerHandler);
+      pointerHandler = null;
+    }
     canvas = null;
     ctx = null;
     particles = [];
     customers = [];
+    tapHandlers = [];
   }
 
   // ── Auto-mount ─────────────────────────────────────────────
@@ -2189,7 +2676,16 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     play: play,
     setVenue: setVenue,
     getVenue: getVenue,
-    destroy: destroy
+    destroy: destroy,
+    // T08: Visual effect triggers (called from index.html)
+    triggerServeEffect: spawnServeEffect,
+    triggerComboEffect: showComboEffect,
+    startRushHourVisual: startRushHourVisual,
+    endRushHourVisual: endRushHourVisual,
+    triggerLevelUpConfetti: spawnLevelUpConfetti,
+    triggerAngryEffect: spawnAngryEffect,
+    // T09: Season overlay
+    setSeason: setSeason
   };
 
   // Backward compatibility: old code may reference window.cafeSceneV11
@@ -3160,7 +3656,7 @@ if (typeof G !== 'undefined') {
 </script>
 
 <!-- ☕ CAFE SCENE CANVAS -->
-<canvas id="cafe-canvas" width="320" height="200" style="display:block;margin:0 auto;max-width:100%"></canvas>
+<canvas id="cafe-canvas" width="480" height="344" style="display:block;margin:0 auto;max-width:100%;cursor:pointer"></canvas>
 <script>
 // Remove loading screen after all scripts load
 window.addEventListener('load', function() {
@@ -3789,6 +4285,12 @@ function trackCombo(serveTime) {
     G.coins += bonus;
     notify(`🔥 COMBO x${comboCount}! +${bonus}₫ bonus!`, 3000);
     AudioEngine.levelUp();
+    // T08: Trigger combo visual effect
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.triggerComboEffect) {
+        window.cafeSceneV13.triggerComboEffect(comboCount);
+      }
+    } catch(e) {}
     comboCount = 0;
   }
 }
@@ -3805,6 +4307,12 @@ function startRushHour() {
   rushHourEndTime = Date.now() + RUSH_HOUR_DURATION;
   notify(`🌊 RUSH HOUR! 2x orders, 1.5x coins for 60s!`, 4000);
   AudioEngine.levelUp();
+  // T08: Trigger rush hour visual effects
+  try {
+    if (window.cafeSceneV13 && window.cafeSceneV13.startRushHourVisual) {
+      window.cafeSceneV13.startRushHourVisual();
+    }
+  } catch(e) {}
 }
 
 function isRushHour() {
@@ -3815,6 +4323,12 @@ function triggerRandomRushHour() {
   if (rushHourActive && Date.now() < rushHourEndTime) return;
   if (rushHourActive && Date.now() >= rushHourEndTime) {
     rushHourActive = false;
+    // T08: End rush hour visuals
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.endRushHourVisual) {
+        window.cafeSceneV13.endRushHourVisual();
+      }
+    } catch(e) {}
   }
   if (Math.random() < 0.005) { // 0.5% chance per auto-serve tick
     startRushHour();
@@ -4137,6 +4651,13 @@ function serveOrder(idx) {
   AudioEngine.serve();
   notify(`✅ Served ${o.customer.icon} ${o.name}! +${revenue}₫ (-${finalCost}₫ = ${netProfit}₫ net)`);
   
+  // T08: Trigger serve visual effects
+  try {
+    if (window.cafeSceneV13 && window.cafeSceneV13.triggerServeEffect) {
+      window.cafeSceneV13.triggerServeEffect(idx);
+    }
+  } catch(e) {}
+  
   checkLevelUp();
   updateUI();
 }
@@ -4273,6 +4794,12 @@ function checkLevelUp(){
     G.xp -= nextXp;
     G.lv++;
     AudioEngine.levelUp();
+    // T08: Trigger level up confetti
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.triggerLevelUpConfetti) {
+        window.cafeSceneV13.triggerLevelUpConfetti();
+      }
+    } catch(e) {}
     
     const reward = LEVEL_REWARDS[G.lv];
     if (reward) {
@@ -5012,6 +5539,12 @@ setInterval(function() {
     
     // V8: Season tracking
     currentSeason = getCurrentSeason(G.gameDay);
+    // T09: Sync season to canvas overlay
+    try {
+      if (window.cafeSceneV13 && window.cafeSceneV13.setSeason) {
+        window.cafeSceneV13.setSeason(currentSeason);
+      }
+    } catch(e) {}
     
     // V8: Sports events
     tickSportsEvent();
@@ -5041,6 +5574,12 @@ setInterval(function() {
       G.orders.splice(i, 1);
       G.rep = Math.max(0, G.rep - 3);
       notify(`😡 ${lost.customer.icon} ${lost.customer.name} left! Rep -3`, 3000);
+      // T08: Trigger angry customer effect
+      try {
+        if (window.cafeSceneV13 && window.cafeSceneV13.triggerAngryEffect) {
+          window.cafeSceneV13.triggerAngryEffect(i);
+        }
+      } catch(e) {}
       changed = true;
     } else {
       // Chỉ cập nhật thanh patience, KHÔNG rebuild DOM
@@ -5317,6 +5856,12 @@ function loadGame() {
       
       // V8: Season tracking
       if (G.gameDay) currentSeason = getCurrentSeason(G.gameDay);
+      // T09: Sync season to canvas overlay on load
+      try {
+        if (window.cafeSceneV13 && window.cafeSceneV13.setSeason) {
+          window.cafeSceneV13.setSeason(currentSeason);
+        }
+      } catch(e) {}
       
       notify('💾 Game loaded! V9 Ultimate', 1500);
       checkDailyBonus();
@@ -5338,6 +5883,17 @@ document.addEventListener('click', function initAudio() {
   AudioEngine.init();
   document.removeEventListener('click', initAudio);
 }, {once: true});
+
+// T07: Listen for cafe:serve events from canvas tap-to-serve
+// The scene dispatches cafe:serve with detail.customerIdx — we map that to G.orders index.
+// Customer indices in the scene correspond 1:1 to G.orders (same spawn order).
+document.addEventListener('cafe:serve', function(e) {
+  if (!e.detail || typeof e.detail.customerIdx !== 'number') return;
+  var idx = e.detail.customerIdx;
+  if (idx >= 0 && idx < G.orders.length) {
+    serveOrder(idx);
+  }
+});
 
 console.log('✅ Trendy Cafe V9 Ultimate started!');
 console.log('✅ Unlocked menu:', G.unlockedMenu);
