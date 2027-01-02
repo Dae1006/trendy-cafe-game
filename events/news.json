@@ -1,17 +1,32 @@
-﻿{
+{
   "schema": 1,
   "date": "2027-01-02",
-  "updated": "2027-01-02T12:00:00+07:00",
+  "updated": "2027-01-02T11:40:00+07:00",
   "stories": [
-    {
-      "id": "2027-01-02-vth1",
-      "group": "vn",
-      "icon": "🚁",
-      "title": "Trực thăng do người Việt thiết kế đã bay",
+    { "id": "2027-01-02-xang", "group": "vn", "icon": "⛽", "title": "Đổ xăng đầu năm thấy đau ví",
+      "tell": "Từ đầu năm, thuế VAT 10% với xăng dầu quay lại. Xăng E10 RON 95 lên 20.790 đồng một lít, nhưng vẫn rẻ hơn Thái Lan và Campuchia.",
+      "source": { "url": "https://dantri.com.vn/kinh-doanh/gia-xang-tang-hon-2000-donglit-nhung-van-thap-hon-nhieu-nuoc-20270102005038537.htm", "time": "2027-01-02T07:28:00+07:00" },
+      "guest": { "name": "Anh chạy xe", "look": "Regular Customer" },
+      "quiz": { "q": "Sao mới đầu năm mà xăng đã tăng vậy em?", "options": ["Hết xăng dự trữ", "Thuế VAT quay lại", "Nhiều người đi chơi Tết"], "answer": 1 } },
+    { "id": "2027-01-02-hylap", "group": "world", "icon": "📵", "title": "Hy Lạp nói không với mạng xã hội tuổi teen",
+      "tell": "Từ 1/1/2027, trẻ dưới 15 tuổi ở Hy Lạp không được dùng mạng xã hội. Nền tảng phải tự kiểm tra tuổi, vi phạm có thể bị phạt tới 6% doanh thu toàn cầu.",
+      "source": { "url": "https://congluan.vn/hy-lap-cam-tre-duoi-15-tuoi-su-dung-mang-xa-hoi-tu-ngay-112027-post373079.html", "time": "2027-01-01T00:00:00+07:00" },
+      "guest": { "name": "Chị có con lớp 8", "look": "Office Worker" },
+      "quiz": { "q": "Nước nào vừa cấm trẻ dưới 15 tuổi dùng mạng xã hội?", "options": ["Hy Lạp", "Hàn Quốc", "Canada"], "answer": 0 } },
+    { "id": "2027-01-02-vth1", "group": "vn", "icon": "🚁", "title": "Trực thăng do người Việt thiết kế đã bay",
       "tell": "Sáng 30/12, trực thăng VT-H1 của Viettel bay thử lần đầu. Máy bay do kỹ sư trong nước nghiên cứu, thiết kế và chế tạo.",
       "source": { "url": "https://vnexpress.net/viettel-bay-thu-nghiem-may-bay-truc-thang-vt-h1-5162040.html", "time": "2026-12-31T07:00:00+07:00" },
       "guest": { "name": "Chú mê máy bay", "look": "Business Person" },
-      "quiz": { "q": "Trực thăng VT-H1 là của đơn vị nào?", "options": ["FPT", "VinFast", "Viettel"], "answer": 2 }
-    }
+      "quiz": { "q": "Trực thăng VT-H1 là của đơn vị nào?", "options": ["FPT", "VinFast", "Viettel"], "answer": 2 } },
+    { "id": "2027-01-02-ces", "group": "world", "icon": "🤖", "title": "Las Vegas sắp thành phố robot",
+      "tell": "Hội chợ công nghệ CES mở cửa ngày 6 đến 9/1 tại Las Vegas, mừng tuổi 60. Số robot gửi dự giải sáng tạo năm nay tăng tới 74%.",
+      "source": { "url": "https://1thegioi.vn/co-gi-tai-trien-lam-dien-tu-tieu-dung-las-vegas-ces-2027-263531.html", "time": "2026-12-22T00:00:00+07:00" },
+      "guest": { "name": "Bạn IT", "look": "Office Worker" },
+      "quiz": { "q": "Ở CES năm nay, món gì gửi dự giải tăng mạnh 74%?", "options": ["Máy pha cà phê", "Robot", "Xe đạp điện"], "answer": 1 } },
+    { "id": "2027-01-02-xinchao", "group": "social", "icon": "🎶", "title": "Bài hát chào năm mới đang được tìm nhiều",
+      "tell": "Hòa Minzy vừa ra mắt “Việt Nam xin chào”, sáng tác mới của nhạc sĩ Huy Tuấn. Phần hình dùng tranh của họa sĩ Thành Chương.",
+      "source": { "url": "https://tuoitre.vn/viet-nam-than-thien-men-khach-trong-bai-hat-dau-nam-moi-cua-nhac-si-huy-tuan-va-hoa-minzy-100270101123407753.htm", "time": "2027-01-01T13:31:00+07:00" },
+      "guest": { "name": "Bạn nghe nhạc", "look": "Student" },
+      "quiz": { "q": "Ai hát “Việt Nam xin chào”?", "options": ["Hòa Minzy", "Huy Tuấn", "Thành Chương"], "answer": 0 } }
   ]
 }

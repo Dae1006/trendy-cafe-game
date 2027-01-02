@@ -61,7 +61,7 @@
   let pack = null, source = 'builtin';
   const feedKey = 'trendyCafeEvents';
   function usePack(raw, from) {
-    const r = window.EventRules.check(raw); if (!r.ok) { console.warn('Sự kiện bị từ chối:', r.errors.slice(0, 5)); return false; }
+    const r = window.EventRules.check(from === 'feed' ? window.EventRules.repair(raw, window.EventBuiltin.forDate(today())) : raw); if (!r.ok) { console.warn('Sự kiện bị từ chối:', r.errors.slice(0, 5)); return false; }
     pack = r.data; source = from; return true;
   }
   function loadPack() {
@@ -71,7 +71,7 @@
       if (!raw || typeof raw !== 'object') return;
       if (raw.date === today()) { if (usePack(raw, 'feed')) { try { localStorage.setItem(feedKey, JSON.stringify(raw)); } catch (e) { /* đầy bộ nhớ */ } refresh(); } }
       else if (raw.date < today() && dayGap(raw.date, today()) <= 3) {          // bản cũ: vẫn trộn chuyện mới vào kho
-        const r = window.EventRules.check(raw); if (r.ok) { const have = new Set(pack.moments.map(m => m.id)); pack.moments = r.data.moments.filter(m => !have.has(m.id)).concat(pack.moments); }
+        const r = window.EventRules.check(window.EventRules.repair(raw, window.EventBuiltin.forDate(raw.date))); if (r.ok) { const have = new Set(pack.moments.map(m => m.id)); pack.moments = r.data.moments.filter(m => !have.has(m.id)).concat(pack.moments); }
       }
     }).catch(() => { /* ngoại tuyến: dùng kho có sẵn */ });
   }
@@ -119,12 +119,12 @@
     if (!watching.size) return; const live = new Set(G.orders.map(o => o.id));
     watching.forEach((o, id) => {
       if (live.has(id)) return; watching.delete(id);
-      if (o.timeLeft <= 0) { track('lost'); return; }
+      if (o.timeLeft <= 0) { track('lost'); if (window.TrendyDaily.onSettle) window.TrendyDaily.onSettle('lost', o); return; }
       V.sold[o.menuId] = (V.sold[o.menuId] || 0) + 1;
       const step = TUNE.masterySteps.indexOf(V.sold[o.menuId]);
       if (step >= 0 && isVN(o.menuId)) notify(`${'⭐'.repeat(step + 1)} ${o.name} lên tay! Giá +${Math.round(TUNE.masteryBonus * 100)}%`, 3500);
       V.avg = V.avg ? V.avg * 0.97 + (o.price - o.cost) * 0.03 : o.price - o.cost;
-      track('served', o);
+      track('served', o); if (window.TrendyDaily.onSettle) window.TrendyDaily.onSettle('served', o);
     });
   }
 
@@ -186,7 +186,7 @@
     // ưu tiên chuyện mới của ngày hôm nay rồi mới tới kho có sẵn
     const m = list[Math.random() * Math.min(4, list.length) | 0];
     V.recent = V.recent.concat(m.id).slice(-Math.max(3, pack.moments.length - 2));
-    V.moment = { id: m.id, icon: m.icon, title: m.title, story: m.story, effects: m.effects, guest: m.guest, choices: m.choices || null, picked: null, result: '' };
+    V.moment = { id: m.id, icon: m.icon, title: m.title, story: m.story, effects: m.effects, guest: m.guest, choices: m.choices || null, picked: null, result: '', until: (G.gameDay || 1) + 2 };
     recompute(); dirty(); drawMoment();
   }
   function choose(i) {
@@ -200,9 +200,9 @@
   }
 
   // ── 8. Tiền kiếm khi vắng mặt ──────────────────────────────
-  const offlineHours = () => TUNE.offlineBaseHours + (G.equipment.fridge || 0) + (G.equipment.auto_espresso || 0);
+  const offlineHours = () => TUNE.offlineBaseHours + (window.TrendyCity ? window.TrendyCity.nightHours() : 0) + (G.equipment.fridge || 0) + (G.equipment.auto_espresso || 0);
   function offlineRate() {                              // số khách mỗi phút và lời mỗi khách khi vắng mặt
-    const staff = G.staff.reduce((n, s) => n + (s.skill || 0.5) * 8, 0), orders = 60000 / (CONFIG.orderInterval[G.lv - 1] || CONFIG.orderInterval[CONFIG.orderInterval.length - 1]);
+    const staff = G.staff.reduce((n, s) => n + (s.skill || 0.5) * 8, 0), orders = window.TrendyCity ? window.TrendyCity.rate() : 20;
     const menu = MENU.filter(m => G.unlockedMenu.includes(m.id)), avg = V.avg || menu.reduce((n, m) => n + (m.price[0] + m.price[1]) / 2 - m.cost, 0) / Math.max(1, menu.length);
     return { perMin: Math.min(staff, orders) * TUNE.offlineRate, profit: Math.max(3, avg * 0.8) };
   }
@@ -315,7 +315,7 @@
   function freeDrinks() { VN.forEach(d => { if (d.lv && G.lv >= d.lv && !G.unlockedMenu.includes(d.id)) G.unlockedMenu.push(d.id); }); }
   setInterval(() => {
     settleOrders(); freeDrinks(); if (V.day !== today()) newDay();
-    if (!gamePaused && G.gameDay !== lastGameDay) { if (lastGameDay !== null || !V.moment) newMoment(); lastGameDay = G.gameDay; }
+    if (!gamePaused && G.gameDay !== lastGameDay) { if (V.moment && V.moment.until != null && G.gameDay >= V.moment.until) { V.moment = null; momentEl.style.display = 'none'; recompute(); } const city = window.TrendyCity; if (!V.moment || (!(city && city.busy()) && G.gameDay % 2 === 0)) newMoment(); lastGameDay = G.gameDay; }
     if (dirtyFlag) refresh();
   }, 500);
 

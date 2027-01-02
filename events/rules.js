@@ -72,6 +72,18 @@
     else { d.moments = raw.moments.map((m, i) => moment(err, `moments[${i}]`, m)).filter(Boolean); const ids = d.moments.map(m => m.id); if (new Set(ids).size !== ids.length) err.push('moments: id bị trùng'); if (d.moments.filter(m => m.choices).length < 2) err.push('moments: cần ít nhất 2 chuyện có lựa chọn'); }
     return { ok: !err.length, errors: err, data: d };
   }
-  return { check, ITEMS, DECOR, LOOKS, MISSIONS, BANNED, LIMIT, hasBanned };
+  /** Vá các lỗi nhỏ của file do AI viết (thiếu schema, thiếu short, look lạ, ít chuyện...). Phần hỏng thì bỏ, lấy kho có sẵn bù vào. */
+  const LOOK_ALIAS = { nonla: 'Tourist', bag: 'Student', tie: 'Office Worker', long: 'Girlfriend Date', phone: 'Food Blogger', beret: 'Artist' };
+  function repair(raw, base) {
+    if (!isObj(raw) || !isObj(base)) return raw; const d = JSON.parse(JSON.stringify(raw)), cut = (s, n) => [...String(s)].slice(0, n).join('').trim();
+    const people = g => { if (!isObj(g)) return null; if (!LOOKS.includes(g.look)) g.look = LOOK_ALIAS[g.look] || 'Regular Customer'; g.name = cut(g.name || 'Khách lạ', 24); g.icon = g.icon || '🙂'; return g; };
+    const fx = e => { const o = {}; if (isObj(e)) for (const k in e) { if (k === 'demand' && isObj(e.demand)) { o.demand = {}; for (const i in e.demand) if (ITEMS.includes(i) && typeof e.demand[i] === 'number') o.demand[i] = Math.max(LIMIT.demand[0], Math.min(LIMIT.demand[1], e.demand[i])); } else if (LIMIT[k] && typeof e[k] === 'number' && isFinite(e[k])) o[k] = Math.max(LIMIT[k][0], Math.min(LIMIT[k][1], e[k])); } return o; };
+    d.schema = 1; const M = d.main;
+    if (isObj(M)) { M.id = String(M.id || 'main').toLowerCase().replace(/[^a-z0-9_-]+/g, '-'); M.title = cut(M.title || '', 44); M.short = cut(M.short || M.title, 18); M.story = cut(M.story || '', 220); M.icon = M.icon || '📅'; if (!DECOR.includes(M.decor)) M.decor = 'none'; M.effects = fx(M.effects); M.guests = (Array.isArray(M.guests) ? M.guests : []).slice(0, 4).map(people).filter(Boolean); if (!isObj(M.mission) || !String(M.mission.text || '').includes('#')) M.mission = base.main.mission; }
+    if (!isObj(M) || check({ schema: 1, date: d.date, main: M, moments: base.moments }).ok === false) d.main = base.main;
+    const good = (Array.isArray(d.moments) ? d.moments : []).map((m, i) => { if (!isObj(m)) return null; m.id = d.date + '-' + String(m.id || i).toLowerCase().replace(/[^a-z0-9_-]+/g, '-'); m.title = cut(m.title || '', 44); m.story = cut(m.story || '', 170); m.icon = m.icon || '💬'; m.effects = fx(m.effects); delete m.effects.coins; delete m.effects.rep; m.guest = people(m.guest); if (Array.isArray(m.choices) && m.choices.length === 2 && m.choices.every(isObj)) m.choices.forEach(c => { c.label = cut(c.label || '', 26); c.result = cut(c.result || '', 110); c.effects = fx(c.effects); }); else delete m.choices; return check({ schema: 1, date: d.date, main: base.main, moments: [m, ...base.moments.slice(0, 6)] }).ok ? m : null; }).filter(Boolean).slice(0, 12);
+    d.moments = good.length >= 8 ? good : good.concat(base.moments.slice(0, 10 - good.length)); return d;
+  }
+  return { check, repair, ITEMS, DECOR, LOOKS, MISSIONS, BANNED, LIMIT, hasBanned };
 });
 

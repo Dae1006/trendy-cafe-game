@@ -1,0 +1,289 @@
+{
+  "date": "2027-01-02",
+  "main": {
+    "id": "new_year_2027",
+    "icon": "🎆",
+    "title": "Chào năm mới 2027",
+    "story": "Năm mới, quán mở cửa với không khí lễ hội. Khách đổ về đông hơn!",
+    "decor": "noel",
+    "effects": {
+      "guests": 1.3,
+      "price": 1.1,
+      "demand": {
+        "coffee": 1.5,
+        "milk_coffee": 1.4,
+        "latte": 1.3
+      }
+    },
+    "guests": [
+      {
+        "name": "Khách phương xa",
+        "icon": "🎒",
+        "look": "Tourist"
+      },
+      {
+        "name": "Đôi hẹn hò",
+        "icon": "💑",
+        "look": "Girlfriend Date"
+      }
+    ],
+    "mission": {
+      "type": "serve",
+      "goal": 50,
+      "text": "Phục vụ # khách để chào năm mới"
+    },
+    "short": "Chào năm mới 2027"
+  },
+  "moments": [
+    {
+      "id": "2027-01-02-m1",
+      "icon": "🎊",
+      "title": "Khách hỏi đường",
+      "story": "Một khách du lịch hỏi quán có chỗ chụp ảnh check-in không?",
+      "effects": {},
+      "guest": {
+        "name": "Tourist",
+        "icon": "🎒",
+        "look": "Tourist"
+      },
+      "choices": [
+        {
+          "label": "Chỉ chỗ chụp đẹp",
+          "result": "Khách vui, chụp ảnh và tag quán!",
+          "effects": {
+            "rep": 3,
+            "coins": 50
+          }
+        },
+        {
+          "label": "Không có",
+          "result": "Khách hơi thất vọng nhưng vẫn uống cà phê.",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "thu-mon-la",
+      "icon": "🧪",
+      "title": "Nhân viên chế món mới",
+      "story": "Bạn pha chế đưa ra ly nước ba màu, ánh mắt đầy hy vọng.",
+      "choices": [
+        {
+          "label": "Cho bán thử",
+          "result": "Khách tò mò gọi liên tục, mai chắc phải đặt tên.",
+          "effects": {
+            "guests": 1.3,
+            "price": 1.15
+          }
+        },
+        {
+          "label": "Nếm rồi góp ý",
+          "result": "Bớt đường một chút là hoàn hảo. Cả đội vui.",
+          "effects": {
+            "rep": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ban-nhac-duong-pho",
+      "icon": "🎻",
+      "title": "Nghệ sĩ đường phố",
+      "story": "Một bạn kéo violin trước hiên, chơi bài ai cũng thuộc.",
+      "choices": [
+        {
+          "label": "Mời vào chơi",
+          "result": "Khách ngồi im nghe, tip cho cả quán lẫn nhạc công.",
+          "effects": {
+            "tip": 12,
+            "patience": 1.3
+          }
+        },
+        {
+          "label": "Tặng ly nước",
+          "result": "Bạn ấy chơi thêm ba bài ngay trước cửa.",
+          "effects": {
+            "guests": 1.4,
+            "rep": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tra-da-doi-dien",
+      "icon": "🪑",
+      "title": "Quán đối diện giảm giá",
+      "story": "Bảng giảm nửa giá treo to đùng bên kia đường.",
+      "effects": {
+        "guests": 0.85
+      },
+      "choices": [
+        {
+          "label": "Giảm giá theo",
+          "result": "Khách đông nghịt, lời mỏng mà vui.",
+          "effects": {
+            "price": 0.85,
+            "guests": 1.7
+          }
+        },
+        {
+          "label": "Giữ giá, giữ chất",
+          "result": "Khách sành vẫn ở lại và tip nhiều hơn.",
+          "effects": {
+            "tip": 10,
+            "rep": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "xem-mat",
+      "icon": "🫣",
+      "title": "Bàn số 3 đang xem mắt",
+      "story": "Hai bạn ngồi thẳng lưng, mẹ hai bên ngồi bàn sau giả vờ đọc báo.",
+      "guest": {
+        "name": "Anh đi xem mắt",
+        "look": "Business Person",
+        "icon": "🌹"
+      },
+      "choices": [
+        {
+          "label": "Tặng bánh đôi",
+          "result": "Hai bạn phì cười, xin số nhau ngay tại bàn.",
+          "effects": {
+            "rep": 6,
+            "tip": 8
+          }
+        },
+        {
+          "label": "Mở nhạc tình",
+          "result": "Hơi lộ liễu, nhưng mẹ hai bên gật đầu lia lịa.",
+          "effects": {
+            "coins": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "karaoke-hang-xom",
+      "icon": "🎤",
+      "title": "Hàng xóm mở karaoke",
+      "story": "Loa kẹo kéo bật hết cỡ. Bài ruột của chú Tư vang cả phố.",
+      "effects": {
+        "patience": 0.8
+      },
+      "choices": [
+        {
+          "label": "Sang xin nhỏ loa",
+          "result": "Chú Tư cười hiền, vặn nhỏ rồi sang gọi ly đen đá.",
+          "effects": {
+            "patience": 1.3,
+            "rep": 3
+          }
+        },
+        {
+          "label": "Hát cùng chú Tư",
+          "result": "Cả quán thành phòng hát, khách cười nghiêng ngả.",
+          "effects": {
+            "guests": 1.4,
+            "rep": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktoker",
+      "icon": "🤳",
+      "title": "Có bạn quay clip ở quán",
+      "story": "Một bạn trẻ dựng đèn ngay cửa, nhảy đúng điệu đang hot.",
+      "effects": {
+        "guests": 1.2
+      },
+      "choices": [
+        {
+          "label": "Ra nhảy cùng",
+          "result": "Clip lên xu hướng, khách tới xin chụp hình với chủ quán.",
+          "effects": {
+            "guests": 1.7,
+            "rep": 5
+          }
+        },
+        {
+          "label": "Xin giữ lối đi",
+          "result": "Khách quen thở phào vì có lối đi lấy nước.",
+          "effects": {
+            "patience": 1.4,
+            "rep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "an-vat",
+      "icon": "🍢",
+      "title": "Xe cá viên trước quán",
+      "story": "Mùi cá viên chiên bay vào tận quầy. Khách bắt đầu ngó ra ngoài.",
+      "choices": [
+        {
+          "label": "Hợp tác làm combo",
+          "result": "Nước với cá viên, combo của mọi buổi chiều.",
+          "effects": {
+            "guests": 1.5,
+            "price": 1.1
+          }
+        },
+        {
+          "label": "Mua mời nhân viên",
+          "result": "Cả đội no bụng, làm việc như bay.",
+          "effects": {
+            "coins": -30,
+            "patience": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sinh-nhat",
+      "icon": "🎂",
+      "title": "Khách quen có sinh nhật",
+      "story": "Nhóm bạn lén mang bánh vào, nhờ quán tắt đèn đúng lúc.",
+      "choices": [
+        {
+          "label": "Cả quán hát mừng",
+          "result": "Nhân vật chính khóc, cả nhóm gọi thêm nước.",
+          "effects": {
+            "rep": 7,
+            "guests": 1.3
+          }
+        },
+        {
+          "label": "Tặng ly đặc biệt",
+          "result": "Ảnh ly nước được đăng khắp nơi.",
+          "effects": {
+            "coins": -40,
+            "rep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "chup-ky-yeu",
+      "icon": "📸",
+      "title": "Lớp 12 chụp kỷ yếu",
+      "story": "Áo trắng kín quán. Ba mươi bạn cùng hô một hai ba.",
+      "effects": {
+        "guests": 1.5,
+        "demand": {
+          "tra_dao": 1.8,
+          "bubble_tea": 1.8
+        }
+      },
+      "guest": {
+        "name": "Bạn lớp trưởng",
+        "look": "Student",
+        "icon": "🎒"
+      }
+    }
+  ],
+  "schema": 1
+}
