@@ -1,0 +1,35 @@
+/* gameplay_v15.css: nạp sau theme_v14.css */
+*{overflow-x:visible}html,body{overflow-x:clip}
+.sr-only,#a11y-live{overflow:hidden}
+#sheet15{margin:auto;width:min(360px,calc(100vw - 32px));border:0;border-radius:22px;padding:22px 20px;background:var(--cream);color:var(--ink);text-align:center;font:600 16px/1.45 "Baloo 2",system-ui,sans-serif;box-shadow:0 18px 50px rgba(20,10,20,.5)}
+#sheet15::backdrop{background:rgba(23,40,38,.7)}
+#sheet15 h2{font-size:25px;line-height:1.15;margin:0 0 8px}#sheet15 p{margin:0 0 10px}
+#sheet15 .big{font-size:38px;line-height:1.1;font-weight:700;color:#8a4b00;font-variant-numeric:tabular-nums}
+#sheet15 .row{display:flex;gap:8px;justify-content:center;margin-top:14px}#sheet15 .btn{flex:1;font-size:17px;margin:0}
+#sheet15 .soft{color:var(--soft);font-size:14px}
+#panel-today .soft,#panel-vn .soft{color:#fff6e2;font-size:14px;margin:2px 0 12px}
+
+#moment15{display:flex;gap:12px;margin:12px 14px 0;padding:12px 14px;border-radius:16px;background:var(--gold);color:var(--ink)}
+#moment15 .ic{font-size:32px;line-height:1.1}#moment15 .tx{flex:1;min-width:0}
+#moment15 strong{font-size:17px;line-height:1.2}#moment15 p{font-size:15px;line-height:1.35;margin:2px 0 8px}
+#moment15 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#moment15 .btn{margin:0;min-width:0;padding:6px 8px;line-height:1.15}
+#moment15 .btn.purple{background:var(--cream);box-shadow:0 3px 0 #b07f22}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(58,36,48,.1);border-radius:99px;padding:2px 10px;font-size:13px;line-height:1.5}.chip.gain{background:var(--ink);color:#fff6e2}
+
+.event15{position:relative;background:var(--red);color:#fff;border-radius:20px;padding:16px;margin-bottom:16px}
+.event15 .ic{float:right;font-size:44px;line-height:1.1;margin:0 0 4px 10px}
+#content .event15 h3{margin:0 0 6px!important;font-size:24px!important;line-height:1.1!important;color:#fff!important}
+.event15 p{font-size:15px;line-height:1.4;margin:0 0 10px}.event15 .chip{background:rgba(255,255,255,.18)}
+.event15 .goal{clear:both;background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 12px;margin-top:12px}
+.event15.d-cold{background:#3b6fa0}.event15.d-sun{background:#c4661b}.event15.d-hearts{background:#b8406a}.event15.d-noel{background:#a83232}.event15.d-rain{background:#4a6384}.event15.d-none{background:#6b4a8a}
+.goal{display:flex;align-items:center;gap:12px}.goal>div{flex:1;min-width:0}.goal .btn{margin:0;min-width:76px}
+.goal strong{display:block;line-height:1.25}.goal small,.vn small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}
+.bar15{height:10px;border-radius:99px;background:#dcc79d;margin:6px 0 3px;overflow:hidden}.bar15 i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.chest{background:#ffdf9a!important}.chest>div{text-align:left!important}
+.card.goal>div:first-child{text-align:left}
+.week{display:flex;gap:5px;margin:8px 0 4px}.week i{flex:1;height:12px;border-radius:6px;background:#e0bf73}.week i.on{background:var(--red)}
+.ok{color:var(--ok);font-weight:700;font-size:14px;white-space:nowrap}
+.card.vn{display:flex;align-items:center}.card.vn>img{flex:none}.card.vn>div{flex:1!important;text-align:left!important;min-width:0}.card.vn .btn{min-width:84px;line-height:1.15}
+.card.vn.off{background:#dfd6bd}.card.vn.off img{filter:grayscale(.75)}
+#subnav .dot{display:inline-block;min-width:20px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;line-height:20px;padding:0 5px}

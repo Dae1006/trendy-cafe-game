@@ -1,0 +1,38 @@
+﻿{
+  "date": "2027-01-02",
+  "main": {
+    "id": "new_year_2027",
+    "icon": "🎆",
+    "title": "Chào năm mới 2027",
+    "story": "Năm mới, quán mở cửa với không khí lễ hội. Khách đổ về đông hơn!",
+    "decor": "noel",
+    "effects": {
+      "guests": 1.3,
+      "price": 1.1,
+      "demand": { "coffee": 1.5, "milk_coffee": 1.4, "latte": 1.3 }
+    },
+    "guests": [
+      { "name": "Tourist", "icon": "🎒", "look": "nonla" },
+      { "name": "Girlfriend Date", "icon": "💑", "look": "long" }
+    ],
+    "mission": {
+      "type": "serve",
+      "goal": 50,
+      "text": "Phục vụ # khách để chào năm mới"
+    }
+  },
+  "moments": [
+    {
+      "id": "m1",
+      "icon": "🎊",
+      "title": "Khách hỏi đường",
+      "story": "Một khách du lịch hỏi quán có chỗ chụp ảnh check-in không?",
+      "effects": { "rep": 2 },
+      "guest": { "name": "Tourist", "icon": "🎒", "look": "nonla" },
+      "choices": [
+        { "label": "Chỉ chỗ chụp đẹp", "result": "Khách vui, chụp ảnh và tag quán!", "effects": { "rep": 3, "coins": 50 } },
+        { "label": "Không có", "result": "Khách hơi thất vọng nhưng vẫn uống cà phê.", "effects": {} }
+      ]
+    }
+  ]
+}

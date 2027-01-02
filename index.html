@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>☕ Trendy Cafe - V12 Ultimate</title>
+<title>Trendy Cafe</title>
 <style>
 /* Week 4: Pixel-art consistent UI with warm cozy theme */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
@@ -700,7 +700,8 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   border:0;
 }
 </style>
-<link rel="stylesheet" href="theme_v14.css">`n<link rel="stylesheet" href="theme_v14.css">
+<link rel="stylesheet" href="theme_v14.css">
+<link rel="stylesheet" href="gameplay_v15.css">
 </head>
 <body>
 <!-- Week 4: Loading screen with progress bar -->
@@ -773,7 +774,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
   <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
   <script src="weather.js"></script>
-  <script src="cafe_scene_v14.js"></script>
+  <script src="cafe_scene_v15.js"></script>
   <script src="ai_agents.js"></script>
 
 <!-- Phase 4: Audio system -->
@@ -1534,7 +1535,9 @@ var G = {
   // === DIFFICULTY TRACKING ===
   difficultyWarningShown: [false,false,false,false],
   // === STAFF EVENTS LOG ===
-  staffEvents: []
+  staffEvents: [],
+  // === V15: nhiệm vụ, món Việt, sự kiện hằng ngày (gameplay_v15.js) ===
+  v15: null
 };
 
 // ============ AUDIO ENGINE ============
@@ -1582,22 +1585,20 @@ const _thumbCache = {};
 function getThumbDataURL(itemId) {
   if (_thumbCache[itemId]) return _thumbCache[itemId];
   const c = document.createElement('canvas');
-  c.width = 48; c.height = 48;
+  c.width = 128; c.height = 128;
   const ctx = c.getContext('2d');
   if (!ctx) return '';
-  ctx.fillStyle = '#1f5a52';
-  ctx.fillRect(0, 0, 48, 48);
   // Try to draw from scene ART system
   if (window.cafeSceneV13 && window.cafeSceneV13.drawItemThumb) {
-    try { window.cafeSceneV13.drawItemThumb(ctx, itemId, 48, 48); } catch(e) {}
+    try { if (window.cafeSceneV13.drawItemThumb(ctx, itemId, 128, 128)) return (_thumbCache[itemId] = c.toDataURL()); } catch(e) {}
   }
   // Fallback: draw emoji centered
   const item = MENU.find(m=>m.id===itemId) || TRENDS.find(t=>t.id===itemId) || EQUIPMENT.find(e=>e.id===itemId);
   if (item && item.icon) {
-    ctx.font = '28px serif';
+    ctx.font = '72px serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(item.icon, 24, 26);
+    ctx.fillText(item.icon, 64, 70);
   }
   const url = c.toDataURL();
   _thumbCache[itemId] = url;
@@ -1981,7 +1982,7 @@ function checkLevelUp(){
   // DÙNG do...while để up nhiều level nếu XP dư
   while (G.lv < 100) {
     const nextXp = CONFIG.xpPerLevel[G.lv];
-    if (G.xp < nextXp) break;
+    if (!nextXp || G.xp < nextXp) break;   // hết bảng XP: dừng, không để XP thành NaN
     
     G.xp -= nextXp;
     G.lv++;
@@ -2363,10 +2364,10 @@ function getEquipCost(eq, currentLv) {
 function renderOrders() {
   const el = document.getElementById('panel-orders');
   if (!el) return;
-let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.length}/${calculateMaxOrders()})</h3>`;
+let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Khách đang chờ (${G.orders.length}/${calculateMaxOrders()})</h3>`;
   
   if (G.orders.length === 0) {
-    html += '<div class="empty">⏳ Waiting for customers...</div>';
+    html += '<div class="empty">⏳ Đang chờ khách tới...</div>';
   } else {
     for (let i = 0; i < G.orders.length; i++) {
       const o = G.orders[i];
@@ -2385,7 +2386,7 @@ let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.
           </div>
           <div style="color:#a0a0b0;font-size:10px">${o.customer.name}</div>
           <div style="margin-top:4px">
-            <div style="color:#a0a0b0;font-size:9px">Patience</div>
+            <div style="color:#a0a0b0;font-size:9px">Kiên nhẫn</div>
             <div style="width:80px;height:6px;background:#333;border-radius:3px;overflow:hidden">
               <div id="patience-${i}" style="width:${patiencePct}%;height:100%;background:${patienceColor};border-radius:3px;transition:width 0.3s, background 0.3s"></div>
             </div>
@@ -2393,15 +2394,15 @@ let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.
         </div>
         <div style="text-align:right">
           <div><span class="gold">${o.price}₫</span></div>
-          <div style="color:#28a745;font-size:10px" ${tipClass}>+${o.tip}₫ tip!</div>
-          <button class="btn green" onclick="serveOrder(${i})">SERVE</button>
+          <div style="color:#28a745;font-size:10px" ${tipClass}>+${o.tip}₫ tip</div>
+          <button class="btn green" onclick="serveOrder(${i})">Phục vụ</button>
         </div>
       </div>`;
     }
   }
   
   html += `<div style="margin-top:10px;padding:8px;background:#16213e;border-radius:6px;font-size:11px">
-    <span style="color:#a0a0b0">Next order:</span> <span class="gold">${Math.ceil((CONFIG.orderInterval[G.lv-1] || 5000)/1000)}s</span>
+    <span style="color:#a0a0b0">Khách tiếp theo:</span> <span class="gold">${Math.ceil((CONFIG.orderInterval[G.lv-1] || 5000)/1000)}s</span>
   </div>`;
   
   el.innerHTML = html;
@@ -2410,7 +2411,7 @@ let html = `<h3 style="color:#FFD700;margin-bottom:8px">📋 Orders (${G.orders.
 function renderMenu() {
   const el = document.getElementById('panel-menu');
   if (!el) return;
-  let html = `<h3 style="color:#f0b94e;margin-bottom:8px">🍽️ Menu (${G.unlockedMenu.length}/${MENU.length})</h3>`;
+  let html = `<h3 style="color:#f0b94e;margin-bottom:8px">🍽️ Thực đơn (${G.unlockedMenu.length}/${MENU.length})</h3>`;
   
   MENU.forEach(m => {
     const unlocked = G.unlockedMenu.includes(m.id);
@@ -2421,13 +2422,13 @@ function renderMenu() {
       <div style="display:flex;align-items:center;gap:8px">
         <img class="item-thumb" src="${thumbUrl}" alt="${m.name}" loading="lazy">
         <div>
-          <strong>${m.icon} ${m.name}</strong>
+          <strong>${m.name}</strong>
           <div style="color:${rarityColor};font-size:10px">★${'★'.repeat(m.rarity)}</div>
-          <div style="color:#6a5a5a;font-size:11px">Cost: ${m.cost}₫ | Price: ${m.price[0]}-${m.price[1]}₫</div>
+          <div style="color:#6a5a5a;font-size:11px">Vốn ${m.cost}₫, giá ${m.price[0]}-${m.price[1]}₫</div>
         </div>
       </div>
       <div>
-        ${unlocked ? '<span style="color:#28a745">✅ Unlocked</span>' : '<span style="color:#d8452f;font-size:11px">🔒 Locked</span>'}
+        ${unlocked ? '<span style="color:#28a745">✅ Đang bán</span>' : '<span style="color:#d8452f;font-size:11px">🔒 Chưa mở</span>'}
       </div>
     </div>`;
   });
@@ -2600,9 +2601,10 @@ function renderEquip() {
       return;
     }
     
-    html += `<div class="card" style="${currentLv > 0 ? '' : ''}">
+    html += `<div class="card">
+      <img class="item-thumb" src="${getThumbDataURL(eq.id)}" alt="">
       <div>
-        <strong>${eq.icon} ${eq.name} Lv${currentLv}/${eq.maxLv}</strong>
+        <strong>${eq.name} Lv${currentLv}/${eq.maxLv}</strong>
         <div style="color:#a0a0b0;font-size:10px">${eq.desc}</div>
         ${!maxed ? `<div style="color:#FFD700;font-size:10px">Upgrade: ${cost}₫</div>` : '<div style="color:#28a745;font-size:10px">MAX LEVEL</div>'}
       </div>
@@ -2662,7 +2664,7 @@ function renderShop() {
       <div style="display:flex;align-items:center;gap:8px">
         <img class="item-thumb" src="${thumbUrl}" alt="${t.name}" loading="lazy">
         <div>
-          <strong style="color:${rarityColor}">${rarityEmoji} ${t.icon} ${t.name}</strong>
+          <strong style="color:${rarityColor}">${t.name}</strong>
           <div style="color:#6a5a5a;font-size:11px">${t.desc}</div>
         </div>
       </div>
@@ -3114,7 +3116,7 @@ function loadGame() {
         }
       } catch(e) {}
       
-      notify('💾 Game loaded! V9 Ultimate', 1500);
+      notify('💾 Đã tải quán của bạn', 1500);
       checkDailyBonus();
     }
   } catch(e) {}
@@ -3154,6 +3156,9 @@ console.log('✅ Trends:', G.trendItems.length);
 updateUI();
 
 </script>
-<script src="ui_v14.js"></script>
+<script src="events/rules.js"></script>
+<script src="events/builtin.js"></script>
+<script src="gameplay_v15.js"></script>
+<script src="ui_v15.js"></script>
 </body>
 </html>

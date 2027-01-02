@@ -188,7 +188,7 @@ const AI = {
       const avgServe = AI.state.coach.serveTimes.reduce((a,b)=>a+b,0) / AI.state.coach.serveTimes.length;
       const lossRate = AI.state.coach.lostOrders / Math.max(1, AI.state.coach.totalServed + AI.state.coach.lostOrders);
       const issues = [];
-      const score = 100;
+      let score = 100;
 
       if (avgServe > 5) {
         issues.push({ icon:'🐢', text:`Tốc độ phục vụ trung bình ${avgServe.toFixed(1)}s — hơi chậm. Cân nhắc thêm nhân viên hoặc nâng cấp Auto Espresso Bot.` });

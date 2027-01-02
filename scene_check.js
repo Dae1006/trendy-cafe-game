@@ -1,4 +1,4 @@
-// Dán vào console của trang game (cần cafe_scene_v14.js).
+// Dán vào console của trang game (cần cafe_scene_v15.js).
 // Mỗi mục đổi một thứ trong G, vẽ lại một khung cố định rồi đo % pixel thay đổi.
 { const r = (() => {
   const cv = document.querySelector('#cafe-canvas'), out = {};
