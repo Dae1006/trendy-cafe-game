@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "updated": "2027-01-02T08:17:32.367Z",
+  "stories": [
+    {
+      "id": "2027-01-02-vn-1",
+      "group": "vn",
+      "icon": "🎉",
+      "title": "Trend chuyển giao năm mới: cô dâu, cô Ba Trà",
+      "tell": "Cuối năm 2026 sang 2027, mạng xã hội lắm trend: khoe ảnh cưới để chú rể thành nhân vật phụ, Tiểu Vy hóa cô Ba Trà bằng AI, Mộc Trà cover hơn 8,3 triệu lượt xem. Có cả trend Recap nhìn lại 365 ngày.",
+      "source": {
+        "name": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/loat-trend-hot-co-dau-chiem-spotlight-ai-hoa-co-ba-tra-tieu-thuyet-tinh-yeu-voi-hieu-ung-camcorder-100270101214909468.htm",
+        "time": "2027-01-01T23:39:00.000Z"
+      },
+      "guest": {
+        "name": "Chị bán bún",
+        "look": "Regular Customer"
+      },
+      "quiz": {
+        "q": "Theo lời kể, bản cover của Mộc Trà đạt chừng nào?",
+        "options": [
+          "Hơn 3,8 triệu lượt xem",
+          "Chưa tới 1 triệu lượt xem",
+          "Hơn 8,3 triệu lượt xem"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "2027-01-02-vn-2",
+      "group": "vn",
+      "icon": "🌱",
+      "title": "Cắt cỏ chủ nhật ở Đức có thể bị phạt",
+      "tell": "Ở Đức, chủ nhật và ngày lễ có giờ yên tĩnh, dùng máy cắt cỏ ồn là bị phạt tiền, cửa hàng cũng đóng. Bavaria cấm khiêu vũ dịp Thứ Sáu Tuần Thánh tới 70 giờ, phạt tối đa 10.000 euro.",
+      "source": {
+        "name": "VnExpress",
+        "url": "https://vnexpress.net/nhung-lenh-cam-la-o-duc-5161468.html",
+        "time": "2027-01-01T08:42:23.000Z"
+      },
+      "guest": {
+        "name": "Bạn kế toán",
+        "look": "Regular Customer"
+      },
+      "quiz": {
+        "q": "Mức phạt tối đa khi khiêu vũ dịp Thứ Sáu Tuần Thánh ở Bavaria là bao nhiêu?",
+        "options": [
+          "1.000 euro",
+          "10.000 euro",
+          "70 euro"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "2027-01-02-world-3",
+      "group": "world",
+      "icon": "🚗",
+      "title": "Mỹ chặn cửa xe Trung Quốc",
+      "tell": "Nghe nói từ 1-1-2027, Mỹ siết luôn chuyện hãng xe Trung Quốc làm xe, nhập về và bán bên đó, kể cả đi đường đối tác Mỹ. Tới cuối năm 2032 thì thêm cả phần xe tải hạng nặng với xe buýt họ đóng ngay tại Mỹ.",
+      "source": {
+        "name": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/my-chan-cua-xe-trung-quoc-ai-mung-ai-lo-100270101210025733.htm",
+        "time": "2027-01-01T14:09:00.000Z"
+      },
+      "guest": {
+        "name": "Bạn kế toán",
+        "look": "Regular Customer"
+      },
+      "quiz": {
+        "q": "Từ cuối năm 2032, loại xe nào do hãng Trung Quốc sản xuất tại Mỹ cũng bị siết?",
+        "options": [
+          "Xe tải hạng nặng và xe buýt",
+          "Xe máy tay ga nhập khẩu",
+          "Xe đạp điện gắn máy"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "2027-01-02-world-4",
+      "group": "world",
+      "icon": "📰",
+      "title": "Raul Castro chúc mừng năm mới 2027",
+      "tell": "Sáng 1-1, các tài khoản mạng xã hội chính thức của Cuba đăng thông điệp năm mới 2027 của Đại tướng Raul Castro. Ông kêu gọi người dân đoàn kết, đồng lòng và tin rằng đất nước vượt qua được mọi khó khăn.",
+      "source": {
+        "name": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/dai-tuong-raul-castro-cuba-se-vung-buoc-tien-len-vuot-qua-moi-tro-ngai-100270101182442736.htm",
+        "time": "2027-01-01T11:56:00.000Z"
+      },
+      "guest": {
+        "name": "Cụ Tám góc quán",
+        "look": "Regular Customer"
+      },
+      "quiz": {
+        "q": "Trong thông điệp năm mới 2027, Đại tướng Raul Castro kêu gọi người dân điều gì?",
+        "options": [
+          "Đổ dồn tiền ra nước ngoài",
+          "Ngừng dùng mạng xã hội",
+          "Đoàn kết, đồng lòng vượt qua khó khăn"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "2027-01-02-social-5",
+      "group": "social",
+      "icon": "⚽",
+      "title": "U23 Việt Nam giành HCĐ, kết thúc năm 2026",
+      "tell": "Bóng đá Việt Nam khép lại 2026 với hạng 4 FIFA ASEAN Cup, thua Thái Lan ở vòng bảng và thua Malaysia trận tranh hạng ba. Đầu năm thì U23 hòa Hàn Quốc 2-2 nhưng thắng luân lưu 7-6 để giành HCĐ.",
+      "source": {
+        "name": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/dau-an-dang-tu-hao-cua-bong-da-viet-nam-trong-nam-2026-100261229152225965.htm",
+        "time": "2027-01-02T07:00:00.000Z"
+      },
+      "guest": {
+        "name": "Cô Tám bàn góc",
+        "look": "Regular Customer"
+      },
+      "quiz": {
+        "q": "U23 Việt Nam thắng ai 7-6 ở loạt luân lưu để giành HCĐ?",
+        "options": [
+          "U23 Thái Lan",
+          "U23 Hàn Quốc",
+          "U23 Malaysia"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}
