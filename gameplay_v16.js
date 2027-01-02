@@ -438,7 +438,7 @@
   const todo = () => { const r = road(); return (r.now >= r.goal ? 1 : 0) + (C.branches.some(b => b.till >= bRate(b) * bCap * 0.95) ? 1 : 0) + (C.rivals.some(x => canBuy(x) && G.coins >= buyout(x)) ? 1 : 0) + (PERKS.some(q => perk(q.id) < TUNE.perkMax && C.stars >= perk(q.id) + 1) ? 1 : 0); };
 
   // ── 17. Vòng lặp ───────────────────────────────────────────
-  if (window.AI) { AI.rival.think = () => {}; const old = $('ai-rival-panel'); if (old) old.remove(); }
+  if (typeof AI !== 'undefined') { AI.rival.think = () => {}; const old = $('ai-rival-panel'); if (old) old.remove(); }
   syncCost(); if (!C.day) C.day = day(); setupRivals();
   if (C.alert) { if (C.alert.done) C.alert = null; else { C.alert.hold = false; card = build(C.alert); if (!card) C.alert = null; } } drawAlert();
   // chi nhánh vẫn bán khi bạn vắng mặt: 1 phút thật bằng 1 ngày trong game, tối đa đầy két

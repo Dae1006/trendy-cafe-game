@@ -703,7 +703,8 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 <link rel="stylesheet" href="theme_v14.css">
 <link rel="stylesheet" href="gameplay_v15.css">
 <link rel="stylesheet" href="gameplay_v16.css?v=16">
-<link rel="stylesheet" href="gameplay_v17.css?v=17">
+<link rel="stylesheet" href="gameplay_v17.css?v=18">
+<link rel="stylesheet" href="gameplay_v18.css?v=18">
 </head>
 <body>
 <!-- Week 4: Loading screen with progress bar -->
@@ -767,7 +768,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
     Lv<span class="gold level-badge" id="lv-badge">1</span> 
     <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
   </span>
-  <span>⭐ Rep: <span class="reputation-stars" id="rep-stars">☆☆☆☆☆</span></span>
+  <span>⭐ Uy tín <span class="reputation-stars" id="rep-stars">☆☆☆☆☆</span></span>
 </div>
 
   <!-- ☕ CAFE SCENE V13 — Isometric scene (Graphics Upgrade Phase 1) -->
@@ -776,7 +777,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
   <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
   <script src="weather.js"></script>
-  <script src="cafe_scene_v17.js?v=17"></script>
+  <script src="cafe_scene_v18.js?v=18"></script>
   <script src="ai_agents.js"></script>
 
 <!-- Phase 4: Audio system -->
@@ -1548,6 +1549,8 @@ var G = {
   v16: null,
   // === V17: chuyện bàn bên (gameplay_v17.js) ===
   v17: null,
+  // === V18: sắp xếp đồ, khách quen (gameplay_v18.js) ===
+  v18: null,
   // V16: trước đây hai khoá này thiếu ở đây nên ngày trong game về 1 mỗi lần tải lại
   gameDay: 1,
   lastDayChange: Date.now()
@@ -2703,7 +2706,7 @@ function markDirty(tab) { _panelDirty[tab] = true; }
 
 function updateUI() {
   const coins = document.getElementById('coins');
-  if (coins) coins.textContent = G.coins;
+  if (coins) coins.textContent = Math.round(G.coins).toLocaleString('vi-VN');
   
   const lvBadge = document.getElementById('lv-badge');
   if (lvBadge) {
@@ -2964,6 +2967,9 @@ setInterval(function() {
     const servedCount = baseServedCount;
     
     for (let srv = 0; srv < servedCount && G.orders.length > 0; srv++) {
+      // V18: khách đang trò chuyện với chủ quán và khách quen mới tới thì để chủ quán tự tiếp
+      const first = G.orders.findIndex(q => !(window.TrendyRoom && window.TrendyRoom.keep(q)));
+      if (first < 0) break; if (first > 0) G.orders.unshift(G.orders.splice(first, 1)[0]);
       const o = G.orders[0];
       
       // Ensure order has enough patience to be served by auto-serve
@@ -3168,14 +3174,15 @@ console.log('✅ Trends:', G.trendItems.length);
 updateUI();
 
 </script>
-<script src="events/rules.js?v=16"></script>
-<script src="events/builtin.js?v=16"></script>
-<script src="events/news_rules.js?v=17"></script>
-<script src="gameplay_v15.js?v=16"></script>
-<script src="gameplay_v16.js?v=16"></script>
-<script src="life_rules_v17.js?v=17"></script>
-<script src="life_v17.js?v=17"></script>
-<script src="gameplay_v17.js?v=17"></script>
-<script src="ui_v17.js?v=17"></script>
+<script src="events/rules.js?v=18"></script>
+<script src="events/builtin.js?v=18"></script>
+<script src="events/news_rules.js?v=18"></script>
+<script src="gameplay_v15.js?v=18"></script>
+<script src="gameplay_v16.js?v=18"></script>
+<script src="life_rules_v17.js?v=18"></script>
+<script src="life_v17.js?v=18"></script>
+<script src="gameplay_v17.js?v=18"></script>
+<script src="gameplay_v18.js?v=18"></script>
+<script src="ui_v18.js?v=18"></script>
 </body>
 </html>

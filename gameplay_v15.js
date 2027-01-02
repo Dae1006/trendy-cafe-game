@@ -238,10 +238,12 @@
   const sheetEl = document.createElement('dialog'); sheetEl.id = 'sheet15'; document.body.append(sheetEl);
   const queue = [];
   function sheet(title, body, buttons) { queue.push([title, body, buttons]); if (!sheetEl.open) nextSheet(); }
+  let held = false;
   function nextSheet() {
     const q = queue.shift(); if (!q) return;
     sheetEl.innerHTML = `<h2>${esc(q[0])}</h2>${q[1]}<div class="row">${q[2].map((b, i) => `<button class="btn" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`;
-    sheetEl.onclick = e => { const b = e.target.closest('button'); if (!b) return; sheetEl.close(); q[2][+b.dataset.i][1](); nextSheet(); };
+    if (!sheetEl.open && !gamePaused) { held = true; gamePaused = true; }      // đang đọc bảng thì khách không bỏ về
+    sheetEl.onclick = e => { const b = e.target.closest('button'); if (!b) return; sheetEl.close(); if (held) { held = false; gamePaused = false; } q[2][+b.dataset.i][1](); nextSheet(); };
     sheetEl.oncancel = e => e.preventDefault();
     try { sheetEl.showModal(); } catch (e) { sheetEl.setAttribute('open', ''); }
   }
@@ -324,6 +326,7 @@
 
   const away = V.lastSeen ? Date.now() - V.lastSeen : 0;
   freeDrinks(); newDay(); if (!pack) loadPack(); recompute(); if (V.moment) drawMoment();
+  if (away > 60000) { G.orders = []; watching.clear(); }      // khách của lần chơi trước đã về từ lâu, đừng trừ uy tín
   setTimeout(() => welcomeBack(away), 1600); V.lastSeen = Date.now();
   setInterval(() => { if (!document.hidden) V.lastSeen = Date.now(); }, 5000);
 })();
