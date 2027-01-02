@@ -1,0 +1,17 @@
+﻿{
+  "schema": 1,
+  "date": "2027-01-02",
+  "updated": "2027-01-02T12:00:00+07:00",
+  "stories": [
+    {
+      "id": "2027-01-02-vth1",
+      "group": "vn",
+      "icon": "🚁",
+      "title": "Trực thăng do người Việt thiết kế đã bay",
+      "tell": "Sáng 30/12, trực thăng VT-H1 của Viettel bay thử lần đầu. Máy bay do kỹ sư trong nước nghiên cứu, thiết kế và chế tạo.",
+      "source": { "url": "https://vnexpress.net/viettel-bay-thu-nghiem-may-bay-truc-thang-vt-h1-5162040.html", "time": "2026-12-31T07:00:00+07:00" },
+      "guest": { "name": "Chú mê máy bay", "look": "Business Person" },
+      "quiz": { "q": "Trực thăng VT-H1 là của đơn vị nào?", "options": ["FPT", "VinFast", "Viettel"], "answer": 2 }
+    }
+  ]
+}

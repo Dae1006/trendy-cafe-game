@@ -702,6 +702,8 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
 </style>
 <link rel="stylesheet" href="theme_v14.css">
 <link rel="stylesheet" href="gameplay_v15.css">
+<link rel="stylesheet" href="gameplay_v16.css?v=16">
+<link rel="stylesheet" href="gameplay_v17.css?v=17">
 </head>
 <body>
 <!-- Week 4: Loading screen with progress bar -->
@@ -774,7 +776,7 @@ body{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" widt
   <!-- sprites, cafe_scene_v11) and CDN deps (PixiJS, GSAP). -->
   <!-- Kept: weather.js, audio.js, ai_agents.js, cafe_scene_v13.js -->
   <script src="weather.js"></script>
-  <script src="cafe_scene_v15.js"></script>
+  <script src="cafe_scene_v17.js?v=17"></script>
   <script src="ai_agents.js"></script>
 
 <!-- Phase 4: Audio system -->
@@ -1096,6 +1098,10 @@ function switchTab(tabName) {
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
     <span class="nav-label">Nâng cấp</span>
   </button>
+  <button class="nav-item" data-tab="city" aria-label="Khu phố">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 3h16v4l1 4c0 1.3-.8 2.4-2 2.8V21h-5v-5h-4v5H5v-7.200C3.800 13.400 3 12.300 3 11l1-4V3zm2 2v2h12V5H6z"/></svg>
+    <span class="nav-label">Phố</span>
+  </button>
   <button class="nav-item" data-tab="stats" aria-label="Thêm">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
     <span class="nav-label">Thêm</span>
@@ -1328,13 +1334,13 @@ const LEVEL_REWARDS = LEVEL_REWARDS_V8;
 
 // ============ SPORTS EVENTS SYSTEM ============
 const SPORTS_EVENTS = [
-  {id:'inter_scudetto',name:'Inter Milan Scudetto!',team:'inter',icon:'🏆',duration:30,desc:'Inter vô địch Serie A!',fanRate:0.15,tipBonus:0.10},
+  {id:'derby_night',name:'Đêm derby!',team:'all',icon:'🏆',duration:30,desc:'Derby rực lửa, khách +15%',fanRate:0.15,tipBonus:0.10},
   {id:'ucl_final',name:'Champions League Final!',team:'all',icon:'🏆',duration:20,desc:'UCL Final — fan tăng 20%!',fanRate:0.20,tipBonus:0.15},
   {id:'worldcup_2026',name:'World Cup 2026!',team:'all',icon:'⚽',duration:45,desc:'World Cup — khách tăng 25%!',fanRate:0.25,tipBonus:0.20},
   {id:'aff_cup_2026',name:'AFF Cup 2026!',team:'vnm',icon:'🏆',duration:30,desc:'AFF Cup — VN khách +25%!',fanRate:0.25,tipBonus:0.20},
-  {id:'messigoat',name:'Messi G.O.A.T.!',team:'argentina',icon:'🐐',duration:60,desc:'Messi G.O.A.T. — khách +20%!',fanRate:0.20,tipBonus:0.25},
-  {id:'ronaldogoat',name:'Ronaldo G.O.A.T.!',team:'real',icon:'🐐',duration:60,desc:'Ronaldo G.O.A.T. — khách +18%!',fanRate:0.18,tipBonus:0.20},
-  {id:'neymar_return',name:'Neymar Returns!',team:'psg',icon:'⭐',duration:30,desc:'Neymar trở lại — khách +15%!',fanRate:0.15,tipBonus:0.12},
+  {id:'legend_farewell',name:'Trận chia tay huyền thoại',team:'all',icon:'🐐',duration:60,desc:'Cả phố ngồi xem, khách +20%',fanRate:0.20,tipBonus:0.25},
+  {id:'hattrick_night',name:'Đêm hat-trick',team:'all',icon:'⚽',duration:60,desc:'Ba bàn một trận, khách +18%',fanRate:0.18,tipBonus:0.20},
+  {id:'star_return',name:'Ngôi sao trở lại',team:'all',icon:'⭐',duration:30,desc:'Hết chấn thương, khách +15%',fanRate:0.15,tipBonus:0.12},
   {id:'euro_2028',name:'Euro 2028!',team:'europe',icon:'🏆',duration:35,desc:'Euro 2028 — khách châu Âu!',fanRate:0.18,tipBonus:0.15}
 ];
 let currentSportsEvent = null;
@@ -1537,7 +1543,14 @@ var G = {
   // === STAFF EVENTS LOG ===
   staffEvents: [],
   // === V15: nhiệm vụ, món Việt, sự kiện hằng ngày (gameplay_v15.js) ===
-  v15: null
+  v15: null,
+  // === V16: đối thủ, sự cố, chi nhánh, thương hiệu (gameplay_v16.js) ===
+  v16: null,
+  // === V17: chuyện bàn bên (gameplay_v17.js) ===
+  v17: null,
+  // V16: trước đây hai khoá này thiếu ở đây nên ngày trong game về 1 mỗi lần tải lại
+  gameDay: 1,
+  lastDayChange: Date.now()
 };
 
 // ============ AUDIO ENGINE ============
@@ -1826,7 +1839,7 @@ function serveOrder(idx) {
   G.xp += xpGain;
   
   // Reputation gain
-  const repGain = 1 + Math.floor(G.repStars * 0.3);
+  const repGain = 0;   // V16: uy tín do gameplay_v16.js tính
   G.rep = Math.min(CONFIG.maxRep, G.rep + repGain);
   
   // Clear bankruptcy watchdog if coins recovered
@@ -1870,9 +1883,9 @@ function renderTrends() {
     const owned = G.trendItems.find(x => x.id === t.id);
     const rarityColor = t.r==='common'?'#a09090':t.r==='rare'?'#9b59b6':t.r==='epic'?'#e74c3c':t.r==='legend'?'#f0b94e':'#FF6347';
     const rarityEmoji = t.r==='common'?'⬜':t.r==='rare'?'🟪':t.r==='epic'?'🟥':t.r==='legend'?'🟨':'🟧';
-    if (t.r==='legend'&&G.lv<60&&!owned) return;
-    if (t.r==='epic'&&G.lv<40&&!owned) return;
-    if (t.r==='mythic'&&G.lv<90&&!owned) return;
+    if (t.r==='legend'&&G.lv<28&&!owned) return;
+    if (t.r==='epic'&&G.lv<16&&!owned) return;
+    if (t.r==='mythic'&&G.lv<40&&!owned) return;
     if (t.r!==lastRarity){const catNames={common:'Common',rare:'Rare',epic:'Epic',legend:'Legendary',mythic:'Mythic'};html+='<div class="section-title">'+rarityEmoji+' '+catNames[t.r]+'</div>';lastRarity=t.r;}
     const thumbUrl = getThumbDataURL(t.id);
     html+='<div class="card '+(owned?'epic':'')+'"><div style="display:flex;align-items:center;gap:8px">';
@@ -2653,11 +2666,11 @@ function renderShop() {
     const rarityEmoji = t.r === 'common' ? '⬜' : t.r === 'rare' ? '🟪' : t.r === 'epic' ? '🟥' : t.r === 'legend' ? '🟨' : '🟧';
     
     // Hide legendary items until level 60
-    if (t.r === 'legend' && G.lv < 60 && !owned) return;
+    if (t.r === 'legend' && G.lv < 28 && !owned) return;
     // Hide epic items until level 40
-    if (t.r === 'epic' && G.lv < 40 && !owned) return;
+    if (t.r === 'epic' && G.lv < 16 && !owned) return;
     // Hide mythic items until level 90
-    if (t.r === 'mythic' && G.lv < 90 && !owned) return;
+    if (t.r === 'mythic' && G.lv < 40 && !owned) return;
     
     const thumbUrl = getThumbDataURL(t.id);
     html += `<div class="card ${owned ? 'epic' : ''}">
@@ -2814,7 +2827,7 @@ setInterval(function() {
       s.mood = Math.max(0, s.mood - 1);
     });
     
-    notify(`📅 Ngày ${G.gameDay}! (Difficulty phase: ${getDifficultyPhase(G.gameDay).startDay}+)`, 3000);
+    notify(`📅 Ngày ${G.gameDay}. ${getDifficultyPhase(G.gameDay).name || ''}`, 3000);
   }
   
   let changed = false;
@@ -2825,8 +2838,8 @@ setInterval(function() {
     if (G.orders[i].timeLeft <= 0) {
       const lost = G.orders[i];
       G.orders.splice(i, 1);
-      G.rep = Math.max(0, G.rep - 3);
-      notify(`😡 ${lost.customer.icon} ${lost.customer.name} left! Rep -3`, 3000);
+      G.rep = Math.max(0, G.rep - 2);
+      notify(`😡 ${lost.customer.icon} ${lost.customer.name} bỏ về! −2 uy tín`, 3000);
       // T08: Trigger angry customer effect
       try {
         if (window.cafeSceneV13 && window.cafeSceneV13.triggerAngryEffect) {
@@ -2947,7 +2960,7 @@ setInterval(function() {
     const skillValue = s.skill * (s.mood / 100) * speedMult;
     // Dynamic served count: base on skill, no penalty for difficulty
     // In hard/extreme phases, orders come faster so more staff capacity needed
-    const baseServedCount = Math.max(1, Math.ceil(skillValue * 3));
+    const pace = 0.3 + 0.7 * skillValue, baseServedCount = Math.floor(pace) + (Math.random() < pace % 1 ? 1 : 0);   // V16: tay nghề và tâm trạng quyết định số khách phục vụ được
     const servedCount = baseServedCount;
     
     for (let srv = 0; srv < servedCount && G.orders.length > 0; srv++) {
@@ -2991,7 +3004,6 @@ setInterval(function() {
       // XP gain
       const xpGain = Math.floor(o.price * 1.5) + (finalTipWithBuff > 0 ? 5 : 0);
       G.xp += xpGain;
-      G.rep = Math.min(CONFIG.maxRep, G.rep + 1);
       
       // Mood decay with cooling system
       const decay = CONFIG.moodDecayRate[G.lv-1] || 2;
@@ -3156,9 +3168,14 @@ console.log('✅ Trends:', G.trendItems.length);
 updateUI();
 
 </script>
-<script src="events/rules.js"></script>
-<script src="events/builtin.js"></script>
-<script src="gameplay_v15.js"></script>
-<script src="ui_v15.js"></script>
+<script src="events/rules.js?v=16"></script>
+<script src="events/builtin.js?v=16"></script>
+<script src="events/news_rules.js?v=17"></script>
+<script src="gameplay_v15.js?v=16"></script>
+<script src="gameplay_v16.js?v=16"></script>
+<script src="life_rules_v17.js?v=17"></script>
+<script src="life_v17.js?v=17"></script>
+<script src="gameplay_v17.js?v=17"></script>
+<script src="ui_v17.js?v=17"></script>
 </body>
 </html>
